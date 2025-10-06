@@ -4,7 +4,7 @@ import { Welcome } from "../welcome/welcome";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Nye.Today" },
+    { title: "#2026Live" },
     { name: "description", content: "Welcome to Nye.Today!" },
   ];
 }

@@ -1,0 +1,96 @@
+import { motion } from "motion/react";
+import { Link, Outlet, useLocation } from "react-router";
+import { Globe, Heart, Home, Radio } from "lucide-react";
+
+export default function Layout() {
+  const location = useLocation();
+
+  const isActive = (path: string) => {
+    if (path === "/") {
+      return location.pathname === "/";
+    }
+    return location.pathname.startsWith(path);
+  };
+
+  const navLinks = [
+    { to: "/", label: "Home", icon: Home },
+    { to: "/tribute", label: "Tribute", icon: Heart },
+    { to: "/roadto2026", label: "Road To 2026", icon: Globe },
+    { to: "/stream", label: "Stream", icon: Radio },
+  ];
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
+      {/* Navbar */}
+      <motion.nav
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50"
+      >
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <Link to="/">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="text-2xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent"
+            >
+              Nye.Today
+            </motion.div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex gap-6 text-sm font-medium">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const active = isActive(link.to);
+
+              return (
+                <Link key={link.to} to={link.to}>
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all ${
+                      active
+                        ? "bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400"
+                        : "hover:text-sky-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    <Icon size={16} />
+                    <span>{link.label}</span>
+                  </motion.div>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Mobile Navigation */}
+          <div className="flex md:hidden gap-4">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const active = isActive(link.to);
+
+              return (
+                <Link key={link.to} to={link.to}>
+                  <motion.div
+                    whileTap={{ scale: 0.9 }}
+                    className={`p-2 rounded-lg transition-all ${
+                      active
+                        ? "bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400"
+                        : "hover:bg-slate-100 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    <Icon size={20} />
+                  </motion.div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </motion.nav>
+
+      {/* Page Content */}
+      <Outlet />
+    </div>
+  );
+}

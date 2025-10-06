@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Globe, Music, Heart } from "lucide-react";
+import { Music } from "lucide-react";
 import NumberFlow from "@number-flow/react";
 import { motion } from "motion/react";
 import { Card, CardContent } from "~/components/ui/card";
@@ -129,56 +129,7 @@ export function Welcome() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
-      {/* Navbar */}
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50"
-      >
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            className="text-2xl font-semibold text-sky-500"
-          >
-            Nye.Today
-          </motion.div>
-          <div className="flex gap-6 text-sm font-medium">
-            <motion.a
-              whileHover={{ y: -1 }}
-              href="/"
-              className="hover:text-sky-500 transition-colors"
-            >
-              Home
-            </motion.a>
-            <Link to="/tribute">
-              <motion.div
-                whileHover={{ y: -1 }}
-                className="hover:text-sky-500 transition-colors flex items-center gap-1"
-              >
-                <Heart size={16} />
-                Tribute
-              </motion.div>
-            </Link>
-            <motion.a
-              whileHover={{ y: -1 }}
-              href="/world"
-              className="hover:text-sky-500 transition-colors flex items-center gap-1"
-            >
-              <Globe size={16} />
-              World
-            </motion.a>
-            <motion.a
-              whileHover={{ y: -1 }}
-              href="/stats"
-              className="hover:text-sky-500 transition-colors"
-            >
-              Stats
-            </motion.a>
-          </div>
-        </div>
-      </motion.nav>
-
+    <div>
       <motion.main
         variants={containerVariants}
         initial="hidden"
@@ -218,7 +169,10 @@ export function Welcome() {
               className="text-lg md:text-xl text-sky-600 dark:text-sky-400 max-w-2xl mx-auto leading-relaxed font-medium italic"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: ANIMATION_DELAYS.subtitle, duration: ANIMATION_DURATIONS.fade }}
+              transition={{
+                delay: ANIMATION_DELAYS.subtitle,
+                duration: ANIMATION_DURATIONS.fade,
+              }}
               style={{ fontFamily: FONTS.serif }}
             >
               "El Galeón Español"
@@ -229,10 +183,14 @@ export function Welcome() {
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light mb-4 text-slate-700 dark:text-slate-300"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: ANIMATION_DELAYS.hero, duration: ANIMATION_DURATIONS.fade }}
+            transition={{
+              delay: ANIMATION_DELAYS.hero,
+              duration: ANIMATION_DURATIONS.fade,
+            }}
             style={{ fontFamily: FONTS.sans }}
           >
-            #{getNextYear()}<span className="text-sky-500 font-medium">Live</span>
+            #{getNextYear()}
+            <span className="text-sky-500 font-medium">Live</span>
           </motion.h2>
 
           {/* <motion.p
@@ -301,7 +259,10 @@ export function Welcome() {
                     className="h-full bg-gradient-to-r from-sky-400 to-sky-600 rounded-full relative"
                     initial={{ width: "0%" }}
                     animate={{ width: `${yearProgress}%` }}
-                    transition={{ duration: ANIMATION_DURATIONS.progressBar, ease: "easeOut" }}
+                    transition={{
+                      duration: ANIMATION_DURATIONS.progressBar,
+                      ease: "easeOut",
+                    }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
                   </motion.div>
@@ -315,7 +276,9 @@ export function Welcome() {
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
-                      value={Math.floor((yearProgress / 100) * getDaysInYear(getCurrentYear()))}
+                      value={Math.floor(
+                        (yearProgress / 100) * getDaysInYear(getCurrentYear())
+                      )}
                     />
                   </div>
                   <div
@@ -331,7 +294,12 @@ export function Welcome() {
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
-                      value={getDaysInYear(getCurrentYear()) - Math.floor((yearProgress / 100) * getDaysInYear(getCurrentYear()))}
+                      value={
+                        getDaysInYear(getCurrentYear()) -
+                        Math.floor(
+                          (yearProgress / 100) * getDaysInYear(getCurrentYear())
+                        )
+                      }
                     />
                   </div>
                   <div
@@ -450,10 +418,7 @@ export function Welcome() {
           </div>
 
           <div className="text-slate-500 dark:text-slate-500">
-            <p
-              className="mb-2 font-medium"
-              style={{ fontFamily: FONTS.sans }}
-            >
+            <p className="mb-2 font-medium" style={{ fontFamily: FONTS.sans }}>
               Nye.Today - New Year's Eve {getNextYear()}
             </p>
             <p className="text-sm" style={{ fontFamily: FONTS.sans }}>

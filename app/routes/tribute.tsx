@@ -2,7 +2,7 @@
 import type { Route } from "./+types/tribute";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Music, Heart, Calendar, Disc3, ArrowLeft, Play, Pause } from "lucide-react";
+import { Music, Heart, Calendar, Disc3, Play, Pause } from "lucide-react";
 import { Card, CardContent } from "~/components/ui/card";
 import { Link } from "react-router";
 
@@ -29,10 +29,11 @@ const ANIMATION_DELAYS = {
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Tribute to Tommy Rey - El Galeón Español | Nye.Today" },
+    { title: "Tribute to Tommy Rey | #2026Live" },
     {
       name: "description",
-      content: "A tribute to Tommy Rey and his iconic song 'El Galeón Español', a timeless Chilean New Year tradition.",
+      content:
+        "A tribute to Tommy Rey and his iconic song 'El Galeón Español', a timeless Chilean New Year tradition.",
     },
   ];
 }
@@ -63,34 +64,7 @@ export default function Tribute() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
-      {/* Navbar */}
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50"
-      >
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            className="text-2xl font-semibold text-sky-500"
-          >
-            Nye.Today
-          </motion.div>
-          <div className="flex gap-6 text-sm font-medium">
-            <Link to="/">
-              <motion.div
-                whileHover={{ y: -1 }}
-                className="hover:text-sky-500 transition-colors flex items-center gap-1"
-              >
-                <ArrowLeft size={16} />
-                Back to Countdown
-              </motion.div>
-            </Link>
-          </div>
-        </div>
-      </motion.nav>
-
+    <div>
       <motion.main
         variants={containerVariants}
         initial="hidden"
@@ -158,7 +132,10 @@ export default function Tribute() {
           <Card className="border-2 border-sky-200 dark:border-sky-800 shadow-2xl bg-gradient-to-br from-white to-sky-50 dark:from-slate-900 dark:to-slate-800">
             <CardContent className="p-8 md:p-12">
               <div className="text-center mb-8">
-                <Music size={32} className="text-sky-600 dark:text-sky-400 mx-auto mb-4" />
+                <Music
+                  size={32}
+                  className="text-sky-600 dark:text-sky-400 mx-auto mb-4"
+                />
                 <h3
                   className="text-3xl font-bold text-slate-900 dark:text-white mb-3"
                   style={{ fontFamily: FONTS.serif }}
@@ -193,7 +170,8 @@ export default function Tribute() {
                     className="text-sm text-slate-500 dark:text-slate-400 italic"
                     style={{ fontFamily: FONTS.sans }}
                   >
-                    Audio player coming soon • Add your Spotify/YouTube embed here
+                    Audio player coming soon • Add your Spotify/YouTube embed
+                    here
                   </p>
 
                   {/* Waveform placeholder */}
@@ -204,7 +182,9 @@ export default function Tribute() {
                         className="w-1 bg-sky-400 dark:bg-sky-500 rounded-full"
                         initial={{ height: "20%" }}
                         animate={{
-                          height: isPlaying ? `${Math.random() * 80 + 20}%` : "20%",
+                          height: isPlaying
+                            ? `${Math.random() * 80 + 20}%`
+                            : "20%",
                         }}
                         transition={{
                           duration: 0.3,
@@ -375,10 +355,7 @@ export default function Tribute() {
           </div>
 
           <div className="text-slate-500 dark:text-slate-500">
-            <p
-              className="mb-2 font-medium"
-              style={{ fontFamily: FONTS.sans }}
-            >
+            <p className="mb-2 font-medium" style={{ fontFamily: FONTS.sans }}>
               Nye.Today - Honoring Traditions
             </p>
             <p className="text-sm" style={{ fontFamily: FONTS.sans }}>

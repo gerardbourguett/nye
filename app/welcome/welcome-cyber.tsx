@@ -100,18 +100,18 @@ export function Welcome() {
             </motion.a>
             <motion.a
               whileHover={{ y: -1 }}
-              href="/world"
+              href="/roadto2026"
               className="hover:text-sky-500 transition-colors flex items-center gap-1"
             >
               <Globe size={16} />
-              World
+              Stream
             </motion.a>
             <motion.a
               whileHover={{ y: -1 }}
-              href="/stats"
+              href="/live"
               className="hover:text-sky-500 transition-colors"
             >
-              Stats
+              LIVE
             </motion.a>
           </div>
         </div>
