@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Music } from "lucide-react";
+import { Globe, Music, Heart } from "lucide-react";
 import NumberFlow from "@number-flow/react";
 import { motion } from "motion/react";
 import { Card, CardContent } from "~/components/ui/card";
@@ -129,7 +129,7 @@ export function Welcome() {
   };
 
   return (
-    <div>
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
       <motion.main
         variants={containerVariants}
         initial="hidden"

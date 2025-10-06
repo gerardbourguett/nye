@@ -35,7 +35,7 @@ export default function Layout() {
               whileTap={{ scale: 0.95 }}
               className="text-2xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent"
             >
-              Nye.Today
+              #2026Live
             </motion.div>
           </Link>
 
