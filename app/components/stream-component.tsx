@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
-import { motion } from "motion/react";
-import { Radio, Clock, MapPin, Maximize2 } from "lucide-react";
-import { Card, CardContent } from "~/components/ui/card";
+import { useState, useEffect, useRef } from "react";
+import { motion, useInView } from "motion/react";
+import NumberFlow from "@number-flow/react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 interface StreamLocation {
   id: string;
@@ -10,7 +11,7 @@ interface StreamLocation {
   countryCode: string;
   timezone: string;
   gmtOffset: number;
-  embedUrl?: string; // Para YouTube, Twitch, etc.
+  embedUrl?: string;
 }
 
 const STREAM_LOCATIONS: StreamLocation[] = [
@@ -72,7 +73,6 @@ const STREAM_LOCATIONS: StreamLocation[] = [
 
 export default function StreamComponent() {
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [selectedStream, setSelectedStream] = useState<string | null>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -82,16 +82,19 @@ export default function StreamComponent() {
     return () => clearInterval(interval);
   }, []);
 
-  const getLocalTimeForZone = (gmtOffset: number): string => {
+  const getLocalTimeForZone = (gmtOffset: number): Date => {
     const utcTime = currentTime.getTime() + currentTime.getTimezoneOffset() * 60000;
     const zoneTime = new Date(utcTime + gmtOffset * 1000);
+    return zoneTime;
+  };
 
-    return zoneTime.toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    });
+  const getTimeComponents = (gmtOffset: number) => {
+    const zoneTime = getLocalTimeForZone(gmtOffset);
+    return {
+      hours: zoneTime.getHours(),
+      minutes: zoneTime.getMinutes(),
+      seconds: zoneTime.getSeconds(),
+    };
   };
 
   const getFormattedOffset = (offset: number): string => {
@@ -106,9 +109,7 @@ export default function StreamComponent() {
   };
 
   const getTimeUntil2026 = (gmtOffset: number): number => {
-    const now = new Date();
-    const utcTime = now.getTime() + now.getTimezoneOffset() * 60000;
-    const zoneTime = new Date(utcTime + gmtOffset * 1000);
+    const zoneTime = getLocalTimeForZone(gmtOffset);
     const nextYear = new Date(zoneTime.getFullYear() + 1, 0, 1, 0, 0, 0);
     return nextYear.getTime() - zoneTime.getTime();
   };
@@ -130,215 +131,261 @@ export default function StreamComponent() {
     }
   };
 
-  // Ordenar por cercanía a medianoche
-  const sortedLocations = [...STREAM_LOCATIONS].sort(
-    (a, b) => getTimeUntil2026(a.gmtOffset) - getTimeUntil2026(b.gmtOffset)
-  );
+  // Filtrar y ordenar - mostrar máximo 3 streams más cercanos a medianoche
+  const activeStreams = STREAM_LOCATIONS
+    .map((location) => ({
+      ...location,
+      timeUntil: getTimeUntil2026(location.gmtOffset),
+    }))
+    .filter((location) => {
+      const hoursUntil = location.timeUntil / (1000 * 60 * 60);
+      return hoursUntil >= -1 && hoursUntil <= 6; // Mayor rango para minimalista
+    })
+    .sort((a, b) => a.timeUntil - b.timeUntil)
+    .slice(0, 3); // Solo mostrar máximo 3 streams
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-4 py-12">
-        {/* Header */}
+      <div className="container mx-auto px-6 py-20 max-w-7xl">
+        {/* Minimal Header */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="mb-24 text-center"
         >
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <motion.div
-              animate={{ scale: [1, 1.1, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="p-3 bg-red-100 dark:bg-red-900/30 rounded-full"
-            >
-              <Radio size={32} className="text-red-600 dark:text-red-400" />
-            </motion.div>
-          </div>
-
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white mb-4">
-            Global Live Streams
-          </h1>
-          <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            Watch the world celebrate the arrival of 2026 across different time zones
-          </p>
-
-          <div className="flex items-center justify-center gap-2 mt-6">
+          <motion.div
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="inline-block mb-8"
+          >
             <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
-            <span className="text-sm font-semibold text-red-600 dark:text-red-400">
-              LIVE
-            </span>
-          </div>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-slate-900 dark:text-white mb-6"
+          >
+            Live
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="w-24 h-px bg-slate-900 dark:bg-white mx-auto mb-8"
+          />
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.9 }}
+            className="text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400"
+          >
+            {activeStreams.length} {activeStreams.length === 1 ? "Celebration" : "Celebrations"} Now
+          </motion.p>
         </motion.div>
 
-        {/* Streams Grid */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className={`max-w-7xl mx-auto ${
-            selectedStream
-              ? "grid grid-cols-1"
-              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          }`}
-        >
-          {sortedLocations.map((location, index) => {
-            const timeUntil = getTimeUntil2026(location.gmtOffset);
-            const isNewYearSoon = timeUntil < 24 * 60 * 60 * 1000;
-            const isExpanded = selectedStream === location.id;
-
-            return (
-              <motion.div
+        {/* Streams - Vertical Stack */}
+        <div className="space-y-32">
+          {activeStreams.length === 0 ? (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-center py-32"
+            >
+              <p className="text-2xl font-light text-slate-400 dark:text-slate-600">
+                Waiting
+              </p>
+              <div className="w-16 h-px bg-slate-300 dark:bg-slate-700 mx-auto mt-8" />
+            </motion.div>
+          ) : (
+            activeStreams.map((location, index) => (
+              <MinimalStreamCard
                 key={location.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className={isExpanded ? "col-span-full" : ""}
-              >
-                <Card
-                  className={`border overflow-hidden transition-all duration-300 ${
-                    isNewYearSoon
-                      ? "border-sky-300 dark:border-sky-700 shadow-lg shadow-sky-500/20"
-                      : "border-slate-200 dark:border-slate-800"
-                  } ${
-                    isExpanded
-                      ? "shadow-2xl"
-                      : "hover:shadow-xl hover:border-sky-300 dark:hover:border-sky-700"
-                  }`}
-                >
-                  {/* Stream Header */}
-                  <div
-                    className={`flex items-center justify-between p-4 border-b ${
-                      isNewYearSoon
-                        ? "bg-gradient-to-r from-sky-50 to-sky-100 dark:from-sky-950/50 dark:to-sky-900/30 border-sky-200 dark:border-sky-800"
-                        : "bg-slate-50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-white dark:border-slate-700">
-                        <img
-                          src={getFlagUrl(location.countryCode)}
-                          alt={`${location.country} flag`}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-slate-900 dark:text-white">
-                          {location.city}
-                        </h3>
-                        <p className="text-xs text-slate-600 dark:text-slate-400">
-                          {location.country}
-                        </p>
-                      </div>
-                    </div>
+                location={location}
+                timeComponents={getTimeComponents(location.gmtOffset)}
+                getFormattedOffset={getFormattedOffset}
+                getFlagUrl={getFlagUrl}
+                getYouTubeEmbedUrl={getYouTubeEmbedUrl}
+                index={index}
+              />
+            ))
+          )}
+        </div>
 
-                    <button
-                      onClick={() =>
-                        setSelectedStream(isExpanded ? null : location.id)
-                      }
-                      className="p-2 hover:bg-white dark:hover:bg-slate-800 rounded-lg transition-colors"
-                    >
-                      <Maximize2
-                        size={18}
-                        className="text-slate-600 dark:text-slate-400"
-                      />
-                    </button>
-                  </div>
-
-                  {/* Stream Video Area */}
-                  <CardContent className="p-0">
-                    <div
-                      className={`${
-                        isExpanded ? "aspect-video" : "aspect-video"
-                      } bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-800 flex items-center justify-center relative overflow-hidden`}
-                    >
-                      {location.embedUrl ? (
-                        <iframe
-                          className="w-full h-full absolute inset-0"
-                          src={getYouTubeEmbedUrl(location.embedUrl)}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      ) : (
-                        <div className="text-center p-8">
-                          <div className="mb-4">
-                            <div className="inline-block p-4 bg-white dark:bg-slate-800 rounded-full mb-3">
-                              <Radio
-                                size={isExpanded ? 48 : 32}
-                                className="text-slate-400"
-                              />
-                            </div>
-                          </div>
-                          <p className="text-slate-500 dark:text-slate-400 text-sm">
-                            Stream placeholder
-                          </p>
-                          <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">
-                            Add your video embed URL
-                          </p>
-                        </div>
-                      )}
-
-                      {/* Live Badge */}
-                      <div className="absolute top-3 left-3 z-10">
-                        <div className="flex items-center gap-2 px-3 py-1.5 bg-red-500 rounded-full shadow-lg">
-                          <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-                          <span className="text-white text-xs font-bold">
-                            LIVE
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Near Midnight Badge */}
-                      {isNewYearSoon && (
-                        <div className="absolute top-3 right-3 z-10">
-                          <div className="flex items-center gap-2 px-3 py-1.5 bg-sky-500 rounded-full shadow-lg">
-                            <Clock size={14} className="text-white" />
-                            <span className="text-white text-xs font-bold">
-                              NEAR MIDNIGHT
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Stream Info */}
-                    <div className="p-4 bg-white dark:bg-slate-900">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-                          <MapPin size={14} />
-                          <span>{location.timezone}</span>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                            {getFormattedOffset(location.gmtOffset)}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mt-2 text-center">
-                        <div className="text-2xl font-mono font-bold text-sky-600 dark:text-sky-400">
-                          {getLocalTimeForZone(location.gmtOffset)}
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* Footer Info */}
+        {/* Minimal Footer */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="text-center mt-12 text-slate-500 dark:text-slate-400 text-sm"
+          transition={{ delay: 1.5, duration: 1 }}
+          className="text-center mt-40 text-xs tracking-wider text-slate-400 dark:text-slate-600"
         >
-          <p>
-            Watching {STREAM_LOCATIONS.length} locations worldwide • Sorted by
-            countdown to 2026
-          </p>
+          <div className="w-12 h-px bg-slate-300 dark:bg-slate-700 mx-auto mb-4" />
+          <p>LIVE BROADCAST</p>
         </motion.div>
       </div>
     </div>
+  );
+}
+
+// Minimal Stream Card Component
+function MinimalStreamCard({
+  location,
+  timeComponents,
+  getFormattedOffset,
+  getFlagUrl,
+  getYouTubeEmbedUrl,
+  index,
+}: {
+  location: StreamLocation & { timeUntil: number };
+  timeComponents: { hours: number; minutes: number; seconds: number };
+  getFormattedOffset: (offset: number) => string;
+  getFlagUrl: (code: string) => string;
+  getYouTubeEmbedUrl: (url: string) => string;
+  index: number;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(cardRef, { once: true, amount: 0.3 });
+  const hasEmbed = !!location.embedUrl;
+
+  // GSAP subtle hover
+  useGSAP(() => {
+    if (!cardRef.current) return;
+
+    const handleMouseEnter = () => {
+      gsap.to(cardRef.current, {
+        x: 20,
+        duration: 0.6,
+        ease: "power2.out",
+      });
+    };
+
+    const handleMouseLeave = () => {
+      gsap.to(cardRef.current, {
+        x: 0,
+        duration: 0.6,
+        ease: "power2.inOut",
+      });
+    };
+
+    cardRef.current.addEventListener("mouseenter", handleMouseEnter);
+    cardRef.current.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      if (cardRef.current) {
+        cardRef.current.removeEventListener("mouseenter", handleMouseEnter);
+        cardRef.current.removeEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+  }, []);
+
+  return (
+    <motion.div
+      ref={cardRef}
+      initial={{ opacity: 0, y: 60 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
+      transition={{
+        duration: 1,
+        delay: index * 0.2,
+        ease: [0.25, 0.4, 0.25, 1],
+      }}
+      className="relative group"
+    >
+      {/* Divider Line */}
+      <div className="absolute left-0 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 group-hover:bg-slate-900 dark:group-hover:bg-slate-300 transition-colors duration-700" />
+
+      <div className="pl-12 pr-4">
+        {/* Location & Time Info */}
+        <div className="flex items-baseline justify-between mb-12">
+          <div>
+            <h2 className="text-lg font-light tracking-widest uppercase text-slate-500 dark:text-slate-400 mb-3">
+              {location.city}
+            </h2>
+            <p className="text-sm text-slate-400 dark:text-slate-600">
+              {getFormattedOffset(location.gmtOffset)}
+            </p>
+          </div>
+
+          {/* Flag */}
+          <div className="w-14 h-14 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+            <img
+              src={getFlagUrl(location.countryCode)}
+              alt={location.country}
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Stream Video - Full Width */}
+        <div className="mb-12">
+          <div className="relative aspect-video bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+            {hasEmbed && location.embedUrl ? (
+              <iframe
+                className="w-full h-full"
+                src={getYouTubeEmbedUrl(location.embedUrl)}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center">
+                  <div className="w-1 h-1 bg-slate-400 dark:bg-slate-600 rounded-full mb-6 mx-auto" />
+                  <p className="text-sm font-light text-slate-400 dark:text-slate-600 tracking-wider">
+                    STANDBY
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Live indicator - subtle */}
+            <div className="absolute top-4 left-4 z-10">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Giant Time Display */}
+        <div className="mb-10">
+          <div className="flex items-baseline gap-2 font-light tabular-nums justify-end">
+            <NumberFlow
+              value={timeComponents.hours}
+              format={{ minimumIntegerDigits: 2 }}
+              className="text-6xl md:text-7xl text-slate-900 dark:text-white"
+            />
+            <span className="text-6xl md:text-7xl text-slate-300 dark:text-slate-700">:</span>
+            <NumberFlow
+              value={timeComponents.minutes}
+              format={{ minimumIntegerDigits: 2 }}
+              className="text-6xl md:text-7xl text-slate-900 dark:text-white"
+            />
+            <span className="text-6xl md:text-7xl text-slate-300 dark:text-slate-700">:</span>
+            <NumberFlow
+              value={timeComponents.seconds}
+              format={{ minimumIntegerDigits: 2 }}
+              className="text-6xl md:text-7xl text-slate-900 dark:text-white"
+            />
+          </div>
+        </div>
+
+        {/* Country Name - Bottom */}
+        <div className="text-right">
+          <p className="text-2xl font-light text-slate-700 dark:text-slate-300 mb-2">
+            {location.country}
+          </p>
+          <p className="text-xs tracking-widest uppercase text-slate-400 dark:text-slate-600">
+            {location.timezone.split("/").pop()}
+          </p>
+        </div>
+      </div>
+    </motion.div>
   );
 }
