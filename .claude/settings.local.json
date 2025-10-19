@@ -3,7 +3,12 @@
     "allow": [
       "Bash(npx shadcn@latest add:*)",
       "Bash(npx tsc:*)",
-      "Bash(pnpm list --depth=0)"
+      "Bash(pnpm list --depth=0)",
+      "Bash(git checkout -b feature/timezone-map)",
+      "Bash(pnpm add react-simple-maps d3-geo)",
+      "Bash(pnpm run typecheck)",
+      "Bash(pnpm add -D @types/react-simple-maps @types/d3-geo)",
+      "Bash(git add -A)"
     ],
     "deny": [],
     "ask": []

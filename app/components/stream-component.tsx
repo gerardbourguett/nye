@@ -22,7 +22,6 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "nz",
     timezone: "Pacific/Auckland",
     gmtOffset: 46800, // UTC+13
-    embedUrl: "https://www.youtube.com/live/E_2YyW2WWrM",
   },
   {
     id: "2",
@@ -31,7 +30,6 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "au",
     timezone: "Australia/Sydney",
     gmtOffset: 39600, // UTC+11
-    embedUrl: "https://www.youtube.com/live/5uZa3-RMFos",
   },
   {
     id: "3",
@@ -40,7 +38,6 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "jp",
     timezone: "Asia/Tokyo",
     gmtOffset: 32400, // UTC+9
-    embedUrl: "https://www.youtube.com/live/_k-5U7IeK8g",
   },
   {
     id: "4",
@@ -49,25 +46,30 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "kg",
     timezone: "Asia/Bishkek",
     gmtOffset: 21600, // UTC+6
-    embedUrl: "https://www.youtube.com/live/GQRnp3GLx1U",
   },
   {
     id: "5",
-    city: "Berlin",
-    country: "Germany",
-    countryCode: "de",
-    timezone: "Europe/Berlin",
-    gmtOffset: 3600, // UTC+1
-    embedUrl: "https://www.youtube.com/live/61b3Jty73Zo",
+    city: "Athens",
+    country: "Greece",
+    countryCode: "gr",
+    timezone: "Europe/Athens",
+    gmtOffset: 7200, // UTC+2
   },
   {
     id: "6",
+    city: "Reykjavik",
+    country: "Iceland",
+    countryCode: "is",
+    timezone: "Atlantic/Reykjavik",
+    gmtOffset: 0, // UTC+0
+  },
+  {
+    id: "7",
     city: "Santiago",
     country: "Chile",
     countryCode: "cl",
     timezone: "America/Santiago",
     gmtOffset: -10800, // UTC-3
-    embedUrl: "https://www.youtube.com/live/8w5RcuHgyck",
   },
 ];
 
@@ -131,7 +133,7 @@ export default function StreamComponent() {
     }
   };
 
-  // Filtrar y ordenar - mostrar máximo 3 streams más cercanos a medianoche
+  // Filtrar y ordenar - mostrar streams según proximidad a medianoche
   const activeStreams = STREAM_LOCATIONS
     .map((location) => ({
       ...location,
@@ -139,7 +141,15 @@ export default function StreamComponent() {
     }))
     .filter((location) => {
       const hoursUntil = location.timeUntil / (1000 * 60 * 60);
-      return hoursUntil >= -1 && hoursUntil <= 6; // Mayor rango para minimalista
+      const daysUntil = hoursUntil / 24;
+
+      // Durante el año: mostrar todos los streams
+      // Durante el día de Año Nuevo: filtrar por proximidad a medianoche
+      if (daysUntil > 1) {
+        return true; // Mostrar todos si faltan más de 1 día
+      } else {
+        return hoursUntil >= -1 && hoursUntil <= 6; // Solo cerca de medianoche
+      }
     })
     .sort((a, b) => a.timeUntil - b.timeUntil)
     .slice(0, 3); // Solo mostrar máximo 3 streams
