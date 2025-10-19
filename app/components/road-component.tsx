@@ -88,19 +88,19 @@ export default function RoadComponent() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-6 py-20 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 max-w-7xl">
         {/* Minimal Header */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="mb-24 text-center"
+          className="mb-16 sm:mb-20 md:mb-24 text-center"
         >
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="text-7xl md:text-8xl lg:text-9xl font-light tracking-tight text-slate-900 dark:text-white mb-6"
+            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-light tracking-tight text-slate-900 dark:text-white mb-6"
           >
             2026
           </motion.h1>
@@ -121,7 +121,7 @@ export default function RoadComponent() {
         </motion.div>
 
         {/* Time Zones List - Vertical, Clean */}
-        <div className="space-y-20">
+        <div className="space-y-12 sm:space-y-16 md:space-y-20">
           {sortedOffsets.map((offset, index) => {
             const zonesInGroup = groupedZones[offset];
             const timeUntil = getTimeUntil2026(offset);
@@ -271,11 +271,11 @@ function MinimalZoneCard({
       {/* Divider Line */}
       <div className="absolute left-0 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 group-hover:bg-slate-900 dark:group-hover:bg-slate-300 transition-colors duration-700" />
 
-      <div className="pl-12 pr-4 py-8">
+      <div className="pl-6 sm:pl-8 md:pl-12 pr-2 sm:pr-4 py-4 sm:py-6 md:py-8">
         {/* Offset & Zone Count */}
-        <div className="flex items-baseline justify-between mb-8">
+        <div className="flex items-baseline justify-between mb-6 sm:mb-7 md:mb-8">
           <div>
-            <h2 className="text-sm font-light tracking-widest uppercase text-slate-500 dark:text-slate-400 mb-2">
+            <h2 className="text-xs sm:text-sm font-light tracking-widest uppercase text-slate-500 dark:text-slate-400 mb-2">
               {getFormattedOffset(offset)}
             </h2>
             <p className="text-xs text-slate-400 dark:text-slate-600">
@@ -285,28 +285,28 @@ function MinimalZoneCard({
         </div>
 
         {/* Giant Time Display */}
-        <div className="mb-8">
-          <div className="flex items-baseline gap-2 font-light tabular-nums">
+        <div className="mb-6 sm:mb-7 md:mb-8">
+          <div className="flex items-baseline gap-1 sm:gap-2 font-light tabular-nums">
             <NumberFlow
               value={timeComponents.hours}
               format={{ minimumIntegerDigits: 2 }}
-              className="text-7xl md:text-8xl text-slate-900 dark:text-white"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-slate-900 dark:text-white"
             />
-            <span className="text-7xl md:text-8xl text-slate-300 dark:text-slate-700 animate-pulse">
+            <span className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-slate-300 dark:text-slate-700 animate-pulse">
               :
             </span>
             <NumberFlow
               value={timeComponents.minutes}
               format={{ minimumIntegerDigits: 2 }}
-              className="text-7xl md:text-8xl text-slate-900 dark:text-white"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-slate-900 dark:text-white"
             />
-            <span className="text-7xl md:text-8xl text-slate-300 dark:text-slate-700 animate-pulse">
+            <span className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-slate-300 dark:text-slate-700 animate-pulse">
               :
             </span>
             <NumberFlow
               value={timeComponents.seconds}
               format={{ minimumIntegerDigits: 2 }}
-              className="text-7xl md:text-8xl text-slate-900 dark:text-white"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-slate-900 dark:text-white"
             />
           </div>
         </div>
@@ -363,11 +363,11 @@ function MinimalZoneCard({
         </div>
 
         {/* Countdown - Ultra minimal */}
-        <div className="flex items-center gap-6 text-xs tracking-wider">
+        <div className="flex items-center gap-4 sm:gap-6 text-xs tracking-wider">
           <div>
             <NumberFlow
               value={countdown.days}
-              className="text-2xl font-light text-slate-600 dark:text-slate-400 block mb-1"
+              className="text-xl sm:text-2xl font-light text-slate-600 dark:text-slate-400 block mb-1"
             />
             <span className="text-slate-400 dark:text-slate-600 uppercase">Days</span>
           </div>
@@ -375,7 +375,7 @@ function MinimalZoneCard({
             <NumberFlow
               value={countdown.hours}
               format={{ minimumIntegerDigits: 2 }}
-              className="text-2xl font-light text-slate-600 dark:text-slate-400 block mb-1"
+              className="text-xl sm:text-2xl font-light text-slate-600 dark:text-slate-400 block mb-1"
             />
             <span className="text-slate-400 dark:text-slate-600 uppercase">Hours</span>
           </div>
@@ -383,7 +383,7 @@ function MinimalZoneCard({
             <NumberFlow
               value={countdown.minutes}
               format={{ minimumIntegerDigits: 2 }}
-              className="text-2xl font-light text-slate-600 dark:text-slate-400 block mb-1"
+              className="text-xl sm:text-2xl font-light text-slate-600 dark:text-slate-400 block mb-1"
             />
             <span className="text-slate-400 dark:text-slate-600 uppercase">Min</span>
           </div>

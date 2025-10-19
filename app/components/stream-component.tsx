@@ -146,28 +146,28 @@ export default function StreamComponent() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-6 py-20 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 max-w-7xl">
         {/* Minimal Header */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="mb-24 text-center"
+          className="mb-16 sm:mb-20 md:mb-24 text-center"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="inline-block mb-8"
+            className="inline-block mb-6 sm:mb-8"
           >
-            <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
+            <div className="w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full animate-pulse" />
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.3 }}
-            className="text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-slate-900 dark:text-white mb-6"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-slate-900 dark:text-white mb-6"
           >
             Live
           </motion.h1>
@@ -190,17 +190,17 @@ export default function StreamComponent() {
         </motion.div>
 
         {/* Streams - Vertical Stack */}
-        <div className="space-y-32">
+        <div className="space-y-16 sm:space-y-24 md:space-y-32">
           {activeStreams.length === 0 ? (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-center py-32"
+              className="text-center py-16 sm:py-24 md:py-32"
             >
-              <p className="text-2xl font-light text-slate-400 dark:text-slate-600">
+              <p className="text-xl sm:text-2xl font-light text-slate-400 dark:text-slate-600">
                 Waiting
               </p>
-              <div className="w-16 h-px bg-slate-300 dark:bg-slate-700 mx-auto mt-8" />
+              <div className="w-12 sm:w-16 h-px bg-slate-300 dark:bg-slate-700 mx-auto mt-6 sm:mt-8" />
             </motion.div>
           ) : (
             activeStreams.map((location, index) => (
@@ -298,20 +298,20 @@ function MinimalStreamCard({
       {/* Divider Line */}
       <div className="absolute left-0 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 group-hover:bg-slate-900 dark:group-hover:bg-slate-300 transition-colors duration-700" />
 
-      <div className="pl-12 pr-4">
+      <div className="pl-6 sm:pl-8 md:pl-12 pr-2 sm:pr-4">
         {/* Location & Time Info */}
-        <div className="flex items-baseline justify-between mb-12">
+        <div className="flex items-baseline justify-between mb-8 sm:mb-10 md:mb-12">
           <div>
-            <h2 className="text-lg font-light tracking-widest uppercase text-slate-500 dark:text-slate-400 mb-3">
+            <h2 className="text-sm sm:text-base md:text-lg font-light tracking-widest uppercase text-slate-500 dark:text-slate-400 mb-2 sm:mb-3">
               {location.city}
             </h2>
-            <p className="text-sm text-slate-400 dark:text-slate-600">
+            <p className="text-xs sm:text-sm text-slate-400 dark:text-slate-600">
               {getFormattedOffset(location.gmtOffset)}
             </p>
           </div>
 
           {/* Flag */}
-          <div className="w-14 h-14 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
             <img
               src={getFlagUrl(location.countryCode)}
               alt={location.country}
@@ -324,7 +324,7 @@ function MinimalStreamCard({
         </div>
 
         {/* Stream Video - Full Width */}
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-10 md:mb-12">
           <div className="relative aspect-video bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
             {hasEmbed && location.embedUrl ? (
               <iframe
@@ -354,31 +354,31 @@ function MinimalStreamCard({
         </div>
 
         {/* Giant Time Display */}
-        <div className="mb-10">
-          <div className="flex items-baseline gap-2 font-light tabular-nums justify-end">
+        <div className="mb-6 sm:mb-8 md:mb-10">
+          <div className="flex items-baseline gap-1 sm:gap-2 font-light tabular-nums justify-end">
             <NumberFlow
               value={timeComponents.hours}
               format={{ minimumIntegerDigits: 2 }}
-              className="text-6xl md:text-7xl text-slate-900 dark:text-white"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-slate-900 dark:text-white"
             />
-            <span className="text-6xl md:text-7xl text-slate-300 dark:text-slate-700">:</span>
+            <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-slate-300 dark:text-slate-700">:</span>
             <NumberFlow
               value={timeComponents.minutes}
               format={{ minimumIntegerDigits: 2 }}
-              className="text-6xl md:text-7xl text-slate-900 dark:text-white"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-slate-900 dark:text-white"
             />
-            <span className="text-6xl md:text-7xl text-slate-300 dark:text-slate-700">:</span>
+            <span className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-slate-300 dark:text-slate-700">:</span>
             <NumberFlow
               value={timeComponents.seconds}
               format={{ minimumIntegerDigits: 2 }}
-              className="text-6xl md:text-7xl text-slate-900 dark:text-white"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-slate-900 dark:text-white"
             />
           </div>
         </div>
 
         {/* Country Name - Bottom */}
         <div className="text-right">
-          <p className="text-2xl font-light text-slate-700 dark:text-slate-300 mb-2">
+          <p className="text-lg sm:text-xl md:text-2xl font-light text-slate-700 dark:text-slate-300 mb-1 sm:mb-2">
             {location.country}
           </p>
           <p className="text-xs tracking-widest uppercase text-slate-400 dark:text-slate-600">

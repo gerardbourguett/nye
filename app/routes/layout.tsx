@@ -28,19 +28,19 @@ export default function Layout() {
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50"
       >
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
           <Link to="/">
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="text-2xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent"
+              className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent"
             >
               #2026Live
             </motion.div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-6 text-sm font-medium">
+          <div className="hidden md:flex gap-4 lg:gap-6 text-sm font-medium">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const active = isActive(link.to);
@@ -65,7 +65,7 @@ export default function Layout() {
           </div>
 
           {/* Mobile Navigation */}
-          <div className="flex md:hidden gap-4">
+          <div className="flex md:hidden gap-2 sm:gap-3">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const active = isActive(link.to);
@@ -74,13 +74,13 @@ export default function Layout() {
                 <Link key={link.to} to={link.to}>
                   <motion.div
                     whileTap={{ scale: 0.9 }}
-                    className={`p-2 rounded-lg transition-all ${
+                    className={`p-1.5 sm:p-2 rounded-lg transition-all ${
                       active
                         ? "bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400"
                         : "hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
-                    <Icon size={20} />
+                    <Icon size={18} className="sm:w-5 sm:h-5" />
                   </motion.div>
                 </Link>
               );

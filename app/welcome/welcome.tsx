@@ -137,7 +137,7 @@ export function Welcome() {
         className="container mx-auto px-4 py-12"
       >
         {/* Hero Section */}
-        <motion.div variants={itemVariants} className="text-center mb-16 mt-12">
+        <motion.div variants={itemVariants} className="text-center mb-12 md:mb-16 mt-8 md:mt-12 px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -150,23 +150,23 @@ export function Welcome() {
                 transition={{ duration: ANIMATION_DURATIONS.hover }}
                 className="p-2 bg-sky-100 dark:bg-sky-900/20 rounded-full"
               >
-                <Music size={24} className="text-sky-600" />
+                <Music size={20} className="text-sky-600 sm:w-6 sm:h-6" />
               </motion.div>
             </div>
             <p
-              className="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium"
+              className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium"
               style={{ fontFamily: FONTS.sans }}
             >
               In tribute to
             </p>
             <h1
-              className="text-4xl md:text-5xl font-bold mb-3 text-slate-900 dark:text-white"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 text-slate-900 dark:text-white px-4"
               style={{ fontFamily: FONTS.serif }}
             >
               Tommy Rey
             </h1>
             <motion.p
-              className="text-lg md:text-xl text-sky-600 dark:text-sky-400 max-w-2xl mx-auto leading-relaxed font-medium italic"
+              className="text-base sm:text-lg md:text-xl text-sky-600 dark:text-sky-400 max-w-2xl mx-auto leading-relaxed font-medium italic px-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{
@@ -180,7 +180,7 @@ export function Welcome() {
           </motion.div>
 
           <motion.h2
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light mb-4 text-slate-700 dark:text-slate-300"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light mb-4 text-slate-700 dark:text-slate-300"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{
@@ -205,34 +205,34 @@ export function Welcome() {
         </motion.div>
 
         {/* Year Progress Bar */}
-        <motion.div variants={itemVariants} className="max-w-4xl mx-auto mb-16">
+        <motion.div variants={itemVariants} className="max-w-4xl mx-auto mb-12 md:mb-16 px-4">
           <Card className="border border-slate-200 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900">
-            <CardContent className="p-8">
-              <div className="text-center mb-8">
+            <CardContent className="p-4 sm:p-6 md:p-8">
+              <div className="text-center mb-6 md:mb-8">
                 <h3
-                  className="text-2xl font-medium text-slate-900 dark:text-white mb-2"
+                  className="text-xl sm:text-2xl font-medium text-slate-900 dark:text-white mb-2"
                   style={{ fontFamily: FONTS.serif }}
                 >
                   Year Progress
                 </h3>
                 <p
-                  className="text-slate-600 dark:text-slate-400"
+                  className="text-sm sm:text-base text-slate-600 dark:text-slate-400"
                   style={{ fontFamily: FONTS.sans }}
                 >
                   Journey through {getCurrentYear()}
                 </p>
               </div>
 
-              <div className="flex justify-between items-center mb-6">
+              <div className="flex justify-between items-center mb-4 md:mb-6 gap-2">
                 <span
-                  className="text-lg font-medium text-slate-700 dark:text-slate-300"
+                  className="text-sm sm:text-base md:text-lg font-medium text-slate-700 dark:text-slate-300"
                   style={{ fontFamily: FONTS.sans }}
                 >
                   {getCurrentYear()}
                 </span>
-                <div className="text-center">
+                <div className="text-center flex-1">
                   <div
-                    className="text-4xl md:text-5xl font-bold text-sky-500 tabular-nums mb-1"
+                    className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-sky-500 tabular-nums mb-1"
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
@@ -242,11 +242,11 @@ export function Welcome() {
                         maximumFractionDigits: 5,
                       }}
                     />
-                    <span className="text-3xl md:text-4xl">%</span>
+                    <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl">%</span>
                   </div>
                 </div>
                 <span
-                  className="text-lg font-medium text-slate-700 dark:text-slate-300"
+                  className="text-sm sm:text-base md:text-lg font-medium text-slate-700 dark:text-slate-300"
                   style={{ fontFamily: FONTS.sans }}
                 >
                   {getNextYear()}
@@ -269,10 +269,10 @@ export function Welcome() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-4">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 text-center">
+                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-2 sm:p-3 md:p-4">
                   <div
-                    className="text-2xl font-semibold text-sky-600 mb-1"
+                    className="text-lg sm:text-xl md:text-2xl font-semibold text-sky-600 mb-1"
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
@@ -282,15 +282,15 @@ export function Welcome() {
                     />
                   </div>
                   <div
-                    className="text-sm text-slate-600 dark:text-slate-400 font-medium"
+                    className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium"
                     style={{ fontFamily: FONTS.sans }}
                   >
                     Days Passed
                   </div>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-4">
+                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-2 sm:p-3 md:p-4">
                   <div
-                    className="text-2xl font-semibold text-sky-600 mb-1"
+                    className="text-lg sm:text-xl md:text-2xl font-semibold text-sky-600 mb-1"
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
@@ -303,15 +303,15 @@ export function Welcome() {
                     />
                   </div>
                   <div
-                    className="text-sm text-slate-600 dark:text-slate-400 font-medium"
+                    className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium"
                     style={{ fontFamily: FONTS.sans }}
                   >
                     Days Remaining
                   </div>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-4">
+                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-2 sm:p-3 md:p-4">
                   <div
-                    className="text-2xl font-semibold text-sky-600 mb-1"
+                    className="text-lg sm:text-xl md:text-2xl font-semibold text-sky-600 mb-1"
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
@@ -319,7 +319,7 @@ export function Welcome() {
                     />
                   </div>
                   <div
-                    className="text-sm text-slate-600 dark:text-slate-400 font-medium"
+                    className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium"
                     style={{ fontFamily: FONTS.sans }}
                   >
                     Hours Passed
@@ -331,22 +331,22 @@ export function Welcome() {
         </motion.div>
 
         {/* Countdown Clock */}
-        <motion.div variants={itemVariants} className="max-w-5xl mx-auto mb-16">
-          <div className="mb-12 text-center">
+        <motion.div variants={itemVariants} className="max-w-5xl mx-auto mb-12 md:mb-16 px-4">
+          <div className="mb-8 md:mb-12 text-center">
             <h2
-              className="text-3xl md:text-4xl text-slate-900 dark:text-white mb-4 font-medium"
+              className="text-2xl sm:text-3xl md:text-4xl text-slate-900 dark:text-white mb-3 md:mb-4 font-medium"
               style={{ fontFamily: FONTS.serif }}
             >
               Countdown to New Year
             </h2>
             <p
-              className="text-slate-600 dark:text-slate-400 text-lg"
+              className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-400"
               style={{ fontFamily: FONTS.sans }}
             >
               Until the celebration begins
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
             {createCountdownItems(timeLeft).map((item, index) => (
               <motion.div
                 key={index}
@@ -354,9 +354,9 @@ export function Welcome() {
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <Card className="border border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-600 transition-all duration-300 shadow-lg hover:shadow-xl bg-white dark:bg-slate-900">
-                  <CardContent className="pt-8 pb-8 text-center">
+                  <CardContent className="pt-4 pb-4 sm:pt-6 sm:pb-6 md:pt-8 md:pb-8 text-center">
                     <div
-                      className="text-5xl md:text-6xl font-bold text-sky-500 tabular-nums mb-3"
+                      className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-sky-500 tabular-nums mb-2 md:mb-3"
                       style={{ fontFamily: FONTS.mono }}
                     >
                       <NumberFlow
@@ -365,7 +365,7 @@ export function Welcome() {
                       />
                     </div>
                     <div
-                      className="text-sm md:text-base text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide"
+                      className="text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide"
                       style={{ fontFamily: FONTS.sans }}
                     >
                       {item.label}
