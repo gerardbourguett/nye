@@ -16,43 +16,48 @@ interface StreamLocation {
 const STREAM_LOCATIONS: StreamLocation[] = [
   {
     id: "1",
+    city: "Auckland",
+    country: "New Zealand",
+    countryCode: "nz",
+    timezone: "Pacific/Auckland",
+    gmtOffset: 46800, // UTC+13
+    embedUrl: "https://www.youtube.com/live/E_2YyW2WWrM",
+  },
+  {
+    id: "2",
     city: "Sydney",
     country: "Australia",
     countryCode: "au",
     timezone: "Australia/Sydney",
     gmtOffset: 39600, // UTC+11
+    embedUrl: "https://www.youtube.com/live/5uZa3-RMFos",
   },
   {
-    id: "2",
+    id: "3",
     city: "Tokyo",
     country: "Japan",
     countryCode: "jp",
     timezone: "Asia/Tokyo",
     gmtOffset: 32400, // UTC+9
-  },
-  {
-    id: "3",
-    city: "Dubai",
-    country: "United Arab Emirates",
-    countryCode: "ae",
-    timezone: "Asia/Dubai",
-    gmtOffset: 14400, // UTC+4
+    embedUrl: "https://www.youtube.com/live/_k-5U7IeK8g",
   },
   {
     id: "4",
-    city: "London",
-    country: "United Kingdom",
-    countryCode: "gb",
-    timezone: "Europe/London",
-    gmtOffset: 0, // UTC+0
+    city: "Bishkek",
+    country: "Kyrgyzstan",
+    countryCode: "kg",
+    timezone: "Asia/Bishkek",
+    gmtOffset: 21600, // UTC+6
+    embedUrl: "https://www.youtube.com/live/GQRnp3GLx1U",
   },
   {
     id: "5",
-    city: "New York",
-    country: "United States",
-    countryCode: "us",
-    timezone: "America/New_York",
-    gmtOffset: -18000, // UTC-5
+    city: "Berlin",
+    country: "Germany",
+    countryCode: "de",
+    timezone: "Europe/Berlin",
+    gmtOffset: 3600, // UTC+1
+    embedUrl: "https://www.youtube.com/live/61b3Jty73Zo",
   },
   {
     id: "6",
@@ -61,6 +66,7 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "cl",
     timezone: "America/Santiago",
     gmtOffset: -10800, // UTC-3
+    embedUrl: "https://www.youtube.com/live/8w5RcuHgyck",
   },
 ];
 
@@ -105,6 +111,23 @@ export default function StreamComponent() {
     const zoneTime = new Date(utcTime + gmtOffset * 1000);
     const nextYear = new Date(zoneTime.getFullYear() + 1, 0, 1, 0, 0, 0);
     return nextYear.getTime() - zoneTime.getTime();
+  };
+
+  const getYouTubeEmbedUrl = (url: string): string => {
+    try {
+      const urlObj = new URL(url);
+      let videoId = "";
+
+      if (urlObj.pathname.includes("/live/")) {
+        videoId = urlObj.pathname.split("/live/")[1];
+      } else if (urlObj.searchParams.has("v")) {
+        videoId = urlObj.searchParams.get("v") || "";
+      }
+
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1`;
+    } catch {
+      return "";
+    }
   };
 
   // Ordenar por cercanía a medianoche
@@ -228,26 +251,34 @@ export default function StreamComponent() {
                         isExpanded ? "aspect-video" : "aspect-video"
                       } bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-800 flex items-center justify-center relative overflow-hidden`}
                     >
-                      {/* Placeholder for video embed */}
-                      <div className="text-center p-8">
-                        <div className="mb-4">
-                          <div className="inline-block p-4 bg-white dark:bg-slate-800 rounded-full mb-3">
-                            <Radio
-                              size={isExpanded ? 48 : 32}
-                              className="text-slate-400"
-                            />
+                      {location.embedUrl ? (
+                        <iframe
+                          className="w-full h-full absolute inset-0"
+                          src={getYouTubeEmbedUrl(location.embedUrl)}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                        />
+                      ) : (
+                        <div className="text-center p-8">
+                          <div className="mb-4">
+                            <div className="inline-block p-4 bg-white dark:bg-slate-800 rounded-full mb-3">
+                              <Radio
+                                size={isExpanded ? 48 : 32}
+                                className="text-slate-400"
+                              />
+                            </div>
                           </div>
+                          <p className="text-slate-500 dark:text-slate-400 text-sm">
+                            Stream placeholder
+                          </p>
+                          <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">
+                            Add your video embed URL
+                          </p>
                         </div>
-                        <p className="text-slate-500 dark:text-slate-400 text-sm">
-                          Stream placeholder
-                        </p>
-                        <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">
-                          Add your video embed URL
-                        </p>
-                      </div>
+                      )}
 
                       {/* Live Badge */}
-                      <div className="absolute top-3 left-3">
+                      <div className="absolute top-3 left-3 z-10">
                         <div className="flex items-center gap-2 px-3 py-1.5 bg-red-500 rounded-full shadow-lg">
                           <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
                           <span className="text-white text-xs font-bold">
@@ -258,7 +289,7 @@ export default function StreamComponent() {
 
                       {/* Near Midnight Badge */}
                       {isNewYearSoon && (
-                        <div className="absolute top-3 right-3">
+                        <div className="absolute top-3 right-3 z-10">
                           <div className="flex items-center gap-2 px-3 py-1.5 bg-sky-500 rounded-full shadow-lg">
                             <Clock size={14} className="text-white" />
                             <span className="text-white text-xs font-bold">
