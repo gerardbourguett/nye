@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "motion/react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import NumberFlow from "@number-flow/react";
 import timezoneData from "~/lib/timezone.json";
 import { useGSAP } from "@gsap/react";
@@ -87,7 +88,7 @@ export default function RoadComponent() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-6 py-20 max-w-5xl">
+      <div className="container mx-auto px-6 py-20 max-w-7xl">
         {/* Minimal Header */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -120,7 +121,7 @@ export default function RoadComponent() {
         </motion.div>
 
         {/* Time Zones List - Vertical, Clean */}
-        <div className="space-y-16">
+        <div className="space-y-20">
           {sortedOffsets.map((offset, index) => {
             const zonesInGroup = groupedZones[offset];
             const timeUntil = getTimeUntil2026(offset);
@@ -128,14 +129,11 @@ export default function RoadComponent() {
             const countdown = formatTimeUntil(timeUntil);
             const timeComponents = getTimeComponents(offset);
 
-            // Solo mostrar el primero de cada grupo para simplicidad minimalista
-            const representativeZone = zonesInGroup[0];
-
             return (
               <MinimalZoneCard
                 key={offset}
                 offset={offset}
-                zone={representativeZone}
+                zones={zonesInGroup}
                 zonesCount={zonesInGroup.length}
                 isNewYearSoon={isNewYearSoon}
                 countdown={countdown}
@@ -163,10 +161,10 @@ export default function RoadComponent() {
   );
 }
 
-// Componente de tarjeta minimalista
+// Componente de tarjeta minimalista con scroll horizontal
 function MinimalZoneCard({
   offset,
-  zone,
+  zones,
   zonesCount,
   isNewYearSoon,
   countdown,
@@ -176,7 +174,7 @@ function MinimalZoneCard({
   index,
 }: {
   offset: number;
-  zone: Timezone;
+  zones: Timezone[];
   zonesCount: number;
   isNewYearSoon: boolean;
   countdown: { days: number; hours: number; minutes: number; seconds: number };
@@ -186,9 +184,48 @@ function MinimalZoneCard({
   index: number;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(cardRef, { once: true, amount: 0.5 });
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(cardRef, { once: true, amount: 0.3 });
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // GSAP subtle hover
+  // Check scroll position
+  const checkScroll = () => {
+    if (!scrollContainerRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
+    setCanScrollLeft(scrollLeft > 0);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+  };
+
+  useEffect(() => {
+    checkScroll();
+    const container = scrollContainerRef.current;
+    if (container) {
+      container.addEventListener("scroll", checkScroll);
+      return () => container.removeEventListener("scroll", checkScroll);
+    }
+  }, []);
+
+  // GSAP smooth scroll
+  const scrollTo = (direction: "left" | "right") => {
+    if (!scrollContainerRef.current) return;
+
+    const container = scrollContainerRef.current;
+    const scrollAmount = 400;
+    const targetScroll =
+      direction === "left"
+        ? container.scrollLeft - scrollAmount
+        : container.scrollLeft + scrollAmount;
+
+    gsap.to(container, {
+      scrollLeft: targetScroll,
+      duration: 0.8,
+      ease: "power3.out",
+      onUpdate: checkScroll,
+    });
+  };
+
+  // GSAP subtle hover on main card
   useGSAP(() => {
     if (!cardRef.current) return;
 
@@ -245,18 +282,6 @@ function MinimalZoneCard({
               {zonesCount} {zonesCount === 1 ? "zone" : "zones"}
             </p>
           </div>
-
-          {/* Flag */}
-          <div className="w-12 h-12 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
-            <img
-              src={getFlagUrl(zone.countryCode)}
-              alt={zone.countryName}
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
-            />
-          </div>
         </div>
 
         {/* Giant Time Display */}
@@ -267,13 +292,17 @@ function MinimalZoneCard({
               format={{ minimumIntegerDigits: 2 }}
               className="text-7xl md:text-8xl text-slate-900 dark:text-white"
             />
-            <span className="text-7xl md:text-8xl text-slate-300 dark:text-slate-700 animate-pulse">:</span>
+            <span className="text-7xl md:text-8xl text-slate-300 dark:text-slate-700 animate-pulse">
+              :
+            </span>
             <NumberFlow
               value={timeComponents.minutes}
               format={{ minimumIntegerDigits: 2 }}
               className="text-7xl md:text-8xl text-slate-900 dark:text-white"
             />
-            <span className="text-7xl md:text-8xl text-slate-300 dark:text-slate-700 animate-pulse">:</span>
+            <span className="text-7xl md:text-8xl text-slate-300 dark:text-slate-700 animate-pulse">
+              :
+            </span>
             <NumberFlow
               value={timeComponents.seconds}
               format={{ minimumIntegerDigits: 2 }}
@@ -282,14 +311,55 @@ function MinimalZoneCard({
           </div>
         </div>
 
-        {/* Location */}
-        <div className="mb-6">
-          <p className="text-lg font-light text-slate-700 dark:text-slate-300">
-            {zone.countryName}
-          </p>
-          <p className="text-sm text-slate-400 dark:text-slate-600">
-            {zone.zoneName.split("/").pop()}
-          </p>
+        {/* Horizontal Scrollable Zones */}
+        <div className="relative mb-6">
+          {/* Navigation Buttons */}
+          {canScrollLeft && (
+            <motion.button
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              onClick={() => scrollTo("left")}
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-full shadow-lg hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+              aria-label="Scroll left"
+            >
+              <ChevronLeft size={20} className="text-slate-600 dark:text-slate-400" />
+            </motion.button>
+          )}
+
+          {canScrollRight && (
+            <motion.button
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              onClick={() => scrollTo("right")}
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-full shadow-lg hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+              aria-label="Scroll right"
+            >
+              <ChevronRight size={20} className="text-slate-600 dark:text-slate-400" />
+            </motion.button>
+          )}
+
+          {/* Scrollable Container */}
+          <div
+            ref={scrollContainerRef}
+            className="flex gap-4 overflow-x-auto scrollbar-hide scroll-smooth"
+            style={{
+              scrollbarWidth: "none",
+              msOverflowStyle: "none",
+            }}
+          >
+            {zones.map((zone, zoneIndex) => (
+              <ZoneItem
+                key={`${zone.zoneName}-${zoneIndex}`}
+                zone={zone}
+                getFlagUrl={getFlagUrl}
+                index={zoneIndex}
+              />
+            ))}
+          </div>
+
+          {/* Gradient fade on edges */}
+          <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-white dark:from-slate-950 to-transparent pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-white dark:from-slate-950 to-transparent pointer-events-none" />
         </div>
 
         {/* Countdown - Ultra minimal */}
@@ -327,6 +397,93 @@ function MinimalZoneCard({
               <div className="w-2 h-2 rounded-full bg-slate-900 dark:bg-white" />
             </motion.div>
           )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+// Individual Zone Item Component
+function ZoneItem({
+  zone,
+  getFlagUrl,
+  index,
+}: {
+  zone: Timezone;
+  getFlagUrl: (code: string) => string;
+  index: number;
+}) {
+  const itemRef = useRef<HTMLDivElement>(null);
+
+  // GSAP hover animation
+  useGSAP(() => {
+    if (!itemRef.current) return;
+
+    const handleMouseEnter = () => {
+      gsap.to(itemRef.current, {
+        y: -4,
+        scale: 1.02,
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    };
+
+    const handleMouseLeave = () => {
+      gsap.to(itemRef.current, {
+        y: 0,
+        scale: 1,
+        duration: 0.3,
+        ease: "power2.inOut",
+      });
+    };
+
+    itemRef.current.addEventListener("mouseenter", handleMouseEnter);
+    itemRef.current.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      if (itemRef.current) {
+        itemRef.current.removeEventListener("mouseenter", handleMouseEnter);
+        itemRef.current.removeEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+  }, []);
+
+  return (
+    <motion.div
+      ref={itemRef}
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: index * 0.05, duration: 0.5 }}
+      className="flex-shrink-0 w-48 cursor-pointer"
+    >
+      <div className="border border-slate-200 dark:border-slate-800 rounded-lg p-4 hover:border-slate-400 dark:hover:border-slate-600 transition-colors">
+        {/* Flag & Country */}
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-10 h-10 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 flex-shrink-0">
+            <img
+              src={getFlagUrl(zone.countryCode)}
+              alt={zone.countryName}
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className="text-sm font-light text-slate-900 dark:text-white truncate">
+              {zone.countryName}
+            </h3>
+            <p className="text-xs text-slate-400 dark:text-slate-600 truncate">
+              {zone.zoneName.split("/").pop()}
+            </p>
+          </div>
+        </div>
+
+        {/* Country Code */}
+        <div className="bg-slate-100 dark:bg-slate-900 rounded px-2 py-1 text-center">
+          <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-light tracking-widest">
+            {zone.countryCode}
+          </span>
         </div>
       </div>
     </motion.div>
