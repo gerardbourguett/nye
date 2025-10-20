@@ -8,13 +8,15 @@ import {
   Graticule,
 } from "react-simple-maps";
 
-// URL del archivo de zonas horarias local
-const TIMEZONES_URL = "/data/combined-now.json";
+// URL del archivo de zonas horarias local (TopoJSON)
+const TIMEZONES_URL = "/data/timezones.json";
 
 interface TimezoneFeature {
   type: string;
   properties: {
-    tzid: string;
+    tzid?: string;
+    time_zone?: string; // Para el formato TopoJSON (UTC+XX:XX)
+    zone?: number; // Offset numérico
   };
   geometry: any;
   rsmKey?: string;
@@ -36,76 +38,64 @@ export default function MapComponent() {
     return () => clearInterval(interval);
   }, []);
 
-  // Calcular el estado de cada zona horaria basado en su hora local
+  // Calcular el estado de cada zona horaria basado en su offset UTC
   useEffect(() => {
     const calculateTimezoneStatus = () => {
       const status: TimezoneStatus = {};
       const now = currentTime;
 
-      // Para cada zona horaria, calculamos su hora local y determinamos su estado
-      // Usamos Intl para obtener información de la zona horaria
-      const getTimezoneStatus = (tzid: string): "celebrated" | "celebrating" | "waiting" => {
-        try {
-          // Obtener la hora actual en esa zona horaria
-          const formatter = new Intl.DateTimeFormat('en-US', {
-            timeZone: tzid,
-            hour: 'numeric',
-            minute: 'numeric',
-            hour12: false,
-          });
+      // Función para calcular el estado basándose en el offset UTC (en horas)
+      const getStatusByOffset = (offsetHours: number): "celebrated" | "celebrating" | "waiting" => {
+        // Calcular la hora local en esa zona
+        const utcHours = now.getUTCHours();
+        const utcMinutes = now.getUTCMinutes();
+        const utcMonth = now.getUTCMonth() + 1; // 0-based
+        const utcDate = now.getUTCDate();
 
-          const parts = formatter.formatToParts(now);
-          const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0');
-          const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0');
+        // Aplicar el offset
+        let localHours = utcHours + offsetHours;
+        let localDate = utcDate;
+        let localMonth = utcMonth;
 
-          // Obtener el día del año en esa zona
-          const dateFormatter = new Intl.DateTimeFormat('en-US', {
-            timeZone: tzid,
-            day: 'numeric',
-            month: 'numeric',
-            year: 'numeric',
-          });
-
-          const dateParts = dateFormatter.formatToParts(now);
-          const day = parseInt(dateParts.find(p => p.type === 'day')?.value || '1');
-          const month = parseInt(dateParts.find(p => p.type === 'month')?.value || '1');
-          const year = parseInt(dateParts.find(p => p.type === 'year')?.value || '2025');
-
-          const currentYear = new Date().getFullYear();
-          const nextYear = currentYear + 1;
-
-          // Si es 1 de enero del próximo año después de las 00:30
-          if (year === nextYear && month === 1 && day === 1 && (hour > 0 || minute >= 30)) {
-            return "celebrated"; // Ya celebró
-          }
-          // Si es 31 de diciembre cerca de medianoche (23:30 - 23:59) o 1 de enero 00:00-00:29
-          else if (
-            (year === currentYear && month === 12 && day === 31 && hour === 23 && minute >= 30) ||
-            (year === nextYear && month === 1 && day === 1 && hour === 0 && minute < 30)
-          ) {
-            return "celebrating"; // Celebrando ahora
-          }
-          // En cualquier otro caso
-          else {
-            return "waiting"; // Esperando
-          }
-        } catch {
-          return "waiting";
+        // Ajustar si pasamos de día
+        if (localHours >= 24) {
+          localHours -= 24;
+          localDate += 1;
+        } else if (localHours < 0) {
+          localHours += 24;
+          localDate -= 1;
         }
+
+        // Determinar el estado para Año Nuevo
+        const currentYear = now.getFullYear();
+
+        // Si es 1 de enero
+        if (localMonth === 1 && localDate === 1) {
+          // Si es después de las 00:30, ya celebró
+          if (localHours > 0 || (localHours === 0 && utcMinutes >= 30)) {
+            return "celebrated";
+          }
+          // Si es entre 00:00 y 00:29, está celebrando
+          else {
+            return "celebrating";
+          }
+        }
+        // Si es 31 de diciembre
+        else if (localMonth === 12 && localDate === 31) {
+          // Si es después de las 23:30, está celebrando
+          if (localHours === 23 && utcMinutes >= 30) {
+            return "celebrating";
+          }
+        }
+
+        return "waiting";
       };
 
-      // Calcular el estado de algunas zonas principales
-      // En producción, esto se haría para todas las zonas del GeoJSON
-      const mainTimezones = [
-        "Pacific/Auckland", "Australia/Sydney", "Asia/Tokyo", "Asia/Shanghai",
-        "Asia/Dubai", "Europe/Moscow", "Europe/Paris", "Europe/London",
-        "Africa/Lagos", "America/New_York", "America/Chicago", "America/Denver",
-        "America/Los_Angeles", "America/Santiago", "Pacific/Honolulu"
-      ];
-
-      mainTimezones.forEach(tzid => {
-        status[tzid] = getTimezoneStatus(tzid);
-      });
+      // Calcular para todos los offsets posibles (de -12 a +14)
+      for (let offset = -12; offset <= 14; offset += 0.5) {
+        const key = `UTC${offset >= 0 ? '+' : ''}${offset}`;
+        status[key] = getStatusByOffset(offset);
+      }
 
       setTimezoneStatus(status);
     };
@@ -114,8 +104,22 @@ export default function MapComponent() {
   }, [currentTime]);
 
   // Función para obtener el color según el estado de la zona
-  const getColorByTimezone = (tzid: string): string => {
-    const status = timezoneStatus[tzid] || "waiting";
+  const getColorByTimezone = (properties: TimezoneFeature['properties']): string => {
+    // Intentar obtener el offset de diferentes formas
+    let offsetKey = "";
+
+    if (properties.zone !== undefined) {
+      // Usar el offset numérico si está disponible
+      const zone = properties.zone;
+      offsetKey = `UTC${zone >= 0 ? '+' : ''}${zone}`;
+    } else if (properties.time_zone) {
+      // Usar la cadena time_zone directamente
+      offsetKey = properties.time_zone.replace('±', '+');
+    } else if (properties.tzid) {
+      offsetKey = properties.tzid;
+    }
+
+    const status = timezoneStatus[offsetKey] || "waiting";
 
     switch (status) {
       case "celebrated":
@@ -205,13 +209,13 @@ export default function MapComponent() {
             <Graticule stroke="#334155" strokeWidth={0.2} strokeOpacity={0.3} />
             <Geographies geography={TIMEZONES_URL}>
               {({ geographies }) =>
-                geographies.map((geo: TimezoneFeature) => {
-                  const tzid = geo.properties.tzid;
-                  const fillColor = getColorByTimezone(tzid);
+                geographies.map((geo: TimezoneFeature, index: number) => {
+                  const fillColor = getColorByTimezone(geo.properties);
+                  const geoId = geo.properties.tzid || geo.properties.time_zone || `tz-${index}`;
 
                   return (
                     <Geography
-                      key={`${tzid}-${geo.rsmKey || Math.random()}`}
+                      key={`${geoId}-${geo.rsmKey || index}`}
                       geography={geo}
                       fill={fillColor}
                       stroke="#1e293b"
