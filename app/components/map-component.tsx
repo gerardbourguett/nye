@@ -8,11 +8,20 @@ import {
   Graticule,
 } from "react-simple-maps";
 
-// URL del mapa mundial en TopoJSON (Natural Earth)
-const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+// URL del archivo de zonas horarias local
+const TIMEZONES_URL = "/data/combined-now.json";
+
+interface TimezoneFeature {
+  type: string;
+  properties: {
+    tzid: string;
+  };
+  geometry: any;
+  rsmKey?: string;
+}
 
 interface TimezoneStatus {
-  [key: string]: "celebrated" | "celebrating" | "waiting";
+  [tzid: string]: "celebrated" | "celebrating" | "waiting";
 }
 
 export default function MapComponent() {
@@ -27,33 +36,76 @@ export default function MapComponent() {
     return () => clearInterval(interval);
   }, []);
 
-  // Calcular el estado de cada zona horaria
+  // Calcular el estado de cada zona horaria basado en su hora local
   useEffect(() => {
     const calculateTimezoneStatus = () => {
       const status: TimezoneStatus = {};
       const now = currentTime;
-      const currentUTCHours = now.getUTCHours();
-      const currentUTCMinutes = now.getUTCMinutes();
 
-      // Por ahora, usamos una lógica simplificada basada en UTC offset
-      // TODO: Implementar lógica real con datos de timezone-boundary-builder
+      // Para cada zona horaria, calculamos su hora local y determinamos su estado
+      // Usamos Intl para obtener información de la zona horaria
+      const getTimezoneStatus = (tzid: string): "celebrated" | "celebrating" | "waiting" => {
+        try {
+          // Obtener la hora actual en esa zona horaria
+          const formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: tzid,
+            hour: 'numeric',
+            minute: 'numeric',
+            hour12: false,
+          });
 
-      for (let offset = -12; offset <= 14; offset++) {
-        const zoneHours = (currentUTCHours + offset + 24) % 24;
+          const parts = formatter.formatToParts(now);
+          const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0');
+          const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0');
 
-        // Si es medianoche (00:00) consideramos que está celebrando
-        if (zoneHours === 0 && currentUTCMinutes < 30) {
-          status[`UTC${offset >= 0 ? '+' : ''}${offset}`] = "celebrating";
+          // Obtener el día del año en esa zona
+          const dateFormatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: tzid,
+            day: 'numeric',
+            month: 'numeric',
+            year: 'numeric',
+          });
+
+          const dateParts = dateFormatter.formatToParts(now);
+          const day = parseInt(dateParts.find(p => p.type === 'day')?.value || '1');
+          const month = parseInt(dateParts.find(p => p.type === 'month')?.value || '1');
+          const year = parseInt(dateParts.find(p => p.type === 'year')?.value || '2025');
+
+          const currentYear = new Date().getFullYear();
+          const nextYear = currentYear + 1;
+
+          // Si es 1 de enero del próximo año después de las 00:30
+          if (year === nextYear && month === 1 && day === 1 && (hour > 0 || minute >= 30)) {
+            return "celebrated"; // Ya celebró
+          }
+          // Si es 31 de diciembre cerca de medianoche (23:30 - 23:59) o 1 de enero 00:00-00:29
+          else if (
+            (year === currentYear && month === 12 && day === 31 && hour === 23 && minute >= 30) ||
+            (year === nextYear && month === 1 && day === 1 && hour === 0 && minute < 30)
+          ) {
+            return "celebrating"; // Celebrando ahora
+          }
+          // En cualquier otro caso
+          else {
+            return "waiting"; // Esperando
+          }
+        } catch {
+          return "waiting";
         }
-        // Si ya pasó medianoche (de 00:30 a 23:59)
-        else if (zoneHours > 0 || (zoneHours === 0 && currentUTCMinutes >= 30)) {
-          status[`UTC${offset >= 0 ? '+' : ''}${offset}`] = "celebrated";
-        }
-        // Si aún no llega medianoche
-        else {
-          status[`UTC${offset >= 0 ? '+' : ''}${offset}`] = "waiting";
-        }
-      }
+      };
+
+      // Calcular el estado de algunas zonas principales
+      // En producción, esto se haría para todas las zonas del GeoJSON
+      const mainTimezones = [
+        "Pacific/Auckland", "Australia/Sydney", "Asia/Tokyo", "Asia/Shanghai",
+        "Asia/Dubai", "Europe/Moscow", "Europe/Paris", "Europe/London",
+        "Africa/Lagos", "America/New_York", "America/Chicago", "America/Denver",
+        "America/Los_Angeles", "America/Santiago", "Pacific/Honolulu"
+      ];
+
+      mainTimezones.forEach(tzid => {
+        status[tzid] = getTimezoneStatus(tzid);
+      });
 
       setTimezoneStatus(status);
     };
@@ -61,8 +113,10 @@ export default function MapComponent() {
     calculateTimezoneStatus();
   }, [currentTime]);
 
-  // Función para obtener el color según el estado
-  const getColorByStatus = (status: "celebrated" | "celebrating" | "waiting") => {
+  // Función para obtener el color según el estado de la zona
+  const getColorByTimezone = (tzid: string): string => {
+    const status = timezoneStatus[tzid] || "waiting";
+
     switch (status) {
       case "celebrated":
         return "#0ea5e9"; // sky-500 - Ya celebró
@@ -71,7 +125,7 @@ export default function MapComponent() {
       case "waiting":
         return "#64748b"; // slate-500 - Esperando
       default:
-        return "#94a3b8"; // slate-400
+        return "#64748b"; // slate-500
     }
   };
 
@@ -138,26 +192,43 @@ export default function MapComponent() {
           className="w-full bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl"
         >
           <ComposableMap
-            projection="geoMercator"
+            projection="geoEqualEarth"
             projectionConfig={{
-              scale: 147,
+              scale: 160,
+              center: [0, 10],
             }}
+            width={800}
+            height={450}
             className="w-full h-auto"
           >
-            <Sphere id="sphere" stroke="#e2e8f0" strokeWidth={0.5} fill="transparent" />
-            <Graticule stroke="#e2e8f0" strokeWidth={0.3} />
-            <Geographies geography={GEO_URL}>
+            <Sphere id="sphere" stroke="#334155" strokeWidth={0.5} fill="transparent" />
+            <Graticule stroke="#334155" strokeWidth={0.2} strokeOpacity={0.3} />
+            <Geographies geography={TIMEZONES_URL}>
               {({ geographies }) =>
-                geographies.map((geo) => (
-                  <Geography
-                    key={geo.rsmKey}
-                    geography={geo}
-                    fill="#94a3b8"
-                    stroke="#fff"
-                    strokeWidth={0.5}
-                    className="transition-all duration-300 hover:fill-sky-300 cursor-pointer"
-                  />
-                ))
+                geographies.map((geo: TimezoneFeature) => {
+                  const tzid = geo.properties.tzid;
+                  const fillColor = getColorByTimezone(tzid);
+
+                  return (
+                    <Geography
+                      key={`${tzid}-${geo.rsmKey || Math.random()}`}
+                      geography={geo}
+                      fill={fillColor}
+                      stroke="#1e293b"
+                      strokeWidth={0.3}
+                      className="transition-all duration-500 outline-none"
+                      style={{
+                        default: { outline: "none" },
+                        hover: {
+                          fill: fillColor,
+                          opacity: 0.8,
+                          outline: "none"
+                        },
+                        pressed: { outline: "none" },
+                      }}
+                    />
+                  );
+                })
               }
             </Geographies>
           </ComposableMap>

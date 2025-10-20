@@ -8,7 +8,9 @@
       "Bash(pnpm add react-simple-maps d3-geo)",
       "Bash(pnpm run typecheck)",
       "Bash(pnpm add -D @types/react-simple-maps @types/d3-geo)",
-      "Bash(git add -A)"
+      "Bash(git add -A)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Add initial timezone map visualization (Option A)\n\n- Install react-simple-maps and d3-geo for map rendering\n- Create /map route with MapComponent\n- Add Map navigation link in layout\n- Implement basic world map with timezone status visualization\n- Add legend showing celebrated/celebrating/waiting states\n- Use Natural Earth world-atlas for initial map data\n\nNext steps:\n- Download and integrate timezone-boundary-builder GeoJSON data\n- Implement real timezone boundary coloring\n- Add animations for New Year wave progression\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Integrate timezone data and implement New Year wave visualization\n\n- Update map to use combined-now.json from public/data\n- Implement timezone status calculation using Intl API\n- Color zones based on celebration status:\n  * Celebrated (sky-500): Already in new year\n  * Celebrating (amber-500): At midnight (23:30-00:29)\n  * Waiting (slate-500): Still waiting for midnight\n- Improve map projection (geoEqualEarth) for better visual balance\n- Add smooth transitions between timezone states\n- Calculate timezone status in real-time for main timezones\n\nThe map now shows a live \"wave\" of New Year celebrations across the globe!\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
     ],
     "deny": [],
     "ask": []
