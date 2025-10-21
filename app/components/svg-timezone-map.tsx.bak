@@ -1,0 +1,742 @@
+import { useEffect, useState, useMemo } from "react";
+import { motion } from "motion/react";
+
+export default function SvgTimezoneMap() {
+  const [svgContent, setSvgContent] = useState<string>("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  useEffect(() => {
+    // Cargar el SVG
+    fetch("/data/World_Time_Zones_Map.svg")
+      .then((response) => response.text())
+      .then((data) => {
+        // Ajustar el viewBox para que el mapa se vea completo
+        let modifiedSvg = data;
+
+        // Asegurar que el SVG tenga el viewBox correcto
+        modifiedSvg = modifiedSvg.replace(
+          /width="[^"]*"\s+height="[^"]*"/,
+          'width="100%" height="100%" viewBox="0 0 1789 970" preserveAspectRatio="xMidYMid meet"'
+        );
+
+        setSvgContent(modifiedSvg);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error loading SVG:", error);
+        setIsLoading(false);
+      });
+  }, []);
+
+  // Actualizar el tiempo cada segundo
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Mapeo de offsets UTC a clases CSS del SVG
+  const offsetToClasses: { [key: string]: string[] } = {
+    "14": ["ki14"],
+    "13": ["ki13", "tk", "ws", "to"],
+    "12.75": ["nz1245"],
+    "12": ["nz12", "ru12", "um12", "mh", "nr", "ki12", "tv", "wf", "fj"],
+    "11": ["nf", "ru11", "fm11", "pg11", "sb", "vu", "nc", "coralsea11"],
+    "10.5": ["au1030"],
+    "10": ["au10", "ru10", "mp", "gu", "fm10", "pg10", "coralsea10", "au10n"],
+    "9.5": ["au930", "au930n"],
+    "9": ["ru9", "kp", "kr", "jp", "pw", "id9", "tl"],
+    "8.75": ["au845"],
+    "8": ["ru8", "mn8", "cn", "hk", "mo", "tw", "ph", "my", "bn", "sg", "id8", "ashmorecartier", "au8"],
+    "7": ["ru7", "mn7", "vn", "la", "kh", "th", "id7", "cx"],
+    "6.5": ["mm", "cc"],
+    "6": ["ru6", "kg", "bt", "bd", "io"],
+    "5.75": ["np"],
+    "5.5": ["in", "lk"],
+    "5": ["ru5", "kz", "uz", "tm", "tj", "pk", "mv", "tf5", "hm"],
+    "4.5": ["af"],
+    "4": ["ru4", "ge", "am", "az", "ae", "om", "sc", "mu", "re", "tf4"],
+    "3.5": ["ir"],
+    "3": ["ru3", "by", "abkhazia", "southossetia", "ua3", "tr", "sy", "jo", "iq", "kw", "sa", "bh", "qa", "ye", "er", "et", "dj", "so", "somaliland", "ke", "ug", "tz", "km", "yt", "mg", "tf3", "za3"],
+    "2": ["fi", "ee", "lv", "lt", "ua2", "transnistria", "md", "ro", "bg", "gr", "cy", "northerncyprus", "akrotiridhekelia", "lb", "il", "ps", "eg", "ru2", "ly", "sd", "ss", "cd2", "rw", "bi", "zm", "zw", "mw", "mz", "na", "bw", "za2", "ls", "sz"],
+    "1": ["no", "se", "dk", "pl", "cz", "sk", "hu", "si", "hr", "ba", "rs", "me", "kosovo", "mk", "al", "de", "nl", "be", "lu", "ch", "li", "at", "it", "sm", "va", "mt", "fr", "mc", "ad", "es1", "gi", "tn", "dz", "ne", "ng", "bj", "td", "cm", "cf", "cd1", "cg", "ga", "gq", "ao"],
+    "0": ["fo", "gb", "im", "gg", "je", "ie", "pt0", "es0", "ma", "eh", "gl0", "is", "mr", "ml", "sn", "gm", "gw", "gn", "sl", "lr", "ci", "bf", "gh", "tg", "st", "sh"],
+    "-1": ["pt-1", "cv"],
+    "-2": ["gl-2", "br-2", "gs"],
+    "-3": ["pm", "gf", "sr", "br-3", "py", "uy", "ar", "cl-3", "fk"],
+    "-3.5": ["ca-330"],
+    "-4": ["gl-4", "ca-4", "ca-4n", "bm", "bo", "br-4", "cl-4", "gy", "ve", "tt", "vg", "vi", "pr", "do", "ai", "mf", "sx", "bl", "ag", "kn", "ms", "gp", "dm", "mq", "lc", "vc", "gd", "bb", "bq", "cw", "aw"],
+    "-5": ["ca-5", "ca-5n", "us-5", "bs", "cu", "ht", "jm", "ky", "tc", "um-5", "mx-5", "pa", "co", "ec", "ec-5", "pe", "br-5"],
+    "-6": ["ca-6", "ca-6n", "us-6", "mx", "mx-6", "mx-6b", "bz", "gt", "sv", "hn", "ni", "cr", "ec-6", "cl-6"],
+    "-7": ["ca-7", "ca-7n", "us-7", "us-7n", "mx-7", "mx-7b"],
+    "-8": ["ca-8", "ca-8n", "us-8", "us-8n", "mx-8"],
+    "-9": ["us-9", "us-9n"],
+    "-9.5": ["w-930"],
+    "-10": ["us-10", "pf"],
+    "-11": ["as", "nu", "um-11"],
+    "-12": []
+  };
+
+  // Calcular qué zonas horarias deben pintarse según la hora actual
+  const timezoneStates = useMemo(() => {
+    const now = currentTime;
+    const utcHours = now.getUTCHours();
+    const utcMinutes = now.getUTCMinutes();
+
+    // Función para determinar el estado de una zona horaria
+    const getZoneStatus = (offset: number): "celebrated" | "celebrating" | "waiting" => {
+      // Calcular la hora local en esa zona
+      let localHours = utcHours + offset;
+
+      // Normalizar horas
+      if (localHours >= 24) localHours -= 24;
+      if (localHours < 0) localHours += 24;
+
+      // Zonas que ya pasaron medianoche (00:30 - 23:29)
+      if (localHours > 0 || (localHours === 0 && utcMinutes >= 30)) {
+        return "celebrated";
+      }
+      // Zonas que están en medianoche (23:30 - 00:29)
+      else if (localHours === 0 && utcMinutes < 30) {
+        return "celebrating";
+      }
+      else if (localHours === 23 && utcMinutes >= 30) {
+        return "celebrating";
+      }
+      // Zonas que aún esperan
+      else {
+        return "waiting";
+      }
+    };
+
+    const states: { celebrated: string[], celebrating: string[], waiting: string[] } = {
+      celebrated: [],
+      celebrating: [],
+      waiting: []
+    };
+
+    // Clasificar todas las clases según su estado
+    Object.entries(offsetToClasses).forEach(([offsetStr, classes]) => {
+      const offset = parseFloat(offsetStr);
+      const status = getZoneStatus(offset);
+      states[status].push(...classes);
+    });
+
+    return states;
+  }, [currentTime]);
+
+  // Generar CSS dinámico basado en el estado actual
+  const dynamicCSS = useMemo(() => {
+    const celebratedSelectors = timezoneStates.celebrated.map(c => `#timezone-map-container .${c}`).join(',\n            ');
+    const celebratingSelectors = timezoneStates.celebrating.map(c => `#timezone-map-container .${c}`).join(',\n            ');
+    const waitingSelectors = timezoneStates.waiting.map(c => `#timezone-map-container .${c}`).join(',\n            ');
+
+    return `
+      /* Zonas que ya pasaron medianoche - AZUL */
+      ${celebratedSelectors} {
+        fill: #3b82f6 !important;
+      }
+
+      /* Zonas en medianoche ahora - BLANCO */
+      ${celebratingSelectors} {
+        fill: #ffffff !important;
+      }
+
+      /* Zonas esperando - TRANSPARENTE */
+      ${waitingSelectors} {
+        fill: transparent !important;
+      }
+    `;
+  }, [timezoneStates]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-white dark:bg-slate-950 flex items-center justify-center">
+        <div className="text-slate-500 dark:text-slate-400">
+          <p className="text-lg">Loading timezone map...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-slate-950">
+      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 max-w-7xl">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="mb-16 sm:mb-20 md:mb-24 text-center"
+        >
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-light tracking-tight text-slate-900 dark:text-white mb-6"
+          >
+            New Year Wave
+          </motion.h1>
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="w-24 h-px bg-slate-900 dark:bg-white mx-auto mb-8"
+          />
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400"
+          >
+            Watch the world celebrate
+          </motion.p>
+        </motion.div>
+
+        {/* Legend */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+          className="flex justify-center gap-8 mb-12 text-sm"
+        >
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded-full bg-blue-500" />
+            <span className="text-slate-700 dark:text-slate-300">
+              Pasó medianoche
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded-full bg-white border border-slate-300" />
+            <span className="text-slate-700 dark:text-slate-300">
+              A 1h de medianoche
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-4 h-4 rounded-full border border-slate-300" />
+            <span className="text-slate-700 dark:text-slate-300">Esperando</span>
+          </div>
+        </motion.div>
+
+        {/* Map */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 1.2 }}
+          className="w-full bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl p-4"
+          id="timezone-map-container"
+        >
+          <style>{`
+            /* Aislar estilos solo para el contenedor del mapa */
+            /* Override SVG styles with our timezone colors */
+            /* CSS dinámico basado en hora actual */
+            ${dynamicCSS}
+
+            /* === Reglas fijas === */
+            /* UTC+12:45 */
+            #timezone-map-container .nz1245,
+            /* UTC+12 */
+            #timezone-map-container .nz12,
+            #timezone-map-container .ru12,
+            #timezone-map-container .um12,
+            #timezone-map-container .mh,
+            #timezone-map-container .nr,
+            #timezone-map-container .ki12,
+            #timezone-map-container .tv,
+            #timezone-map-container .wf,
+            #timezone-map-container .fj,
+            /* UTC+11 */
+            #timezone-map-container .nf,
+            #timezone-map-container .ru11,
+            #timezone-map-container .fm11,
+            #timezone-map-container .pg11,
+            #timezone-map-container .sb,
+            #timezone-map-container .vu,
+            #timezone-map-container .nc,
+            #timezone-map-container .coralsea11,
+            /* UTC+10:30 */
+            #timezone-map-container .au1030,
+            /* UTC+10 */
+            #timezone-map-container .au10,
+            #timezone-map-container .ru10,
+            #timezone-map-container .mp,
+            #timezone-map-container .gu,
+            #timezone-map-container .fm10,
+            #timezone-map-container .pg10,
+            #timezone-map-container .coralsea10,
+            #timezone-map-container .au10n,
+            /* UTC+9:30 */
+            #timezone-map-container .au930,
+            #timezone-map-container .au930n,
+            /* UTC+9 */
+            #timezone-map-container .ru9,
+            #timezone-map-container .kp,
+            #timezone-map-container .kr,
+            #timezone-map-container .jp,
+            #timezone-map-container .pw,
+            #timezone-map-container .id9,
+            #timezone-map-container .tl,
+            /* UTC+8:45 */
+            #timezone-map-container .au845,
+            /* UTC+8 */
+            #timezone-map-container .ru8,
+            #timezone-map-container .mn8,
+            #timezone-map-container .cn,
+            #timezone-map-container .hk,
+            #timezone-map-container .mo,
+            #timezone-map-container .tw,
+            #timezone-map-container .ph,
+            #timezone-map-container .my,
+            #timezone-map-container .bn,
+            #timezone-map-container .sg,
+            #timezone-map-container .id8,
+            #timezone-map-container .ashmorecartier,
+            #timezone-map-container .au8,
+            /* UTC+7 */
+            #timezone-map-container .ru7,
+            #timezone-map-container .mn7,
+            #timezone-map-container .vn,
+            #timezone-map-container .la,
+            #timezone-map-container .kh,
+            #timezone-map-container .th,
+            #timezone-map-container .id7,
+            #timezone-map-container .cx,
+            /* UTC+6:30 */
+            #timezone-map-container .mm,
+            #timezone-map-container .cc,
+            /* UTC+6 */
+            #timezone-map-container .ru6,
+            #timezone-map-container .kg,
+            #timezone-map-container .bt,
+            #timezone-map-container .bd,
+            #timezone-map-container .io,
+            /* UTC+5:45 */
+            #timezone-map-container .np,
+            /* UTC+5:30 */
+            #timezone-map-container .in,
+            #timezone-map-container .lk,
+            /* UTC+5 */
+            #timezone-map-container .ru5,
+            #timezone-map-container .kz,
+            #timezone-map-container .uz,
+            #timezone-map-container .tm,
+            #timezone-map-container .tj,
+            #timezone-map-container .pk,
+            #timezone-map-container .mv,
+            #timezone-map-container .tf5,
+            #timezone-map-container .hm,
+            /* UTC+4:30 */
+            #timezone-map-container .af,
+            /* UTC+4 */
+            #timezone-map-container .ru4,
+            #timezone-map-container .ge,
+            #timezone-map-container .am,
+            #timezone-map-container .az,
+            #timezone-map-container .ae,
+            #timezone-map-container .om,
+            #timezone-map-container .sc,
+            #timezone-map-container .mu,
+            #timezone-map-container .re,
+            #timezone-map-container .tf4,
+            /* UTC+3:30 */
+            #timezone-map-container .ir,
+            /* UTC+3 */
+            #timezone-map-container .ru3,
+            #timezone-map-container .by,
+            #timezone-map-container .abkhazia,
+            #timezone-map-container .southossetia,
+            #timezone-map-container .ua3,
+            #timezone-map-container .tr,
+            #timezone-map-container .sy,
+            #timezone-map-container .jo,
+            #timezone-map-container .iq,
+            #timezone-map-container .kw,
+            #timezone-map-container .sa,
+            #timezone-map-container .bh,
+            #timezone-map-container .qa,
+            #timezone-map-container .ye,
+            #timezone-map-container .er,
+            #timezone-map-container .et,
+            #timezone-map-container .dj,
+            #timezone-map-container .so,
+            #timezone-map-container .somaliland,
+            #timezone-map-container .ke,
+            #timezone-map-container .ug,
+            #timezone-map-container .tz,
+            #timezone-map-container .km,
+            #timezone-map-container .yt,
+            #timezone-map-container .mg,
+            #timezone-map-container .tf3,
+            #timezone-map-container .za3,
+            /* UTC+2 */
+            #timezone-map-container .fi,
+            #timezone-map-container .ee,
+            #timezone-map-container .lv,
+            #timezone-map-container .lt,
+            #timezone-map-container .ua2,
+            #timezone-map-container .transnistria,
+            #timezone-map-container .md,
+            #timezone-map-container .ro,
+            #timezone-map-container .bg,
+            #timezone-map-container .gr,
+            #timezone-map-container .cy,
+            #timezone-map-container .northerncyprus,
+            #timezone-map-container .akrotiridhekelia,
+            #timezone-map-container .lb,
+            #timezone-map-container .il,
+            #timezone-map-container .ps,
+            #timezone-map-container .eg,
+            #timezone-map-container .ru2,
+            #timezone-map-container .ly,
+            #timezone-map-container .sd,
+            #timezone-map-container .ss,
+            #timezone-map-container .cd2,
+            #timezone-map-container .rw,
+            #timezone-map-container .bi,
+            #timezone-map-container .zm,
+            #timezone-map-container .zw,
+            #timezone-map-container .mw,
+            #timezone-map-container .mz,
+            #timezone-map-container .na,
+            #timezone-map-container .bw,
+            #timezone-map-container .za2,
+            #timezone-map-container .ls,
+            #timezone-map-container .sz,
+            /* UTC+1 */
+            #timezone-map-container .no,
+            #timezone-map-container .se,
+            #timezone-map-container .dk,
+            #timezone-map-container .pl,
+            #timezone-map-container .cz,
+            #timezone-map-container .sk,
+            #timezone-map-container .hu,
+            #timezone-map-container .si,
+            #timezone-map-container .hr,
+            #timezone-map-container .ba,
+            #timezone-map-container .rs,
+            #timezone-map-container .me,
+            #timezone-map-container .kosovo,
+            #timezone-map-container .mk,
+            #timezone-map-container .al,
+            #timezone-map-container .de,
+            #timezone-map-container .nl,
+            #timezone-map-container .be,
+            #timezone-map-container .lu,
+            #timezone-map-container .ch,
+            #timezone-map-container .li,
+            #timezone-map-container .at,
+            #timezone-map-container .it,
+            #timezone-map-container .sm,
+            #timezone-map-container .va,
+            #timezone-map-container .mt,
+            #timezone-map-container .fr,
+            #timezone-map-container .mc,
+            #timezone-map-container .ad,
+            #timezone-map-container .es1,
+            #timezone-map-container .gi,
+            #timezone-map-container .tn,
+            #timezone-map-container .dz,
+            #timezone-map-container .ne,
+            #timezone-map-container .ng,
+            #timezone-map-container .bj,
+            #timezone-map-container .td,
+            #timezone-map-container .cm,
+            #timezone-map-container .cf,
+            #timezone-map-container .cd1,
+            #timezone-map-container .cg,
+            #timezone-map-container .ga,
+            #timezone-map-container .gq,
+            #timezone-map-container .ao,
+            #timezone-map-container .w1,
+            #timezone-map-container .w2,
+            #timezone-map-container .w3,
+            #timezone-map-container .w330,
+            #timezone-map-container .w4,
+            #timezone-map-container .w5,
+            #timezone-map-container .w530,
+            #timezone-map-container .w6,
+            #timezone-map-container .w630,
+            #timezone-map-container .w7,
+            #timezone-map-container .w8,
+            #timezone-map-container .w845,
+            #timezone-map-container .w9,
+            #timezone-map-container .w930,
+            #timezone-map-container .w10,
+            #timezone-map-container .w1030,
+            #timezone-map-container .w11,
+            #timezone-map-container .w12,
+            #timezone-map-container .w1245,
+            #timezone-map-container .w13,
+            #timezone-map-container .w14 {
+              fill: #3b82f6 !important;
+            }
+
+            /* Patrones para zonas con UTC+1 o más */
+            #timezone-map-container .nz1245,
+            #timezone-map-container .nz12,
+            #timezone-map-container .nf,
+            #timezone-map-container .au1030,
+            #timezone-map-container .au10,
+            #timezone-map-container .au930,
+            #timezone-map-container .au845,
+            #timezone-map-container .fi,
+            #timezone-map-container .ee,
+            #timezone-map-container .lv,
+            #timezone-map-container .lt,
+            #timezone-map-container .ua2,
+            #timezone-map-container .transnistria,
+            #timezone-map-container .md,
+            #timezone-map-container .ro,
+            #timezone-map-container .bg,
+            #timezone-map-container .gr,
+            #timezone-map-container .cy,
+            #timezone-map-container .northerncyprus,
+            #timezone-map-container .akrotiridhekelia,
+            #timezone-map-container .lb,
+            #timezone-map-container .il,
+            #timezone-map-container .ps,
+            #timezone-map-container .eg,
+            #timezone-map-container .no,
+            #timezone-map-container .se,
+            #timezone-map-container .dk,
+            #timezone-map-container .pl,
+            #timezone-map-container .cz,
+            #timezone-map-container .sk,
+            #timezone-map-container .hu,
+            #timezone-map-container .si,
+            #timezone-map-container .hr,
+            #timezone-map-container .ba,
+            #timezone-map-container .rs,
+            #timezone-map-container .me,
+            #timezone-map-container .kosovo,
+            #timezone-map-container .mk,
+            #timezone-map-container .al,
+            #timezone-map-container .de,
+            #timezone-map-container .nl,
+            #timezone-map-container .be,
+            #timezone-map-container .lu,
+            #timezone-map-container .ch,
+            #timezone-map-container .li,
+            #timezone-map-container .at,
+            #timezone-map-container .it,
+            #timezone-map-container .sm,
+            #timezone-map-container .va,
+            #timezone-map-container .mt,
+            #timezone-map-container .fr,
+            #timezone-map-container .mc,
+            #timezone-map-container .ad,
+            #timezone-map-container .es1,
+            #timezone-map-container .gi {
+              fill: #3b82f6 !important;
+            }
+
+            /* Zonas a una hora de medianoche (UTC-1 a UTC+0) - BLANCO */
+            /* UTC+0 */
+            #timezone-map-container .fo,
+            #timezone-map-container .gb,
+            #timezone-map-container .im,
+            #timezone-map-container .gg,
+            #timezone-map-container .je,
+            #timezone-map-container .ie,
+            #timezone-map-container .pt0,
+            #timezone-map-container .es0,
+            #timezone-map-container .ma,
+            #timezone-map-container .eh,
+            #timezone-map-container .gl0,
+            #timezone-map-container .is,
+            #timezone-map-container .mr,
+            #timezone-map-container .ml,
+            #timezone-map-container .sn,
+            #timezone-map-container .gm,
+            #timezone-map-container .gw,
+            #timezone-map-container .gn,
+            #timezone-map-container .sl,
+            #timezone-map-container .lr,
+            #timezone-map-container .ci,
+            #timezone-map-container .bf,
+            #timezone-map-container .gh,
+            #timezone-map-container .tg,
+            #timezone-map-container .st,
+            #timezone-map-container .sh,
+            #timezone-map-container .w0,
+            /* UTC-1 */
+            #timezone-map-container .pt-1,
+            #timezone-map-container .cv,
+            #timezone-map-container .w-1 {
+              fill: #ffffff !important;
+            }
+
+            /* Resto de zonas (UTC-2 en adelante) - TRANSPARENTE */
+            /* UTC-2 */
+            #timezone-map-container .gl-2,
+            #timezone-map-container .br-2,
+            #timezone-map-container .gs,
+            #timezone-map-container .w-2,
+            /* UTC-3 */
+            #timezone-map-container .pm,
+            #timezone-map-container .gf,
+            #timezone-map-container .sr,
+            #timezone-map-container .br-3,
+            #timezone-map-container .py,
+            #timezone-map-container .uy,
+            #timezone-map-container .ar,
+            #timezone-map-container .cl-3,
+            #timezone-map-container .fk,
+            #timezone-map-container .w-3,
+            /* UTC-3:30 */
+            #timezone-map-container .ca-330,
+            #timezone-map-container .w-330,
+            /* UTC-4 */
+            #timezone-map-container .gl-4,
+            #timezone-map-container .ca-4,
+            #timezone-map-container .ca-4n,
+            #timezone-map-container .bm,
+            #timezone-map-container .bo,
+            #timezone-map-container .br-4,
+            #timezone-map-container .cl-4,
+            #timezone-map-container .gy,
+            #timezone-map-container .ve,
+            #timezone-map-container .tt,
+            #timezone-map-container .vg,
+            #timezone-map-container .vi,
+            #timezone-map-container .pr,
+            #timezone-map-container .do,
+            #timezone-map-container .ai,
+            #timezone-map-container .mf,
+            #timezone-map-container .sx,
+            #timezone-map-container .bl,
+            #timezone-map-container .ag,
+            #timezone-map-container .kn,
+            #timezone-map-container .ms,
+            #timezone-map-container .gp,
+            #timezone-map-container .dm,
+            #timezone-map-container .mq,
+            #timezone-map-container .lc,
+            #timezone-map-container .vc,
+            #timezone-map-container .gd,
+            #timezone-map-container .bb,
+            #timezone-map-container .bq,
+            #timezone-map-container .cw,
+            #timezone-map-container .aw,
+            #timezone-map-container .w-4,
+            /* UTC-5 */
+            #timezone-map-container .ca-5,
+            #timezone-map-container .ca-5n,
+            #timezone-map-container .us-5,
+            #timezone-map-container .bs,
+            #timezone-map-container .cu,
+            #timezone-map-container .ht,
+            #timezone-map-container .jm,
+            #timezone-map-container .ky,
+            #timezone-map-container .tc,
+            #timezone-map-container .um-5,
+            #timezone-map-container .mx-5,
+            #timezone-map-container .pa,
+            #timezone-map-container .co,
+            #timezone-map-container .ec,
+            #timezone-map-container .ec-5,
+            #timezone-map-container .pe,
+            #timezone-map-container .br-5,
+            #timezone-map-container .w-5,
+            /* UTC-6 */
+            #timezone-map-container .ca-6,
+            #timezone-map-container .ca-6n,
+            #timezone-map-container .us-6,
+            #timezone-map-container .mx,
+            #timezone-map-container .mx-6,
+            #timezone-map-container .mx-6b,
+            #timezone-map-container .bz,
+            #timezone-map-container .gt,
+            #timezone-map-container .sv,
+            #timezone-map-container .hn,
+            #timezone-map-container .ni,
+            #timezone-map-container .cr,
+            #timezone-map-container .ec-6,
+            #timezone-map-container .cl-6,
+            #timezone-map-container .w-6,
+            /* UTC-7 */
+            #timezone-map-container .ca-7,
+            #timezone-map-container .ca-7n,
+            #timezone-map-container .us-7,
+            #timezone-map-container .us-7n,
+            #timezone-map-container .mx-7,
+            #timezone-map-container .mx-7b,
+            #timezone-map-container .w-7,
+            /* UTC-8 */
+            #timezone-map-container .ca-8,
+            #timezone-map-container .ca-8n,
+            #timezone-map-container .us-8,
+            #timezone-map-container .us-8n,
+            #timezone-map-container .mx-8,
+            #timezone-map-container .w-8,
+            /* UTC-9 */
+            #timezone-map-container .us-9,
+            #timezone-map-container .us-9n,
+            #timezone-map-container .w-9,
+            /* UTC-9:30 */
+            #timezone-map-container .w-930,
+            /* UTC-10 */
+            #timezone-map-container .us-10,
+            #timezone-map-container .pf,
+            #timezone-map-container .w-10,
+            /* UTC-11 */
+            #timezone-map-container .as,
+            #timezone-map-container .nu,
+            #timezone-map-container .um-11,
+            #timezone-map-container .w-11,
+            /* UTC-12 */
+            #timezone-map-container .w-12 {
+              fill: transparent !important;
+            }
+
+            /* Mantener estilos de bordes originales */
+            #timezone-map-container .c,
+            #timezone-map-container .z,
+            #timezone-map-container .b,
+            #timezone-map-container .s,
+            #timezone-map-container .d,
+            #timezone-map-container .l,
+            #timezone-map-container .m,
+            #timezone-map-container .p,
+            #timezone-map-container .t {
+              fill: none !important;
+            }
+
+            /* Ajustar el SVG al contenedor */
+            #timezone-map-container svg {
+              width: 100%;
+              height: auto;
+              display: block;
+            }
+
+            #timezone-map-container #svg3262 {
+              width: 100%;
+              height: auto;
+              max-width: 100%;
+            }
+          `}</style>
+
+          <div
+            dangerouslySetInnerHTML={{ __html: svgContent }}
+            className="w-full flex items-center justify-center"
+          />
+        </motion.div>
+
+        {/* Info Display */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1 }}
+          className="text-center mt-12 text-slate-500 dark:text-slate-400"
+        >
+          <p className="text-sm tracking-wider">
+            Hora actual UTC: {currentTime.toUTCString()}
+          </p>
+        </motion.div>
+      </div>
+    </div>
+  );
+}

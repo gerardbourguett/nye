@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "motion/react";
 import {
   ComposableMap,
@@ -7,131 +7,107 @@ import {
   Sphere,
   Graticule,
 } from "react-simple-maps";
+import { feature } from "topojson-client";
+import type { Topology, GeometryCollection } from "topojson-specification";
 
-// URL del archivo de zonas horarias local (TopoJSON)
-const TIMEZONES_URL = "/data/timezones.json";
+interface TimezoneProperties {
+  tzid?: string;
+  time_zone?: string;
+  zone?: number;
+}
 
 interface TimezoneFeature {
   type: string;
-  properties: {
-    tzid?: string;
-    time_zone?: string; // Para el formato TopoJSON (UTC+XX:XX)
-    zone?: number; // Offset numérico
-  };
+  properties: TimezoneProperties;
   geometry: any;
   rsmKey?: string;
 }
 
-interface TimezoneStatus {
-  [tzid: string]: "celebrated" | "celebrating" | "waiting";
-}
-
 export default function MapComponent() {
-  const [currentTime, setCurrentTime] = useState(new Date());
-  const [timezoneStatus, setTimezoneStatus] = useState<TimezoneStatus>({});
+  const [topoData, setTopoData] = useState<Topology | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
+  // Cargar el archivo TopoJSON
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(interval);
+    fetch("/data/combined-with-oceans-now.json")
+      .then((response) => response.json())
+      .then((data) => {
+        setTopoData(data);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error loading timezone data:", error);
+        setIsLoading(false);
+      });
   }, []);
 
-  // Calcular el estado de cada zona horaria basado en su offset UTC
-  useEffect(() => {
-    const calculateTimezoneStatus = () => {
-      const status: TimezoneStatus = {};
-      const now = currentTime;
+  // Convertir TopoJSON a GeoJSON
+  const geoData = useMemo(() => {
+    if (!topoData) return null;
 
-      // Función para calcular el estado basándose en el offset UTC (en horas)
-      const getStatusByOffset = (offsetHours: number): "celebrated" | "celebrating" | "waiting" => {
-        // Calcular la hora local en esa zona
-        const utcHours = now.getUTCHours();
-        const utcMinutes = now.getUTCMinutes();
-        const utcMonth = now.getUTCMonth() + 1; // 0-based
-        const utcDate = now.getUTCDate();
+    // Buscar el objeto de geometrías en el TopoJSON
+    const objectKey = Object.keys(topoData.objects)[0];
+    const geometries = topoData.objects[objectKey] as GeometryCollection;
 
-        // Aplicar el offset
-        let localHours = utcHours + offsetHours;
-        let localDate = utcDate;
-        let localMonth = utcMonth;
+    return feature(topoData, geometries);
+  }, [topoData]);
 
-        // Ajustar si pasamos de día
-        if (localHours >= 24) {
-          localHours -= 24;
-          localDate += 1;
-        } else if (localHours < 0) {
-          localHours += 24;
-          localDate -= 1;
-        }
+  // Calcular el estado de cada zona horaria (versión estática para pruebas)
+  const getTimezoneStatus = (offsetHours: number): "celebrated" | "celebrating" | "waiting" => {
+    // Simulamos medianoche del 21 de octubre de 2025 (00:00 UTC del 21)
+    // Para ver la "ola" de celebración
 
-        // Determinar el estado para Año Nuevo
-        const currentYear = now.getFullYear();
-
-        // Si es 1 de enero
-        if (localMonth === 1 && localDate === 1) {
-          // Si es después de las 00:30, ya celebró
-          if (localHours > 0 || (localHours === 0 && utcMinutes >= 30)) {
-            return "celebrated";
-          }
-          // Si es entre 00:00 y 00:29, está celebrando
-          else {
-            return "celebrating";
-          }
-        }
-        // Si es 31 de diciembre
-        else if (localMonth === 12 && localDate === 31) {
-          // Si es después de las 23:30, está celebrando
-          if (localHours === 23 && utcMinutes >= 30) {
-            return "celebrating";
-          }
-        }
-
-        return "waiting";
-      };
-
-      // Calcular para todos los offsets posibles (de -12 a +14)
-      for (let offset = -12; offset <= 14; offset += 0.5) {
-        const key = `UTC${offset >= 0 ? '+' : ''}${offset}`;
-        status[key] = getStatusByOffset(offset);
-      }
-
-      setTimezoneStatus(status);
-    };
-
-    calculateTimezoneStatus();
-  }, [currentTime]);
+    // Zonas que ya pasaron medianoche del 21 (UTC+1 hacia el este)
+    if (offsetHours >= 1) {
+      return "celebrated";
+    }
+    // Zonas a una hora de medianoche (UTC-1 a UTC+0)
+    else if (offsetHours >= -1 && offsetHours < 1) {
+      return "celebrating";
+    }
+    // Resto de zonas (aún están en el 20 de octubre)
+    else {
+      return "waiting";
+    }
+  };
 
   // Función para obtener el color según el estado de la zona
-  const getColorByTimezone = (properties: TimezoneFeature['properties']): string => {
-    // Intentar obtener el offset de diferentes formas
-    let offsetKey = "";
+  const getColorByTimezone = (properties: TimezoneProperties): string => {
+    let offset = 0;
 
     if (properties.zone !== undefined) {
-      // Usar el offset numérico si está disponible
-      const zone = properties.zone;
-      offsetKey = `UTC${zone >= 0 ? '+' : ''}${zone}`;
+      offset = properties.zone;
     } else if (properties.time_zone) {
-      // Usar la cadena time_zone directamente
-      offsetKey = properties.time_zone.replace('±', '+');
-    } else if (properties.tzid) {
-      offsetKey = properties.tzid;
+      // Parsear strings como "UTC+5" o "UTC-3"
+      const match = properties.time_zone.match(/UTC([+-]?\d+\.?\d*)/);
+      if (match) {
+        offset = parseFloat(match[1]);
+      }
     }
 
-    const status = timezoneStatus[offsetKey] || "waiting";
+    const status = getTimezoneStatus(offset);
 
     switch (status) {
       case "celebrated":
-        return "#0ea5e9"; // sky-500 - Ya celebró
+        return "#3b82f6"; // blue-500 - Ya pasó medianoche
       case "celebrating":
-        return "#f59e0b"; // amber-500 - Celebrando ahora
+        return "#ffffff"; // white - A una hora de medianoche
       case "waiting":
-        return "#64748b"; // slate-500 - Esperando
+        return "transparent"; // Sin pintar
       default:
-        return "#64748b"; // slate-500
+        return "transparent";
     }
   };
+
+  if (isLoading || !geoData) {
+    return (
+      <div className="min-h-screen bg-white dark:bg-slate-950 flex items-center justify-center">
+        <div className="text-slate-500 dark:text-slate-400">
+          <p className="text-lg">Loading timezone map...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
@@ -175,16 +151,20 @@ export default function MapComponent() {
           className="flex justify-center gap-8 mb-12 text-sm"
         >
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-sky-500" />
-            <span className="text-slate-700 dark:text-slate-300">Celebrated</span>
+            <div className="w-4 h-4 rounded-full bg-blue-500" />
+            <span className="text-slate-700 dark:text-slate-300">
+              Pasó medianoche
+            </span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-amber-500 animate-pulse" />
-            <span className="text-slate-700 dark:text-slate-300">Celebrating</span>
+            <div className="w-4 h-4 rounded-full bg-white border border-slate-300" />
+            <span className="text-slate-700 dark:text-slate-300">
+              A 1h de medianoche
+            </span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-slate-500" />
-            <span className="text-slate-700 dark:text-slate-300">Waiting</span>
+            <div className="w-4 h-4 rounded-full border border-slate-300" />
+            <span className="text-slate-700 dark:text-slate-300">Esperando</span>
           </div>
         </motion.div>
 
@@ -205,13 +185,25 @@ export default function MapComponent() {
             height={450}
             className="w-full h-auto"
           >
-            <Sphere id="sphere" stroke="#334155" strokeWidth={0.5} fill="transparent" />
-            <Graticule stroke="#334155" strokeWidth={0.2} strokeOpacity={0.3} />
-            <Geographies geography={TIMEZONES_URL}>
+            <Sphere
+              id="sphere"
+              stroke="#334155"
+              strokeWidth={0.5}
+              fill="transparent"
+            />
+            <Graticule
+              stroke="#334155"
+              strokeWidth={0.2}
+              strokeOpacity={0.3}
+            />
+            <Geographies geography={geoData}>
               {({ geographies }) =>
                 geographies.map((geo: TimezoneFeature, index: number) => {
                   const fillColor = getColorByTimezone(geo.properties);
-                  const geoId = geo.properties.tzid || geo.properties.time_zone || `tz-${index}`;
+                  const geoId =
+                    geo.properties.tzid ||
+                    geo.properties.time_zone ||
+                    `tz-${index}`;
 
                   return (
                     <Geography
@@ -226,7 +218,7 @@ export default function MapComponent() {
                         hover: {
                           fill: fillColor,
                           opacity: 0.8,
-                          outline: "none"
+                          outline: "none",
                         },
                         pressed: { outline: "none" },
                       }}
@@ -238,7 +230,7 @@ export default function MapComponent() {
           </ComposableMap>
         </motion.div>
 
-        {/* Current Time Display */}
+        {/* Info Display */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -246,7 +238,7 @@ export default function MapComponent() {
           className="text-center mt-12 text-slate-500 dark:text-slate-400"
         >
           <p className="text-sm tracking-wider">
-            UTC TIME: {currentTime.toUTCString()}
+            Simulación: 21 de Octubre 2025, 00:00 UTC
           </p>
         </motion.div>
       </div>

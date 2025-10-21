@@ -81,7 +81,7 @@ export default function Layout() {
                         : "hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
-                    <Icon size={18} className="sm:w-5 sm:h-5" />
+                    <Icon className="w-5 h-5" />
                   </motion.div>
                 </Link>
               );

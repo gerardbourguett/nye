@@ -1,6 +1,6 @@
 // oxlint-disable no-empty-pattern
 import type { Route } from "./+types/map";
-import MapComponent from "~/components/map-component";
+import SvgTimezoneMap from "~/components/svg-timezone-map";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -14,5 +14,5 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function MapPage() {
-  return <MapComponent />;
+  return <SvgTimezoneMap />;
 }
