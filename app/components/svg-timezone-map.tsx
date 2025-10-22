@@ -330,7 +330,7 @@ export default function SvgTimezoneMap() {
       // Si offset es +5, su medianoche local del 21 oct es 21 oct 00:00 +5 = 20 oct 19:00 UTC
       // Fórmula: medianoche_utc = medianoche_local - offset
       const midnightUTC =
-        Date.UTC(2025, 9, 21, 0, 0, 0) - offset * 60 * 60 * 1000;
+        Date.UTC(2026, 0, 1, 0, 0, 0) - offset * 60 * 60 * 1000;
 
       // Diferencia entre ahora y la medianoche de esa zona (en milisegundos)
       const diff = now.getTime() - midnightUTC;
@@ -399,15 +399,19 @@ export default function SvgTimezoneMap() {
 
   // Generar CSS dinámico basado en el estado actual
   const dynamicCSS = useMemo(() => {
-    const celebratedSelectors = timezoneStates.celebrated
-      .map((c) => `#timezone-map-container .${c}`)
-      .join(",\n            ");
-    const celebratingSelectors = timezoneStates.celebrating
-      .map((c) => `#timezone-map-container .${c}`)
-      .join(",\n            ");
-    const waitingSelectors = timezoneStates.waiting
-      .map((c) => `#timezone-map-container .${c}`)
-      .join(",\n            ");
+    // Función para generar selectores incluyendo variantes con " c"
+    const generateSelectors = (classes: string[]) => {
+      return classes
+        .flatMap((c) => [
+          `#timezone-map-container .${c}`,
+          `#timezone-map-container .${c}.c`,
+        ])
+        .join(",\n            ");
+    };
+
+    const celebratedSelectors = generateSelectors(timezoneStates.celebrated);
+    const celebratingSelectors = generateSelectors(timezoneStates.celebrating);
+    const waitingSelectors = generateSelectors(timezoneStates.waiting);
 
     return `
       /* Zonas que ya pasaron medianoche - AZUL BRILLANTE con sombra */
