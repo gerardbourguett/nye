@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { X, Menu, MapPin } from "lucide-react";
+import { motion } from "motion/react";
+import { X } from "lucide-react";
 
 // Paleta de colores para distinguir husos horarios seleccionados
 const TIMEZONE_COLORS = [
@@ -68,7 +68,6 @@ export default function InteractiveTimezoneMap() {
   const [svgContent, setSvgContent] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
   const [selectedTimezones, setSelectedTimezones] = useState<Set<string>>(new Set());
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   // Cargar SVG
   useEffect(() => {
@@ -221,27 +220,27 @@ export default function InteractiveTimezoneMap() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16 max-w-7xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
-          className="mb-12 sm:mb-16 text-center"
+          className="mb-8 sm:mb-12 text-center"
         >
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-slate-900 dark:text-white mb-4"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-slate-900 dark:text-white mb-4"
           >
-            Interactive Map
+            Explore Timezones
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             animate={{ opacity: 1, scaleX: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="w-24 h-px bg-slate-900 dark:bg-white mx-auto mb-6"
+            className="w-24 h-px bg-slate-900 dark:bg-white mx-auto mb-4"
           />
           <motion.p
             initial={{ opacity: 0 }}
@@ -249,164 +248,127 @@ export default function InteractiveTimezoneMap() {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400"
           >
-            Select timezones to highlight
+            Click to select • {selectedTimezones.size > 0 ? `${selectedTimezones.size} selected` : 'No zones selected'}
           </motion.p>
         </motion.div>
 
-        {/* Main Content: Sidebar + Map */}
-        <div className="relative flex gap-6">
-          {/* Mobile Toggle Button */}
-          <button
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="lg:hidden fixed top-24 left-4 z-50 p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full shadow-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-            aria-label="Toggle sidebar"
-          >
-            {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-
-          {/* Sidebar */}
-          <AnimatePresence>
-            {isSidebarOpen && (
-              <motion.aside
-                initial={{ x: -300, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: -300, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="fixed lg:sticky top-24 left-0 h-[calc(100vh-8rem)] lg:h-auto w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden z-40 lg:z-0"
-              >
-                <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-                  <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-lg font-medium text-slate-900 dark:text-white">
-                      Time Zones
-                    </h2>
-                    {selectedTimezones.size > 0 && (
-                      <button
-                        onClick={clearAll}
-                        className="text-xs text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 font-medium transition-colors"
-                      >
-                        Clear All
-                      </button>
-                    )}
-                  </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {selectedTimezones.size === 0
-                      ? "No zones selected"
-                      : `${selectedTimezones.size} zone${selectedTimezones.size > 1 ? "s" : ""} selected`}
-                  </p>
-                </div>
-
-                {/* Scrollable List */}
-                <div className="overflow-y-auto h-[calc(100%-5rem)] p-4 space-y-2">
-                  {timezonesList.map((tz, index) => {
-                    const isSelected = selectedTimezones.has(tz.offset);
-                    const colorIndex = Array.from(selectedTimezones).indexOf(tz.offset);
-                    const color = colorIndex !== -1 ? TIMEZONE_COLORS[colorIndex % TIMEZONE_COLORS.length] : null;
-
-                    return (
-                      <motion.button
-                        key={tz.offset}
-                        onClick={() => toggleTimezone(tz.offset)}
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className={`w-full flex items-center gap-3 p-3 rounded-lg border transition-all text-left ${
-                          isSelected
-                            ? "border-slate-400 dark:border-slate-600 bg-slate-50 dark:bg-slate-800"
-                            : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
-                        }`}
-                      >
-                        <div className="flex-shrink-0">
-                          <div
-                            className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
-                              isSelected
-                                ? "bg-sky-500 border-sky-500"
-                                : "border-slate-300 dark:border-slate-600"
-                            }`}
-                          >
-                            {isSelected && (
-                              <svg
-                                className="w-3 h-3 text-white"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={3}
-                                  d="M5 13l4 4L19 7"
-                                />
-                              </svg>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium text-slate-900 dark:text-white text-sm">
-                              {formatOffset(tz.offset)}
-                            </span>
-                            {color && (
-                              <div
-                                className="w-3 h-3 rounded-full border border-slate-300 dark:border-slate-600"
-                                style={{ backgroundColor: color.bg }}
-                              />
-                            )}
-                          </div>
-                          <span className="text-xs text-slate-500 dark:text-slate-400">
-                            {tz.zoneCount} region{tz.zoneCount !== 1 ? "s" : ""}
-                          </span>
-                        </div>
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </motion.aside>
-            )}
-          </AnimatePresence>
-
-          {/* Map Container */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex-1 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl p-4"
-            id="timezone-map-container"
-          >
-            {selectedTimezones.size === 0 && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="text-center p-8 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded-xl">
-                  <MapPin size={48} className="mx-auto mb-4 text-slate-400" />
-                  <p className="text-slate-600 dark:text-slate-400 text-lg font-light">
-                    Select time zones from the sidebar
-                  </p>
-                  <p className="text-slate-500 dark:text-slate-500 text-sm mt-2">
-                    to highlight regions on the map
-                  </p>
-                </div>
+        {/* Map Container */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl p-6 sm:p-8 mb-8 sm:mb-12"
+          id="timezone-map-container"
+        >
+          {selectedTimezones.size === 0 && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+              <div className="text-center p-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl">
+                <div className="text-6xl mb-4">🌍</div>
+                <p className="text-slate-700 dark:text-slate-300 text-lg font-medium mb-2">
+                  Select timezones below
+                </p>
+                <p className="text-slate-500 dark:text-slate-500 text-sm">
+                  Click any timezone to highlight regions on the map
+                </p>
               </div>
-            )}
+            </div>
+          )}
 
-            <style>{dynamicCSS}</style>
+          <style>{dynamicCSS}</style>
 
-            <div
-              dangerouslySetInnerHTML={{ __html: svgContent }}
-              className="w-full flex items-center justify-center"
-            />
-          </motion.div>
-        </div>
+          <div
+            dangerouslySetInnerHTML={{ __html: svgContent }}
+            className="w-full flex items-center justify-center"
+          />
+        </motion.div>
 
-        {/* Selected Legend */}
+        {/* Timezone Selector */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="bg-slate-50 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden"
+        >
+          {/* Header */}
+          <div className="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-light text-slate-900 dark:text-white mb-2">
+                  Time Zones
+                </h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  {selectedTimezones.size === 0
+                    ? "Click any timezone to highlight on the map"
+                    : `${selectedTimezones.size} timezone${selectedTimezones.size > 1 ? "s" : ""} selected`}
+                </p>
+              </div>
+              {selectedTimezones.size > 0 && (
+                <motion.button
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  onClick={clearAll}
+                  className="px-6 py-3 bg-sky-500 hover:bg-sky-600 text-white rounded-full font-medium text-sm transition-all shadow-lg hover:shadow-xl"
+                >
+                  Clear All
+                </motion.button>
+              )}
+            </div>
+          </div>
+
+          {/* Timezone Pills Grid */}
+          <div className="p-6 sm:p-8">
+            <div className="flex flex-wrap gap-3">
+              {timezonesList.map((tz) => {
+                const isSelected = selectedTimezones.has(tz.offset);
+                const colorIndex = Array.from(selectedTimezones).indexOf(tz.offset);
+                const color = colorIndex !== -1 ? TIMEZONE_COLORS[colorIndex % TIMEZONE_COLORS.length] : null;
+
+                return (
+                  <motion.button
+                    key={tz.offset}
+                    onClick={() => toggleTimezone(tz.offset)}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`group relative px-6 py-3 rounded-full font-medium text-sm transition-all ${
+                      isSelected
+                        ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg"
+                        : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-600 hover:shadow-md"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      {color && (
+                        <div
+                          className="w-3 h-3 rounded-full ring-2 ring-white"
+                          style={{ backgroundColor: color.border }}
+                        />
+                      )}
+                      <span className="font-semibold">{formatOffset(tz.offset)}</span>
+                      <span className={`text-xs ${isSelected ? "text-white/80" : "text-slate-500 dark:text-slate-400"}`}>
+                        ({tz.zoneCount})
+                      </span>
+                      {isSelected && (
+                        <X size={14} className="ml-1 opacity-70 group-hover:opacity-100" />
+                      )}
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Selected Legend (only show if selections exist) */}
         {selectedTimezones.size > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="mt-8 p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800"
+            transition={{ delay: 0.6 }}
+            className="mt-8 p-6 sm:p-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg"
           >
-            <h3 className="text-sm font-medium text-slate-900 dark:text-white mb-4">
-              Selected Time Zones
+            <h3 className="text-lg font-medium text-slate-900 dark:text-white mb-4">
+              Color Legend
             </h3>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
               {Array.from(selectedTimezones).map((offset, index) => {
                 const color = TIMEZONE_COLORS[index % TIMEZONE_COLORS.length];
                 const tz = timezonesList.find((t) => t.offset === offset);
@@ -414,18 +376,23 @@ export default function InteractiveTimezoneMap() {
                 return (
                   <div
                     key={offset}
-                    className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700"
+                    className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700"
                   >
                     <div
-                      className="w-3 h-3 rounded-full"
-                      style={{ backgroundColor: color.bg, border: `1px solid ${color.border}` }}
+                      className="w-6 h-6 rounded-lg flex-shrink-0 shadow-sm"
+                      style={{
+                        backgroundColor: color.bg,
+                        border: `2px solid ${color.border}`
+                      }}
                     />
-                    <span className="text-sm font-medium text-slate-900 dark:text-white">
-                      {formatOffset(offset)}
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
-                      ({tz?.zoneCount} regions)
-                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                        {formatOffset(offset)}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {tz?.zoneCount} regions
+                      </p>
+                    </div>
                   </div>
                 );
               })}
