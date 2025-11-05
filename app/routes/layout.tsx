@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Link, Outlet, useLocation } from "react-router";
-import { Globe, Heart, Home, Radio, Map } from "lucide-react";
+import { Globe, Heart, Home, Radio, Map, MapPinned } from "lucide-react";
 
 export default function Layout() {
   const location = useLocation();
@@ -18,6 +18,7 @@ export default function Layout() {
     { to: "/roadto2026", label: "Road To 2026", icon: Globe },
     { to: "/stream", label: "Stream", icon: Radio },
     { to: "/map", label: "Map", icon: Map },
+    { to: "/interactive-map", label: "Interactive", icon: MapPinned },
   ];
 
   return (
