@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { Palette, X, Sparkles, Zap, Cpu } from "lucide-react";
-import { useTheme, ThemeTemplate } from "~/contexts/theme-context";
+import { useTheme } from "~/contexts/theme-context";
+import type { ThemeTemplate } from "~/contexts/theme-context";
 
 export function ThemeSelector() {
   const [isOpen, setIsOpen] = useState(false);

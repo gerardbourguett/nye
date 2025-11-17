@@ -134,7 +134,7 @@ export function useConfetti() {
       decay: 0.94,
       startVelocity: 30,
       colors: orangeColors,
-      shapes: ["star"],
+      shapes: ["star" as const],
       scalar: 1.5,
     };
 

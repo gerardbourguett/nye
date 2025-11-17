@@ -9,5 +9,6 @@ export default [
     route("map", "routes/map.tsx"),
     route("interactive-map", "routes/interactive-map.tsx"),
     route("stats", "routes/stats.tsx"),
+    route("globe", "routes/globe.tsx"),
   ]),
 ] satisfies RouteConfig;
