@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Link, Outlet, useLocation } from "react-router";
 import { Globe, Heart, Home, Radio, Map, MapPinned } from "lucide-react";
+import { ThemeSelector } from "~/components/theme-selector";
 
 export default function Layout() {
   const location = useLocation();
@@ -93,6 +94,9 @@ export default function Layout() {
 
       {/* Page Content */}
       <Outlet />
+
+      {/* Theme Selector - Floating Button */}
+      <ThemeSelector />
     </div>
   );
 }
