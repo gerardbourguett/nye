@@ -37,9 +37,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="#2026Live" />
 
-        {/* Theme colors */}
-        <meta name="theme-color" content="#0ea5e9" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+        {/* Theme colors - 2026 Orange */}
+        <meta name="theme-color" content="#f97316" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#1a1412" media="(prefers-color-scheme: dark)" />
 
         <Meta />
         <Links />

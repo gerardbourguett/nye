@@ -129,12 +129,16 @@ export function Welcome() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white relative overflow-hidden">
+      {/* Gradient Mesh Background - 2026 Theme */}
+      <div className="fixed inset-0 gradient-mesh-orange opacity-30 dark:opacity-20 pointer-events-none" />
+      <div className="fixed inset-0 bg-white/60 dark:bg-slate-950/80 pointer-events-none backdrop-blur-3xl" />
+
       <motion.main
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="container mx-auto px-4 py-12"
+        className="container mx-auto px-4 py-12 relative z-10"
       >
         {/* Hero Section */}
         <motion.div variants={itemVariants} className="text-center mb-12 md:mb-16 mt-8 md:mt-12 px-4">
@@ -148,9 +152,9 @@ export function Welcome() {
               <motion.div
                 whileHover={{ rotate: 180, scale: 1.1 }}
                 transition={{ duration: ANIMATION_DURATIONS.hover }}
-                className="p-2 bg-sky-100 dark:bg-sky-900/20 rounded-full"
+                className="p-2 bg-primary/10 dark:bg-primary/20 rounded-full glow-orange"
               >
-                <Music size={20} className="text-sky-600 sm:w-6 sm:h-6" />
+                <Music size={20} className="text-primary sm:w-6 sm:h-6" />
               </motion.div>
             </div>
             <p
@@ -166,7 +170,7 @@ export function Welcome() {
               Tommy Rey
             </h1>
             <motion.p
-              className="text-base sm:text-lg md:text-xl text-sky-600 dark:text-sky-400 max-w-2xl mx-auto leading-relaxed font-medium italic px-4"
+              className="text-base sm:text-lg md:text-xl text-primary dark:text-accent max-w-2xl mx-auto leading-relaxed font-medium italic px-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{
@@ -190,7 +194,7 @@ export function Welcome() {
             style={{ fontFamily: FONTS.sans }}
           >
             #{getNextYear()}
-            <span className="text-sky-500 font-medium">Live</span>
+            <span className="text-gradient-orange font-medium glow-orange">Live</span>
           </motion.h2>
 
           {/* <motion.p
@@ -206,7 +210,7 @@ export function Welcome() {
 
         {/* Year Progress Bar */}
         <motion.div variants={itemVariants} className="max-w-4xl mx-auto mb-12 md:mb-16 px-4">
-          <Card className="border border-slate-200 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900">
+          <Card className="glass-orange-vivid shadow-2xl glow-orange">
             <CardContent className="p-4 sm:p-6 md:p-8">
               <div className="text-center mb-6 md:mb-8">
                 <h3
@@ -232,7 +236,7 @@ export function Welcome() {
                 </span>
                 <div className="text-center flex-1">
                   <div
-                    className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-sky-500 tabular-nums mb-1"
+                    className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary dark:text-accent tabular-nums mb-1"
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
@@ -256,7 +260,7 @@ export function Welcome() {
               <div className="relative mb-6">
                 <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-sky-400 to-sky-600 rounded-full relative"
+                    className="h-full gradient-orange-glow rounded-full relative glow-orange"
                     initial={{ width: "0%" }}
                     animate={{ width: `${yearProgress}%` }}
                     transition={{
@@ -270,9 +274,9 @@ export function Welcome() {
               </div>
 
               <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4 text-center">
-                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-2 sm:p-3 md:p-4">
+                <div className="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-2 sm:p-3 md:p-4 backdrop-blur-sm">
                   <div
-                    className="text-lg sm:text-xl md:text-2xl font-semibold text-sky-600 mb-1"
+                    className="text-lg sm:text-xl md:text-2xl font-semibold text-primary dark:text-accent mb-1"
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
@@ -288,9 +292,9 @@ export function Welcome() {
                     Days Passed
                   </div>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-2 sm:p-3 md:p-4">
+                <div className="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-2 sm:p-3 md:p-4 backdrop-blur-sm">
                   <div
-                    className="text-lg sm:text-xl md:text-2xl font-semibold text-sky-600 mb-1"
+                    className="text-lg sm:text-xl md:text-2xl font-semibold text-primary dark:text-accent mb-1"
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
@@ -309,9 +313,9 @@ export function Welcome() {
                     Days Remaining
                   </div>
                 </div>
-                <div className="bg-slate-50 dark:bg-slate-800 rounded-lg p-2 sm:p-3 md:p-4">
+                <div className="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-2 sm:p-3 md:p-4 backdrop-blur-sm">
                   <div
-                    className="text-lg sm:text-xl md:text-2xl font-semibold text-sky-600 mb-1"
+                    className="text-lg sm:text-xl md:text-2xl font-semibold text-primary dark:text-accent mb-1"
                     style={{ fontFamily: FONTS.mono }}
                   >
                     <NumberFlow
@@ -353,10 +357,10 @@ export function Welcome() {
                 whileHover={{ scale: 1.02, y: -4 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <Card className="border border-slate-200 dark:border-slate-700 hover:border-sky-300 dark:hover:border-sky-600 transition-all duration-300 shadow-lg hover:shadow-xl bg-white dark:bg-slate-900">
+                <Card className="glass-orange hover:glow-orange-strong transition-all duration-300 shadow-lg hover:shadow-2xl">
                   <CardContent className="pt-4 pb-4 sm:pt-6 sm:pb-6 md:pt-8 md:pb-8 text-center">
                     <div
-                      className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-sky-500 tabular-nums mb-2 md:mb-3"
+                      className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary dark:text-accent tabular-nums mb-2 md:mb-3"
                       style={{ fontFamily: FONTS.mono }}
                     >
                       <NumberFlow
@@ -393,22 +397,22 @@ export function Welcome() {
                 className="inline-block"
               >
                 <div className="flex items-center justify-center gap-3 mb-4">
-                  <Music size={24} className="text-sky-500" />
+                  <Music size={24} className="text-primary dark:text-accent" />
                   <p
-                    className="text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-sky-500 transition-colors"
+                    className="text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-accent transition-colors"
                     style={{ fontFamily: FONTS.serif }}
                   >
                     In Memory of Tommy Rey
                   </p>
                 </div>
                 <p
-                  className="text-slate-600 dark:text-slate-400 italic hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                  className="text-slate-600 dark:text-slate-400 italic hover:text-primary/80 dark:hover:text-accent/80 transition-colors"
                   style={{ fontFamily: FONTS.sans }}
                 >
                   "El Galeón Español" - A timeless Chilean New Year tradition
                 </p>
                 <p
-                  className="text-sm text-sky-500 mt-2 font-medium"
+                  className="text-sm text-primary dark:text-accent mt-2 font-medium"
                   style={{ fontFamily: FONTS.sans }}
                 >
                   Learn more about this tradition →
