@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { Music, Heart, Calendar, Disc3 } from "lucide-react";
 import { Card, CardContent } from "~/components/ui/card";
 import { Link } from "react-router";
+import { ShareButtons } from "~/components/share-buttons";
 
 // ============================================================================
 // CONSTANTS
@@ -334,13 +335,22 @@ export default function Tribute() {
             </p>
           </div>
 
-          <div className="text-slate-500 dark:text-slate-500">
-            <p className="mb-2 font-medium" style={{ fontFamily: FONTS.sans }}>
-              Nye.Today - Honoring Traditions
-            </p>
-            <p className="text-sm" style={{ fontFamily: FONTS.sans }}>
-              © {new Date().getFullYear()} All rights reserved
-            </p>
+          <div className="flex flex-col items-center gap-6">
+            <ShareButtons
+              title="Tribute to Tommy Rey - El Galeón Español"
+              description="Remember Tommy Rey and the iconic Chilean New Year tradition of 'El Galeón Español' - a timeless celebration song that brings families together every December 31st."
+              hashtags={["TommyRey", "ElGaleonEspanol", "ChileanTradition", "NewYear"]}
+              iconSize={48}
+            />
+
+            <div className="text-slate-500 dark:text-slate-500">
+              <p className="mb-2 font-medium" style={{ fontFamily: FONTS.sans }}>
+                Nye.Today - Honoring Traditions
+              </p>
+              <p className="text-sm" style={{ fontFamily: FONTS.sans }}>
+                © {new Date().getFullYear()} All rights reserved
+              </p>
+            </div>
           </div>
         </div>
       </motion.footer>

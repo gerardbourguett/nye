@@ -20,6 +20,7 @@ export default function Layout() {
     { to: "/stream", label: "Stream", icon: Radio },
     { to: "/map", label: "Map", icon: Map },
     { to: "/interactive-map", label: "Interactive", icon: MapPinned },
+    { to: "/stats", label: "Stats", icon: BarChart3 },
   ];
 
   return (

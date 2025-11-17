@@ -437,13 +437,22 @@ export function Welcome() {
             </Link>
           </div>
 
-          <div className="text-slate-500 dark:text-slate-500">
-            <p className="mb-2 font-medium" style={{ fontFamily: FONTS.sans }}>
-              Nye.Today - New Year's Eve {getNextYear()}
-            </p>
-            <p className="text-sm" style={{ fontFamily: FONTS.sans }}>
-              © {getCurrentYear()} All rights reserved
-            </p>
+          <div className="flex flex-col items-center gap-6">
+            <ShareButtons
+              title={`Countdown to ${getNextYear()} - Only ${timeLeft.days} days left!`}
+              description={`Join me in celebrating New Year's Eve ${getNextYear()}! Watch the live countdown at Nye.Today`}
+              hashtags={["2026Live", "NewYear", "Countdown"]}
+              iconSize={48}
+            />
+
+            <div className="text-slate-500 dark:text-slate-500">
+              <p className="mb-2 font-medium" style={{ fontFamily: FONTS.sans }}>
+                Nye.Today - New Year's Eve {getNextYear()}
+              </p>
+              <p className="text-sm" style={{ fontFamily: FONTS.sans }}>
+                © {getCurrentYear()} All rights reserved
+              </p>
+            </div>
           </div>
         </div>
       </motion.footer>

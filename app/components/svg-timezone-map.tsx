@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from "react";
 import { motion } from "motion/react";
+import { ShareButtons } from "~/components/share-buttons";
 
 export default function SvgTimezoneMap() {
   const [svgContent, setSvgContent] = useState<string>("");
@@ -575,6 +576,21 @@ export default function SvgTimezoneMap() {
           <p className="text-sm tracking-wider">
             Hora actual UTC: {currentTime.toUTCString()}
           </p>
+        </motion.div>
+
+        {/* Share Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.8, duration: 1 }}
+          className="flex justify-center mt-12"
+        >
+          <ShareButtons
+            title="Watch the New Year Wave travel across the world!"
+            description="See the New Year celebration wave moving in real-time across all time zones. Join us at Nye.Today to witness this amazing global phenomenon!"
+            hashtags={["2026Live", "NewYearWave", "GlobalCelebration"]}
+            iconSize={48}
+          />
         </motion.div>
       </div>
     </div>
