@@ -307,7 +307,7 @@ export default function InteractiveTimezoneMap() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   onClick={clearAll}
-                  className="px-6 py-3 bg-sky-500 hover:bg-sky-600 text-white rounded-full font-medium text-sm transition-all shadow-lg hover:shadow-xl"
+                  className="px-6 py-3 bg-primary hover:bg-primary/90 text-white rounded-full font-medium text-sm transition-all shadow-lg hover:shadow-xl glow-orange"
                 >
                   Clear All
                 </motion.button>
@@ -331,8 +331,8 @@ export default function InteractiveTimezoneMap() {
                     whileTap={{ scale: 0.95 }}
                     className={`group relative px-6 py-3 rounded-full font-medium text-sm transition-all ${
                       isSelected
-                        ? "bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg"
-                        : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-600 hover:shadow-md"
+                        ? "gradient-orange-glow text-white shadow-lg glow-orange"
+                        : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/40 dark:hover:border-accent/40 hover:shadow-md"
                     }`}
                   >
                     <div className="flex items-center gap-2">

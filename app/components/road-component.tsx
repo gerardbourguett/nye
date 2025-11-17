@@ -64,8 +64,12 @@ export default function RoadComponent() {
   }, [groupedZones]);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 max-w-7xl">
+    <div className="min-h-screen bg-white dark:bg-slate-950 relative overflow-hidden">
+      {/* Gradient Mesh Background - 2026 Theme */}
+      <div className="fixed inset-0 gradient-mesh-orange opacity-20 dark:opacity-15 pointer-events-none" />
+      <div className="fixed inset-0 bg-white/75 dark:bg-slate-950/85 pointer-events-none backdrop-blur-3xl" />
+
+      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 max-w-7xl relative z-10">
         {/* Minimal Header */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -267,7 +271,7 @@ const ZoneGroup = memo(function ZoneGroup({
               transition={{ duration: 2, repeat: Infinity }}
               className="ml-auto"
             >
-              <div className="w-2 h-2 rounded-full bg-sky-500" />
+              <div className="w-2 h-2 rounded-full bg-primary glow-orange" />
             </motion.div>
           )}
         </div>
@@ -285,7 +289,7 @@ const ZoneItem = memo(function ZoneItem({ zone }: { zone: Timezone }) {
   const cityName = zone.zoneName.split("/").pop() || zone.zoneName;
 
   return (
-    <div className="border border-slate-200 dark:border-slate-800 rounded-lg p-2 hover:border-slate-400 dark:hover:border-slate-600 transition-all duration-200 group cursor-pointer">
+    <div className="border border-slate-200 dark:border-slate-800 rounded-lg p-2 hover:border-primary/40 dark:hover:border-accent/40 hover:bg-primary/5 dark:hover:bg-primary/10 transition-all duration-200 group cursor-pointer">
       {/* Flag & Country Code */}
       <div className="flex items-center gap-2 mb-1.5">
         <div className="w-6 h-6 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 flex-shrink-0">
