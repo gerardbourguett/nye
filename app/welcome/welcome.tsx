@@ -6,6 +6,7 @@ import { Card, CardContent } from "~/components/ui/card";
 import { Link } from "react-router";
 import { FlipNumber } from "~/components/ui/flip-number";
 import { useConfetti } from "~/hooks/use-confetti";
+import { ShareButtons } from "~/components/share-buttons";
 
 // ============================================================================
 // CONSTANTS
