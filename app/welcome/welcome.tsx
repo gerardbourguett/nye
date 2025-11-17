@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
-import { Globe, Music, Heart } from "lucide-react";
+import { Globe, Music, Heart, Sparkles } from "lucide-react";
 import NumberFlow from "@number-flow/react";
 import { motion } from "motion/react";
 import { Card, CardContent } from "~/components/ui/card";
 import { Link } from "react-router";
+import { FlipNumber } from "~/components/ui/flip-number";
+import { useConfetti } from "~/hooks/use-confetti";
 
 // ============================================================================
 // CONSTANTS
@@ -79,6 +81,9 @@ export function Welcome() {
   });
 
   const [yearProgress, setYearProgress] = useState<number>(0);
+  const [hasFireConfetti, setHasFireConfetti] = useState(false);
+
+  const { fireConfettiRealistic, fireConfettiExplosion } = useConfetti();
 
   useEffect(() => {
     const calculateTimeLeft = () => {
@@ -102,13 +107,26 @@ export function Welcome() {
       const elapsed = now.getTime() - startOfYear.getTime();
       const newProgress = (elapsed / totalYear) * 100;
       setYearProgress(newProgress);
+
+      // Fire confetti when countdown reaches 10 seconds or less
+      if (!hasFireConfetti && difference <= 10000 && difference > 0) {
+        fireConfettiExplosion();
+        setHasFireConfetti(true);
+      }
+
+      // Fire confetti when it's exactly midnight (Happy New Year!)
+      if (difference <= 0 && difference > -1000) {
+        fireConfettiRealistic();
+        setTimeout(() => fireConfettiExplosion(), 1000);
+        setTimeout(() => fireConfettiRealistic(), 2000);
+      }
     };
 
     calculateTimeLeft();
     const timer = setInterval(calculateTimeLeft, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [hasFireConfetti, fireConfettiExplosion, fireConfettiRealistic]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -334,7 +352,7 @@ export function Welcome() {
           </Card>
         </motion.div>
 
-        {/* Countdown Clock */}
+        {/* Countdown Clock - Flip Style */}
         <motion.div variants={itemVariants} className="max-w-5xl mx-auto mb-12 md:mb-16 px-4">
           <div className="mb-8 md:mb-12 text-center">
             <h2
@@ -350,32 +368,30 @@ export function Welcome() {
               Until the celebration begins
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {createCountdownItems(timeLeft).map((item, index) => (
               <motion.div
                 key={index}
-                whileHover={{ scale: 1.02, y: -4 }}
-                transition={{ type: "spring", stiffness: 300 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 + 0.5, duration: 0.6 }}
               >
-                <Card className="glass-orange hover:glow-orange-strong transition-all duration-300 shadow-lg hover:shadow-2xl">
-                  <CardContent className="pt-4 pb-4 sm:pt-6 sm:pb-6 md:pt-8 md:pb-8 text-center">
-                    <div
-                      className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-primary dark:text-accent tabular-nums mb-2 md:mb-3"
-                      style={{ fontFamily: FONTS.mono }}
-                    >
-                      <NumberFlow
-                        value={item.value}
-                        format={{ minimumIntegerDigits: 2 }}
-                      />
-                    </div>
-                    <div
-                      className="text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wide"
-                      style={{ fontFamily: FONTS.sans }}
-                    >
-                      {item.label}
-                    </div>
-                  </CardContent>
-                </Card>
+                <div className="text-center">
+                  {/* Flip Number Display */}
+                  <div className="mb-3 md:mb-4">
+                    <FlipNumber
+                      value={item.value}
+                      className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl h-24 sm:h-32 md:h-40 lg:h-48 w-16 sm:w-24 md:w-32 lg:w-40 mx-auto"
+                    />
+                  </div>
+                  {/* Label */}
+                  <div
+                    className="text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wider"
+                    style={{ fontFamily: FONTS.sans }}
+                  >
+                    {item.label}
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
