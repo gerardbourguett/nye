@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Link, Outlet, useLocation } from "react-router";
-import { Globe, Heart, Home, Radio, Map, MapPinned } from "lucide-react";
+import { Globe, Heart, Home, Radio, Map, MapPinned, Earth, BarChart3 } from "lucide-react";
 import { ThemeSelector } from "~/components/theme-selector";
 
 export default function Layout() {
@@ -21,6 +21,7 @@ export default function Layout() {
     { to: "/map", label: "Map", icon: Map },
     { to: "/interactive-map", label: "Interactive", icon: MapPinned },
     { to: "/stats", label: "Stats", icon: BarChart3 },
+    { to: "/globe", label: "3D Globe", icon: Earth },
   ];
 
   return (
