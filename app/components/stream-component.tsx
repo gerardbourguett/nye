@@ -155,8 +155,12 @@ export default function StreamComponent() {
     .slice(0, 3); // Solo mostrar máximo 3 streams
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 max-w-7xl">
+    <div className="min-h-screen bg-white dark:bg-slate-950 relative overflow-hidden">
+      {/* Gradient Mesh Background - 2026 Theme */}
+      <div className="fixed inset-0 gradient-mesh-orange opacity-20 dark:opacity-15 pointer-events-none" />
+      <div className="fixed inset-0 bg-white/70 dark:bg-slate-950/85 pointer-events-none backdrop-blur-3xl" />
+
+      <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20 max-w-7xl relative z-10">
         {/* Minimal Header */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -170,7 +174,7 @@ export default function StreamComponent() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="inline-block mb-6 sm:mb-8"
           >
-            <div className="w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full animate-pulse" />
+            <div className="w-2 h-2 sm:w-3 sm:h-3 bg-primary rounded-full animate-pulse glow-orange" />
           </motion.div>
 
           <motion.h1
@@ -306,7 +310,7 @@ function MinimalStreamCard({
       className="relative group"
     >
       {/* Divider Line */}
-      <div className="absolute left-0 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 group-hover:bg-slate-900 dark:group-hover:bg-slate-300 transition-colors duration-700" />
+      <div className="absolute left-0 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 group-hover:bg-primary dark:group-hover:bg-accent transition-colors duration-700 group-hover:glow-orange" />
 
       <div className="pl-6 sm:pl-8 md:pl-12 pr-2 sm:pr-4">
         {/* Location & Time Info */}
@@ -333,9 +337,9 @@ function MinimalStreamCard({
           </div>
         </div>
 
-        {/* Stream Video - Full Width */}
+        {/* Stream Video - Full Width with Glassmorphism */}
         <div className="mb-8 sm:mb-10 md:mb-12">
-          <div className="relative aspect-video bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div className="relative aspect-video glass-orange overflow-hidden shadow-xl group-hover:glow-orange-strong transition-all duration-500">
             {hasEmbed && location.embedUrl ? (
               <iframe
                 className="w-full h-full"
@@ -356,8 +360,9 @@ function MinimalStreamCard({
 
             {/* Live indicator - subtle */}
             <div className="absolute top-4 left-4 z-10">
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+              <div className="flex items-center gap-2 px-3 py-1.5 glass-orange-vivid rounded-full">
+                <div className="w-2 h-2 bg-primary rounded-full animate-pulse glow-orange" />
+                <span className="text-xs font-medium tracking-wider text-primary dark:text-accent uppercase">Live</span>
               </div>
             </div>
           </div>

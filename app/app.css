@@ -57,71 +57,98 @@ body {
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+
+  /* 2026 Orange Theme - Elegant & Minimal */
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.15 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.15 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+
+  /* Primary: Elegant Orange (2026 Year Color) */
+  --primary: oklch(0.68 0.17 45);
+  --primary-foreground: oklch(1 0 0);
+
+  /* Secondary: Warm Peachy Tone */
+  --secondary: oklch(0.95 0.02 45);
+  --secondary-foreground: oklch(0.25 0.08 45);
+
+  /* Muted: Subtle warm gray */
+  --muted: oklch(0.96 0.01 45);
+  --muted-foreground: oklch(0.55 0.02 45);
+
+  /* Accent: Vibrant Orange for emphasis */
+  --accent: oklch(0.75 0.20 40);
+  --accent-foreground: oklch(1 0 0);
+
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --border: oklch(0.90 0.01 45);
+  --input: oklch(0.90 0.01 45);
+  --ring: oklch(0.68 0.17 45);
+
+  /* Chart colors with orange harmony */
+  --chart-1: oklch(0.68 0.17 45);    /* Primary orange */
+  --chart-2: oklch(0.72 0.15 60);    /* Amber accent */
+  --chart-3: oklch(0.65 0.14 30);    /* Deep coral */
+  --chart-4: oklch(0.75 0.12 75);    /* Golden */
+  --chart-5: oklch(0.70 0.10 20);    /* Warm red */
+
   --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-foreground: oklch(0.15 0 0);
+  --sidebar-primary: oklch(0.68 0.17 45);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0.02 45);
+  --sidebar-accent-foreground: oklch(0.25 0.08 45);
+  --sidebar-border: oklch(0.90 0.01 45);
+  --sidebar-ring: oklch(0.68 0.17 45);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* Dark Mode: 2026 Orange Theme - Elegant & Minimal */
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.18 0.01 45);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.18 0.01 45);
+  --popover-foreground: oklch(0.98 0 0);
+
+  /* Primary: Soft Orange glow in dark mode */
+  --primary: oklch(0.75 0.18 45);
+  --primary-foreground: oklch(0.13 0 0);
+
+  /* Secondary: Warm dark tone */
+  --secondary: oklch(0.25 0.03 45);
+  --secondary-foreground: oklch(0.98 0 0);
+
+  /* Muted: Subtle warm dark gray */
+  --muted: oklch(0.25 0.02 45);
+  --muted-foreground: oklch(0.65 0.03 45);
+
+  /* Accent: Bright orange for dark backgrounds */
+  --accent: oklch(0.72 0.19 42);
+  --accent-foreground: oklch(0.13 0 0);
+
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.75 0.18 45);
+
+  /* Chart colors optimized for dark mode */
+  --chart-1: oklch(0.75 0.18 45);    /* Primary orange */
+  --chart-2: oklch(0.78 0.16 60);    /* Amber accent */
+  --chart-3: oklch(0.70 0.15 30);    /* Deep coral */
+  --chart-4: oklch(0.80 0.14 75);    /* Golden */
+  --chart-5: oklch(0.72 0.12 20);    /* Warm red */
+
+  --sidebar: oklch(0.18 0.01 45);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.75 0.18 45);
+  --sidebar-primary-foreground: oklch(0.13 0 0);
+  --sidebar-accent: oklch(0.25 0.03 45);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.75 0.18 45);
 }
 
 @layer base {
@@ -251,16 +278,93 @@ body {
   transform: translateY(-2px);
 }
 
-/* Mejoras para los colores de Tailwind en modo dinámico */
+/* 2026 Orange Theme - Extended Palette */
 :root {
-  --tw-cyan-400: #22d3ee;
-  --tw-cyan-500: #06b6d4;
-  --tw-purple-400: #a855f7;
-  --tw-purple-500: #8b5cf6;
-  --tw-green-400: #4ade80;
-  --tw-green-500: #22c55e;
+  /* Orange shades for 2026 */
+  --orange-50: oklch(0.97 0.02 50);
+  --orange-100: oklch(0.94 0.05 50);
+  --orange-200: oklch(0.88 0.09 48);
+  --orange-300: oklch(0.81 0.13 46);
+  --orange-400: oklch(0.75 0.16 44);
+  --orange-500: oklch(0.68 0.17 45);   /* Primary */
+  --orange-600: oklch(0.60 0.16 45);
+  --orange-700: oklch(0.50 0.14 44);
+  --orange-800: oklch(0.42 0.12 43);
+  --orange-900: oklch(0.35 0.10 42);
+
+  /* Complementary warm tones */
+  --amber-400: oklch(0.78 0.14 65);
+  --amber-500: oklch(0.72 0.15 60);
+  --peach-400: oklch(0.82 0.10 50);
+  --peach-500: oklch(0.76 0.12 48);
+
+  /* Legacy Tailwind compatibility */
   --tw-orange-400: #fb923c;
   --tw-orange-500: #f97316;
+  --tw-orange-600: #ea580c;
+}
+
+/* 2026 Orange Gradients */
+.gradient-orange-warm {
+  background: linear-gradient(135deg, var(--orange-400), var(--amber-400));
+}
+
+.gradient-orange-glow {
+  background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+}
+
+.gradient-mesh-orange {
+  background:
+    radial-gradient(at 0% 0%, var(--orange-200) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, var(--amber-200) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, var(--peach-200) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, var(--orange-300) 0px, transparent 50%);
+}
+
+.text-gradient-orange {
+  background: linear-gradient(135deg, var(--orange-500), var(--amber-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism Effects - 2026 Theme */
+.glass-orange {
+  background: oklch(1 0 0 / 40%);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid oklch(1 0 0 / 20%);
+}
+
+.dark .glass-orange {
+  background: oklch(0.18 0.02 45 / 40%);
+  border: 1px solid oklch(1 0 0 / 8%);
+}
+
+.glass-orange-vivid {
+  background: linear-gradient(135deg,
+    oklch(0.75 0.10 45 / 30%),
+    oklch(0.72 0.08 50 / 30%));
+  backdrop-filter: blur(16px) saturate(200%);
+  border: 1px solid oklch(0.75 0.12 45 / 40%);
+}
+
+.dark .glass-orange-vivid {
+  background: linear-gradient(135deg,
+    oklch(0.25 0.06 45 / 30%),
+    oklch(0.22 0.04 50 / 30%));
+  border: 1px solid oklch(0.75 0.12 45 / 30%);
+}
+
+/* Orange Glow Effects */
+.glow-orange {
+  box-shadow: 0 0 20px oklch(0.75 0.18 45 / 30%),
+              0 0 40px oklch(0.75 0.18 45 / 15%);
+}
+
+.glow-orange-strong {
+  box-shadow: 0 0 30px oklch(0.75 0.18 45 / 40%),
+              0 0 60px oklch(0.75 0.18 45 / 20%),
+              0 0 90px oklch(0.75 0.18 45 / 10%);
 }
 
 /* Hide scrollbar for horizontal scroll */
@@ -271,6 +375,59 @@ body {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;  /* Chrome, Safari and Opera */
+}
+
+/* Responsive Typography - Fluid Scaling with clamp() */
+.text-responsive-xs {
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+}
+
+.text-responsive-sm {
+  font-size: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+}
+
+.text-responsive-base {
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+}
+
+.text-responsive-lg {
+  font-size: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+}
+
+.text-responsive-xl {
+  font-size: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+}
+
+.text-responsive-2xl {
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+}
+
+.text-responsive-3xl {
+  font-size: clamp(1.875rem, 1.5rem + 1.875vw, 2.5rem);
+}
+
+.text-responsive-4xl {
+  font-size: clamp(2.25rem, 1.75rem + 2.5vw, 3rem);
+}
+
+.text-responsive-5xl {
+  font-size: clamp(3rem, 2rem + 5vw, 4rem);
+}
+
+.text-responsive-6xl {
+  font-size: clamp(3.75rem, 2.5rem + 6.25vw, 5rem);
+}
+
+.text-responsive-7xl {
+  font-size: clamp(4.5rem, 3rem + 7.5vw, 6rem);
+}
+
+.text-responsive-8xl {
+  font-size: clamp(5rem, 3.5rem + 7.5vw, 7rem);
+}
+
+.text-responsive-9xl {
+  font-size: clamp(5.5rem, 4rem + 7.5vw, 8rem);
 }
 
 /* Mobile optimizations */

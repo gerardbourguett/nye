@@ -35,7 +35,7 @@ export default function Layout() {
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent"
+              className="text-lg sm:text-xl md:text-2xl font-bold text-gradient-orange"
             >
               #2026Live
             </motion.div>
@@ -54,8 +54,8 @@ export default function Layout() {
                     whileTap={{ scale: 0.95 }}
                     className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all ${
                       active
-                        ? "bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400"
-                        : "hover:text-sky-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        ? "bg-primary/10 dark:bg-primary/20 text-primary dark:text-accent glow-orange"
+                        : "hover:text-primary dark:hover:text-accent hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
                     <Icon size={16} />
@@ -78,7 +78,7 @@ export default function Layout() {
                     whileTap={{ scale: 0.9 }}
                     className={`p-1.5 sm:p-2 rounded-lg transition-all ${
                       active
-                        ? "bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400"
+                        ? "bg-primary/10 dark:bg-primary/20 text-primary dark:text-accent glow-orange"
                         : "hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
