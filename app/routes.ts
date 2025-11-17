@@ -8,5 +8,6 @@ export default [
     route("stream", "routes/stream.tsx"),
     route("map", "routes/map.tsx"),
     route("interactive-map", "routes/interactive-map.tsx"),
+    route("stats", "routes/stats.tsx"),
   ]),
 ] satisfies RouteConfig;
