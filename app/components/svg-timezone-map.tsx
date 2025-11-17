@@ -20,22 +20,22 @@ export default function SvgTimezoneMap() {
           'width="100%" height="100%" viewBox="0 0 1789 970" preserveAspectRatio="xMidYMid meet"'
         );
 
-        // Inyectar gradientes SVG justo después de la etiqueta <svg>
+        // Inyectar gradientes SVG justo después de la etiqueta <svg> - 2026 Orange Theme
         const gradients = `
           <defs>
-            <!-- Gradiente para zonas que ya celebraron -->
+            <!-- Gradiente para zonas que ya celebraron - Orange Theme -->
             <linearGradient id="celebratedGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
-              <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#60a5fa;stop-opacity:1" />
+              <stop offset="0%" style="stop-color:#ea580c;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#f97316;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#fb923c;stop-opacity:1" />
             </linearGradient>
 
-            <!-- Gradiente azul-blanco para zonas celebrando -->
+            <!-- Gradiente naranja-blanco para zonas celebrando - Orange Theme -->
             <radialGradient id="celebratingGradient" cx="50%" cy="50%" r="50%">
               <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
-              <stop offset="40%" style="stop-color:#dbeafe;stop-opacity:1" />
-              <stop offset="70%" style="stop-color:#93c5fd;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+              <stop offset="40%" style="stop-color:#fed7aa;stop-opacity:1" />
+              <stop offset="70%" style="stop-color:#fb923c;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#f97316;stop-opacity:1" />
             </radialGradient>
           </defs>
         `;
@@ -498,7 +498,7 @@ export default function SvgTimezoneMap() {
           className="flex justify-center gap-8 mb-12 text-sm"
         >
           <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-blue-500" />
+            <div className="w-4 h-4 rounded-full bg-primary" />
             <span className="text-slate-700 dark:text-slate-300">
               Pasó medianoche
             </span>

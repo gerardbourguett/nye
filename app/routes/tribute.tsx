@@ -61,12 +61,16 @@ export default function Tribute() {
   };
 
   return (
-    <div>
+    <div className="min-h-screen bg-white dark:bg-slate-950 relative overflow-hidden">
+      {/* Gradient Mesh Background - 2026 Theme */}
+      <div className="fixed inset-0 gradient-mesh-orange opacity-25 dark:opacity-15 pointer-events-none" />
+      <div className="fixed inset-0 bg-white/70 dark:bg-slate-950/85 pointer-events-none backdrop-blur-3xl" />
+
       <motion.main
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="container mx-auto px-4 py-8 sm:py-12"
+        className="container mx-auto px-4 py-8 sm:py-12 relative z-10"
       >
         {/* Hero Section */}
         <motion.div variants={itemVariants} className="text-center mb-12 sm:mb-16 md:mb-20 mt-8 sm:mt-12">
@@ -80,9 +84,9 @@ export default function Tribute() {
               <motion.div
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="p-3 sm:p-4 bg-gradient-to-br from-sky-100 to-sky-200 dark:from-sky-900/30 dark:to-sky-800/30 rounded-full"
+                className="p-3 sm:p-4 gradient-orange-warm rounded-full glow-orange"
               >
-                <Disc3 size={36} className="text-sky-600 dark:text-sky-400 sm:w-12 sm:h-12" />
+                <Disc3 size={36} className="text-primary dark:text-accent sm:w-12 sm:h-12" />
               </motion.div>
             </div>
 
@@ -94,7 +98,7 @@ export default function Tribute() {
             </p>
 
             <h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-4 sm:mb-6 text-slate-900 dark:text-white bg-gradient-to-r from-slate-900 via-sky-800 to-slate-900 dark:from-white dark:via-sky-200 dark:to-white bg-clip-text text-transparent px-4"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-4 sm:mb-6 text-gradient-orange px-4"
               style={{ fontFamily: FONTS.serif }}
             >
               Tommy Rey
@@ -111,7 +115,7 @@ export default function Tribute() {
             </motion.p>
 
             <motion.p
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-sky-600 dark:text-sky-400 max-w-3xl mx-auto leading-relaxed font-medium italic mb-4 sm:mb-6 px-4"
+              className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-primary dark:text-accent max-w-3xl mx-auto leading-relaxed font-medium italic mb-4 sm:mb-6 px-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: ANIMATION_DELAYS.subtitle + 0.2, duration: 0.8 }}
@@ -136,12 +140,12 @@ export default function Tribute() {
 
         {/* Audio Player Section */}
         <motion.div variants={itemVariants} className="max-w-4xl mx-auto mb-12 sm:mb-16 md:mb-20">
-          <Card className="border-2 border-sky-200 dark:border-sky-800 shadow-2xl bg-gradient-to-br from-white to-sky-50 dark:from-slate-900 dark:to-slate-800">
+          <Card className="glass-orange-vivid shadow-2xl glow-orange-strong">
             <CardContent className="p-4 sm:p-6 md:p-8 lg:p-12">
               <div className="text-center mb-6 sm:mb-8">
                 <Music
                   size={28}
-                  className="text-sky-600 dark:text-sky-400 mx-auto mb-3 sm:mb-4 sm:w-8 sm:h-8"
+                  className="text-primary dark:text-accent mx-auto mb-3 sm:mb-4 sm:w-8 sm:h-8"
                 />
                 <h3
                   className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2 sm:mb-3"
@@ -177,11 +181,11 @@ export default function Tribute() {
           className="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 max-w-6xl mx-auto mb-12 sm:mb-16 md:mb-20"
         >
           {/* About Tommy Rey */}
-          <Card className="border border-slate-200 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900 hover:shadow-2xl transition-shadow">
+          <Card className="glass-orange shadow-xl hover:glow-orange-strong hover:shadow-2xl transition-all duration-300">
             <CardContent className="p-4 sm:p-6 md:p-8">
               <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-                <div className="p-2 sm:p-3 bg-sky-100 dark:bg-sky-900/30 rounded-lg">
-                  <Heart size={20} className="text-sky-600 dark:text-sky-400 sm:w-6 sm:h-6" />
+                <div className="p-2 sm:p-3 bg-primary/10 dark:bg-primary/20 rounded-lg">
+                  <Heart size={20} className="text-primary dark:text-accent sm:w-6 sm:h-6" />
                 </div>
                 <h3
                   className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"
@@ -206,7 +210,7 @@ export default function Tribute() {
                   "Un año más", "Daniela", "El pipiripau", "La parabólica" y muchos otros que se
                   convirtieron en himnos de la música popular chilena.
                 </p>
-                <p className="italic text-sky-700 dark:text-sky-400">
+                <p className="italic text-primary dark:text-accent font-medium">
                   Por su trayectoria y legado, Tommy Rey es considerado uno de los más importantes
                   exponentes de la cumbia chilena, dejando un legado imborrable en la música
                   latinoamericana.
@@ -216,11 +220,11 @@ export default function Tribute() {
           </Card>
 
           {/* The Tradition */}
-          <Card className="border border-slate-200 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900 hover:shadow-2xl transition-shadow">
+          <Card className="glass-orange shadow-xl hover:glow-orange-strong hover:shadow-2xl transition-all duration-300">
             <CardContent className="p-4 sm:p-6 md:p-8">
               <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-                <div className="p-2 sm:p-3 bg-sky-100 dark:bg-sky-900/30 rounded-lg">
-                  <Music size={20} className="text-sky-600 dark:text-sky-400 sm:w-6 sm:h-6" />
+                <div className="p-2 sm:p-3 bg-primary/10 dark:bg-primary/20 rounded-lg">
+                  <Music size={20} className="text-primary dark:text-accent sm:w-6 sm:h-6" />
                 </div>
                 <h3
                   className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"
@@ -245,7 +249,7 @@ export default function Tribute() {
                   conectar con el público y su entrega en cada presentación lo convirtieron en un
                   ícono de la música popular chilena.
                 </p>
-                <p className="italic text-sky-700 dark:text-sky-400">
+                <p className="italic text-primary dark:text-accent font-medium">
                   Su partida en marzo de 2025 marca el fin de una era, pero su legado musical
                   permanecerá por siempre. Tommy Rey nos dio más que música—nos dio tradición,
                   alegría y recuerdos que trascienden generaciones.
@@ -260,7 +264,7 @@ export default function Tribute() {
           variants={itemVariants}
           className="max-w-4xl mx-auto text-center mb-12 sm:mb-16 md:mb-20"
         >
-          <Card className="border-none shadow-2xl bg-gradient-to-br from-sky-50 to-white dark:from-slate-800 dark:to-slate-900">
+          <Card className="glass-orange-vivid shadow-2xl glow-orange">
             <CardContent className="p-6 sm:p-8 md:p-12">
               <blockquote
                 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-medium italic text-slate-700 dark:text-slate-300 mb-4 sm:mb-6 leading-relaxed"
@@ -289,7 +293,7 @@ export default function Tribute() {
             <motion.button
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="px-8 py-4 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white rounded-xl font-semibold text-lg shadow-lg transition-all"
+              className="px-8 py-4 gradient-orange-glow hover:glow-orange-strong text-white rounded-xl font-semibold text-lg shadow-lg transition-all"
               style={{ fontFamily: FONTS.sans }}
             >
               Back to New Year Countdown
@@ -314,7 +318,7 @@ export default function Tribute() {
         <div className="container mx-auto px-4 py-12 text-center">
           <div className="mb-6">
             <div className="flex items-center justify-center gap-3 mb-4">
-              <Disc3 size={24} className="text-sky-500" />
+              <Disc3 size={24} className="text-primary dark:text-accent" />
               <p
                 className="text-lg font-medium text-slate-700 dark:text-slate-300"
                 style={{ fontFamily: FONTS.serif }}
