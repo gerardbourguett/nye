@@ -33,19 +33,19 @@ export default function Layout() {
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50"
       >
-        <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
+        <div className="container mx-auto px-2 sm:px-3 py-2 sm:py-2.5 flex items-center justify-between gap-2">
           <Link to="/">
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="text-lg sm:text-xl md:text-2xl font-bold text-gradient-orange"
+              className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-gradient-orange whitespace-nowrap"
             >
-              #2026Live
+              #2026
             </motion.div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-4 lg:gap-6 text-sm font-medium">
+          <div className="hidden lg:flex gap-2 xl:gap-3 text-xs xl:text-sm font-medium">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const active = isActive(link.to);
@@ -55,22 +55,22 @@ export default function Layout() {
                   <motion.div
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all ${
+                    className={`flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg transition-all ${
                       active
                         ? "bg-primary/10 dark:bg-primary/20 text-primary dark:text-accent glow-orange"
                         : "hover:text-primary dark:hover:text-accent hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
-                    <Icon size={16} />
-                    <span>{link.label}</span>
+                    <Icon size={14} className="xl:w-4 xl:h-4" />
+                    <span className="whitespace-nowrap text-xs xl:text-sm">{link.label}</span>
                   </motion.div>
                 </Link>
               );
             })}
           </div>
 
-          {/* Mobile Navigation */}
-          <div className="flex md:hidden gap-2 sm:gap-3">
+          {/* Mobile Navigation - Icons only with compact spacing */}
+          <div className="flex lg:hidden gap-0.5 sm:gap-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const active = isActive(link.to);
@@ -79,13 +79,14 @@ export default function Layout() {
                 <Link key={link.to} to={link.to}>
                   <motion.div
                     whileTap={{ scale: 0.9 }}
-                    className={`p-1.5 sm:p-2 rounded-lg transition-all ${
+                    className={`p-1 sm:p-1.5 rounded-md transition-all ${
                       active
                         ? "bg-primary/10 dark:bg-primary/20 text-primary dark:text-accent glow-orange"
                         : "hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
+                    title={link.label}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </motion.div>
                 </Link>
               );

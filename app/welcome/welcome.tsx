@@ -382,7 +382,7 @@ export function Welcome() {
                   <div className="mb-3 md:mb-4">
                     <FlipNumber
                       value={item.value}
-                      className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl h-24 sm:h-32 md:h-40 lg:h-48 w-16 sm:w-24 md:w-32 lg:w-40 mx-auto"
+                      className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl h-16 sm:h-20 md:h-24 lg:h-32 w-12 sm:w-16 md:w-20 lg:w-24 mx-auto"
                     />
                   </div>
                   {/* Label */}
