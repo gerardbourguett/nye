@@ -1,15 +1,15 @@
 import { motion } from "motion/react";
 import { Globe3D } from "~/components/globe-3d";
 import type { Route } from "./+types/globe";
+import { generateSEO } from "~/lib/seo";
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "3D Globe - New Year 2026 Live" },
-    {
-      name: "description",
-      content: "Watch the New Year 2026 wave travel around the world in real-time on an interactive 3D globe",
-    },
-  ];
+  return generateSEO({
+    title: "3D Globe - New Year 2026",
+    description: "Watch the New Year 2026 wave travel around the world in real-time on an interactive 3D globe. Explore major cities and their celebration status with stunning WebGL visualization.",
+    url: "/globe",
+    keywords: ["3d globe", "interactive globe", "webgl globe", "world visualization", "3d earth map"],
+  });
 }
 
 export default function GlobePage() {
