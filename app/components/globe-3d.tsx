@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import Globe from "globe.gl";
-import { useTheme } from "~/contexts/theme-context";
 
 interface TimezoneData {
   lat: number;
@@ -13,7 +12,6 @@ interface TimezoneData {
 export function Globe3D() {
   const globeRef = useRef<HTMLDivElement>(null);
   const globeInstanceRef = useRef<any>(null);
-  const { template } = useTheme();
   const [timezones, setTimezones] = useState<TimezoneData[]>([]);
 
   // Major cities with timezones
@@ -69,34 +67,15 @@ export function Globe3D() {
     return () => clearInterval(interval);
   }, []);
 
-  // Get theme colors
+  // Get theme colors - Sky Blue 2026
   const getThemeColors = () => {
-    if (template === "energetic") {
-      return {
-        celebrated: "#ec4899", // Magenta
-        celebrating: "#fbbf24", // Yellow
-        waiting: "#475569", // Slate
-        atmosphere: "#8b5cf6", // Purple
-        globe: "#0f172a",
-      };
-    } else if (template === "futuristic") {
-      return {
-        celebrated: "#22d3ee", // Cyan
-        celebrating: "#a855f7", // Purple
-        waiting: "#334155", // Slate
-        atmosphere: "#22d3ee", // Cyan
-        globe: "#020617",
-      };
-    } else {
-      // Elegant (orange)
-      return {
-        celebrated: "#f97316", // Orange
-        celebrating: "#fbbf24", // Amber
-        waiting: "#475569", // Slate
-        atmosphere: "#fb923c", // Orange
-        globe: "#0f172a",
-      };
-    }
+    return {
+      celebrated: "#0ea5e9", // Sky blue
+      celebrating: "#fbbf24", // Amber/Gold
+      waiting: "#475569", // Slate
+      atmosphere: "#38bdf8", // Light sky
+      globe: "#0f172a",
+    };
   };
 
   // Initialize Globe
@@ -164,7 +143,7 @@ export function Globe3D() {
 
     // Update atmosphere color based on theme
     globeInstanceRef.current.atmosphereColor(colors.atmosphere);
-  }, [timezones, template]);
+  }, [timezones]);
 
   return (
     <div className="relative w-full h-full">

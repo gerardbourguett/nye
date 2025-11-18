@@ -15,7 +15,6 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { ThemeSelector } from "~/components/theme-selector";
 import { TimezoneNotifications } from "~/components/timezone-notifications";
 import { AudioPlayer } from "~/components/audio-player";
 import { PartyMode } from "~/components/party-mode";
@@ -179,9 +178,6 @@ export default function Layout() {
 
       {/* Page Content */}
       <Outlet />
-
-      {/* Theme Selector - Floating Button */}
-      <ThemeSelector />
 
       {/* Audio Player - Floating Button */}
       <AudioPlayer />
