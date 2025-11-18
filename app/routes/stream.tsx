@@ -1,16 +1,16 @@
 import type { Route } from "./+types/stream";
-import StreamComponent from "~/components/stream-component";
+import MultiStreamViewer from "~/components/multi-stream-viewer";
 import { generateSEO } from "~/lib/seo";
 
 export function meta({}: Route.MetaArgs) {
   return generateSEO({
-    title: "Live Streams - New Year 2026",
-    description: "Watch live New Year 2026 celebrations from Auckland, Sydney, Tokyo, Athens, Reykjavik, Santiago and more. Real-time broadcasts from around the world.",
+    title: "Multi-Stream Viewer - New Year 2026",
+    description: "Watch multiple New Year 2026 celebrations simultaneously! Multi-viewer with Auckland, Sydney, Tokyo, Athens, Reykjavik, Santiago and more. Choose your layout and watch up to 6 streams at once.",
     url: "/stream",
-    keywords: ["new year live stream", "nye 2026 live", "fireworks live", "global celebration live", "sydney fireworks"],
+    keywords: ["multi stream viewer", "new year live stream", "nye 2026 live", "watch multiple streams", "twitch multi viewer", "fireworks live", "global celebration live"],
   });
 }
 
 export default function Stream() {
-  return <StreamComponent />;
+  return <MultiStreamViewer />;
 }
