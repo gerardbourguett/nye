@@ -9,6 +9,7 @@ import {
   MapPinned,
   Earth,
   BarChart3,
+  Sparkles,
 } from "lucide-react";
 import { ThemeSelector } from "~/components/theme-selector";
 
@@ -27,6 +28,7 @@ export default function Layout() {
     { to: "/tribute", label: "Tribute", icon: Heart },
     { to: "/roadto2026", label: "Road To 2026", icon: Globe },
     { to: "/stream", label: "Stream", icon: Radio },
+    { to: "/traditions", label: "Traditions", icon: Sparkles },
     { to: "/map", label: "Map", icon: Map },
     { to: "/stats", label: "Stats", icon: BarChart3 },
     { to: "/globe", label: "3D Globe", icon: Earth },

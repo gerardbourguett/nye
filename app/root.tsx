@@ -43,6 +43,52 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="theme-color" content="#f97316" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#1a1412" media="(prefers-color-scheme: dark)" />
 
+        {/* Structured Data - WebSite Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "#2026Live",
+              url: "https://nye.today",
+              description: "Watch the New Year 2026 celebration wave travel around the world in real-time",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: "https://nye.today/?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+            }),
+          }}
+        />
+
+        {/* Structured Data - Event Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Event",
+              name: "New Year 2026 Global Countdown",
+              description: "Watch the New Year 2026 celebration wave travel around the world in real-time across all time zones.",
+              startDate: "2025-12-31T00:00:00Z",
+              endDate: "2026-01-01T23:59:59Z",
+              eventStatus: "https://schema.org/EventScheduled",
+              eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+              location: {
+                "@type": "VirtualLocation",
+                url: "https://nye.today",
+              },
+              image: "https://nye.today/og-image.png",
+              organizer: {
+                "@type": "Organization",
+                name: "#2026Live",
+                url: "https://nye.today",
+              },
+            }),
+          }}
+        />
+
         <Meta />
         <Links />
       </head>

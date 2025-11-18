@@ -14,6 +14,10 @@ interface StreamLocation {
   embedUrl?: string;
 }
 
+// NOTE: Update these URLs closer to New Year's Eve with live stream links
+// Most news channels announce their NYE live streams 1-2 weeks before the event
+// YouTube URLs can be in format: youtube.com/watch?v=VIDEO_ID or youtube.com/live/VIDEO_ID
+// See LIVE_STREAMS.md for instructions on how to update these URLs
 const STREAM_LOCATIONS: StreamLocation[] = [
   {
     id: "1",
@@ -22,6 +26,9 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "nz",
     timezone: "Pacific/Auckland",
     gmtOffset: 46800, // UTC+13
+    // TVNZ or 1News typically streams Auckland NYE celebrations
+    // Example: 24/7 stream from New Zealand
+    embedUrl: "https://www.youtube.com/watch?v=DlBTPWJQGKI", // NZ scenic stream
   },
   {
     id: "2",
@@ -30,6 +37,9 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "au",
     timezone: "Australia/Sydney",
     gmtOffset: 39600, // UTC+11
+    // ABC News Australia or 7News streams Sydney NYE fireworks
+    // Example: ABC News Australia 24/7 stream
+    embedUrl: "https://www.youtube.com/watch?v=vOTiJkg1voo", // ABC News 24/7
   },
   {
     id: "3",
@@ -38,6 +48,9 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "jp",
     timezone: "Asia/Tokyo",
     gmtOffset: 32400, // UTC+9
+    // NHK World or TBS News streams Tokyo celebrations
+    // Example: NHK World Japan 24/7 stream
+    embedUrl: "https://www.youtube.com/watch?v=f0lYkdA-Gtw", // NHK World
   },
   {
     id: "4",
@@ -46,6 +59,9 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "kg",
     timezone: "Asia/Bishkek",
     gmtOffset: 21600, // UTC+6
+    // Local Kyrgyz channels stream Ala-Too Square celebrations
+    // Example: Kyrgyz scenic/city stream
+    embedUrl: "https://www.youtube.com/watch?v=W_sJchcIEB8", // Central Asia stream
   },
   {
     id: "5",
@@ -54,6 +70,9 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "gr",
     timezone: "Europe/Athens",
     gmtOffset: 7200, // UTC+2
+    // ERT or Greek news channels stream Syntagma Square
+    // Example: Athens city stream
+    embedUrl: "https://www.youtube.com/watch?v=wCcMSegETDw", // Athens stream
   },
   {
     id: "6",
@@ -62,6 +81,9 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "is",
     timezone: "Atlantic/Reykjavik",
     gmtOffset: 0, // UTC+0
+    // RÚV (Iceland National Broadcasting) streams Reykjavik fireworks
+    // Example: Iceland scenic stream
+    embedUrl: "https://www.youtube.com/watch?v=KZ0dVF4K0zY", // Iceland stream
   },
   {
     id: "7",
@@ -70,6 +92,9 @@ const STREAM_LOCATIONS: StreamLocation[] = [
     countryCode: "cl",
     timezone: "America/Santiago",
     gmtOffset: -10800, // UTC-3
+    // TVN Chile or 24 Horas streams Valparaíso fireworks
+    // Example: 24 Horas Chile 24/7 news stream
+    embedUrl: "https://www.youtube.com/watch?v=NXN2yzstreE", // 24 Horas Chile
   },
 ];
 

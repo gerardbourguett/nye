@@ -27,15 +27,16 @@ const ANIMATION_DELAYS = {
 // METADATA
 // ============================================================================
 
+import { generateSEO } from "~/lib/seo";
+
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Tribute to Tommy Rey | #2026Live" },
-    {
-      name: "description",
-      content:
-        "A tribute to Tommy Rey and his iconic song 'El Galeón Español', a timeless Chilean New Year tradition.",
-    },
-  ];
+  return generateSEO({
+    title: "Tribute to Tommy Rey",
+    description: "A tribute to Tommy Rey and his iconic song 'El Galeón Español', a timeless Chilean New Year tradition celebrated every December 31st.",
+    url: "/tribute",
+    keywords: ["tommy rey", "el galeon español", "chile new year", "chilean tradition", "año nuevo chileno"],
+    type: "article",
+  });
 }
 
 // ============================================================================
