@@ -82,7 +82,7 @@ function FlipDigit({ digit, isFlipping, className = "" }: FlipDigitProps) {
             }}
           >
             <div className="w-full h-full glass-orange-vivid shadow-xl flex items-center justify-center border-b border-primary/20 dark:border-accent/20">
-              <span className="text-gradient-orange font-bold font-mono tabular-nums translate-y-1/4">
+              <span className={`text-gradient-orange font-bold font-mono tabular-nums translate-y-1/4 ${className}`}>
                 {digit}
               </span>
             </div>
@@ -97,7 +97,7 @@ function FlipDigit({ digit, isFlipping, className = "" }: FlipDigitProps) {
             }}
           >
             <div className="w-full h-full glass-orange-vivid shadow-xl flex items-center justify-center border-t border-primary/20 dark:border-accent/20">
-              <span className="text-gradient-orange font-bold font-mono tabular-nums -translate-y-1/4">
+              <span className={`text-gradient-orange font-bold font-mono tabular-nums -translate-y-1/4 ${className}`}>
                 {digit}
               </span>
             </div>
@@ -113,7 +113,7 @@ function FlipDigit({ digit, isFlipping, className = "" }: FlipDigitProps) {
             }}
           >
             <div className="w-full h-full glass-orange-vivid shadow-xl flex items-center justify-center border-b border-primary/20 dark:border-accent/20">
-              <span className="text-gradient-orange font-bold font-mono tabular-nums translate-y-1/4">
+              <span className={`text-gradient-orange font-bold font-mono tabular-nums translate-y-1/4 ${className}`}>
                 {digit}
               </span>
             </div>
@@ -129,7 +129,7 @@ function FlipDigit({ digit, isFlipping, className = "" }: FlipDigitProps) {
             }}
           >
             <div className="w-full h-full glass-orange-vivid shadow-xl flex items-center justify-center border-t border-primary/20 dark:border-accent/20">
-              <span className="text-gradient-orange font-bold font-mono tabular-nums -translate-y-1/4">
+              <span className={`text-gradient-orange font-bold font-mono tabular-nums -translate-y-1/4 ${className}`}>
                 {digit}
               </span>
             </div>
