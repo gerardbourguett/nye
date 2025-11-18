@@ -6,6 +6,7 @@ import { Card, CardContent } from "~/components/ui/card";
 import { Link } from "react-router";
 import { FlipNumber } from "~/components/ui/flip-number";
 import { useConfetti } from "~/hooks/use-confetti";
+import { ShareButtons } from "~/components/share-buttons";
 
 // ============================================================================
 // CONSTANTS
@@ -159,7 +160,10 @@ export function Welcome() {
         className="container mx-auto px-4 py-12 relative z-10"
       >
         {/* Hero Section */}
-        <motion.div variants={itemVariants} className="text-center mb-12 md:mb-16 mt-8 md:mt-12 px-4">
+        <motion.div
+          variants={itemVariants}
+          className="text-center mb-12 md:mb-16 mt-8 md:mt-12 px-4"
+        >
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -212,7 +216,9 @@ export function Welcome() {
             style={{ fontFamily: FONTS.sans }}
           >
             #{getNextYear()}
-            <span className="text-gradient-orange font-medium glow-orange">Live</span>
+            <span className="text-gradient-orange font-medium glow-orange">
+              Live
+            </span>
           </motion.h2>
 
           {/* <motion.p
@@ -227,7 +233,10 @@ export function Welcome() {
         </motion.div>
 
         {/* Year Progress Bar */}
-        <motion.div variants={itemVariants} className="max-w-4xl mx-auto mb-12 md:mb-16 px-4">
+        <motion.div
+          variants={itemVariants}
+          className="max-w-4xl mx-auto mb-12 md:mb-16 px-4"
+        >
           <Card className="glass-orange-vivid shadow-2xl glow-orange">
             <CardContent className="p-4 sm:p-6 md:p-8">
               <div className="text-center mb-6 md:mb-8">
@@ -264,7 +273,9 @@ export function Welcome() {
                         maximumFractionDigits: 5,
                       }}
                     />
-                    <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl">%</span>
+                    <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl">
+                      %
+                    </span>
                   </div>
                 </div>
                 <span
@@ -353,7 +364,10 @@ export function Welcome() {
         </motion.div>
 
         {/* Countdown Clock - Flip Style */}
-        <motion.div variants={itemVariants} className="max-w-5xl mx-auto mb-12 md:mb-16 px-4">
+        <motion.div
+          variants={itemVariants}
+          className="max-w-5xl mx-auto mb-12 md:mb-16 px-4"
+        >
           <div className="mb-8 md:mb-12 text-center">
             <h2
               className="text-2xl sm:text-3xl md:text-4xl text-slate-900 dark:text-white mb-3 md:mb-4 font-medium"
@@ -377,12 +391,9 @@ export function Welcome() {
                 transition={{ delay: index * 0.1 + 0.5, duration: 0.6 }}
               >
                 <div className="text-center">
-                  {/* Flip Number Display */}
-                  <div className="mb-3 md:mb-4">
-                    <FlipNumber
-                      value={item.value}
-                      className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl h-24 sm:h-32 md:h-40 lg:h-48 w-16 sm:w-24 md:w-32 lg:w-40 mx-auto"
-                    />
+                  {/* Digital Display with Separator Dots */}
+                  <div className="flex items-center justify-center gap-1 mb-3 md:mb-4">
+                    <FlipNumber value={item.value} />
                   </div>
                   {/* Label */}
                   <div
@@ -439,14 +450,19 @@ export function Welcome() {
 
           <div className="flex flex-col items-center gap-6">
             <ShareButtons
-              title={`Countdown to ${getNextYear()} - Only ${timeLeft.days} days left!`}
+              title={`Countdown to ${getNextYear()} - Only ${
+                timeLeft.days
+              } days left!`}
               description={`Join me in celebrating New Year's Eve ${getNextYear()}! Watch the live countdown at Nye.Today`}
               hashtags={["2026Live", "NewYear", "Countdown"]}
               iconSize={48}
             />
 
             <div className="text-slate-500 dark:text-slate-500">
-              <p className="mb-2 font-medium" style={{ fontFamily: FONTS.sans }}>
+              <p
+                className="mb-2 font-medium"
+                style={{ fontFamily: FONTS.sans }}
+              >
                 Nye.Today - New Year's Eve {getNextYear()}
               </p>
               <p className="text-sm" style={{ fontFamily: FONTS.sans }}>
