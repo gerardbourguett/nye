@@ -10,8 +10,12 @@ import {
   Earth,
   BarChart3,
   Sparkles,
+  Image,
 } from "lucide-react";
 import { ThemeSelector } from "~/components/theme-selector";
+import { TimezoneNotifications } from "~/components/timezone-notifications";
+import { AudioPlayer } from "~/components/audio-player";
+import { PartyMode } from "~/components/party-mode";
 
 export default function Layout() {
   const location = useLocation();
@@ -29,6 +33,7 @@ export default function Layout() {
     { to: "/roadto2026", label: "Road To 2026", icon: Globe },
     { to: "/stream", label: "Stream", icon: Radio },
     { to: "/traditions", label: "Traditions", icon: Sparkles },
+    { to: "/gallery", label: "Gallery", icon: Image },
     { to: "/map", label: "Map", icon: Map },
     { to: "/stats", label: "Stats", icon: BarChart3 },
     { to: "/globe", label: "3D Globe", icon: Earth },
@@ -109,6 +114,15 @@ export default function Layout() {
 
       {/* Theme Selector - Floating Button */}
       <ThemeSelector />
+
+      {/* Audio Player - Floating Button */}
+      <AudioPlayer />
+
+      {/* Timezone Notifications - Floating Button */}
+      <TimezoneNotifications />
+
+      {/* Party Mode - Floating Button & Effects */}
+      <PartyMode />
     </div>
   );
 }
