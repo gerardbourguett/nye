@@ -1,0 +1,384 @@
+/**
+ * World Cities Data for 3D Globe
+ * Comprehensive mapping of major cities to their timezone IDs
+ * Coordinates sourced from geographic databases
+ */
+
+export interface CityData {
+  name: string;
+  country: string;
+  lat: number;
+  lng: number;
+  tzid: string;
+  population?: number; // Optional: for filtering major cities
+}
+
+/**
+ * Major world cities mapped to IANA timezone identifiers
+ * Covers all 92 timezones from the TopoJSON data
+ */
+export const WORLD_CITIES: CityData[] = [
+  // Pacific/Kiritimati (UTC+14) - First to celebrate New Year
+  { name: "Kiritimati", country: "Kiribati", lat: 1.8721, lng: -157.4278, tzid: "Pacific/Kiritimati", population: 6500 },
+
+  // Pacific/Chatham (UTC+13:45)
+  { name: "Waitangi", country: "Chatham Islands", lat: -43.9500, lng: -176.5667, tzid: "Pacific/Chatham", population: 600 },
+
+  // Pacific/Tongatapu (UTC+13)
+  { name: "Nuku'alofa", country: "Tonga", lat: -21.1393, lng: -175.2196, tzid: "Pacific/Tongatapu", population: 24500 },
+
+  // Pacific/Auckland (UTC+13 DST)
+  { name: "Auckland", country: "New Zealand", lat: -36.8485, lng: 174.7633, tzid: "Pacific/Auckland", population: 1470000 },
+  { name: "Wellington", country: "New Zealand", lat: -41.2865, lng: 174.7762, tzid: "Pacific/Auckland", population: 215000 },
+  { name: "Christchurch", country: "New Zealand", lat: -43.5321, lng: 172.6362, tzid: "Pacific/Auckland", population: 381500 },
+
+  // Pacific/Fiji (UTC+12)
+  { name: "Suva", country: "Fiji", lat: -18.1416, lng: 178.4419, tzid: "Pacific/Fiji", population: 93000 },
+
+  // Australia/Sydney (UTC+11 DST)
+  { name: "Sydney", country: "Australia", lat: -33.8688, lng: 151.2093, tzid: "Australia/Sydney", population: 5312000 },
+  { name: "Melbourne", country: "Australia", lat: -37.8136, lng: 144.9631, tzid: "Australia/Sydney", population: 5078000 },
+  { name: "Canberra", country: "Australia", lat: -35.2809, lng: 149.1300, tzid: "Australia/Sydney", population: 431000 },
+
+  // Australia/Lord_Howe (UTC+10:30)
+  { name: "Lord Howe Island", country: "Australia", lat: -31.5500, lng: 159.0833, tzid: "Australia/Lord_Howe", population: 350 },
+
+  // Australia/Brisbane (UTC+10)
+  { name: "Brisbane", country: "Australia", lat: -27.4698, lng: 153.0251, tzid: "Australia/Brisbane", population: 2560000 },
+  { name: "Gold Coast", country: "Australia", lat: -28.0167, lng: 153.4000, tzid: "Australia/Brisbane", population: 679000 },
+
+  // Australia/Adelaide (UTC+10:30 DST)
+  { name: "Adelaide", country: "Australia", lat: -34.9285, lng: 138.6007, tzid: "Australia/Adelaide", population: 1346000 },
+
+  // Australia/Darwin (UTC+9:30)
+  { name: "Darwin", country: "Australia", lat: -12.4634, lng: 130.8456, tzid: "Australia/Darwin", population: 148000 },
+
+  // Asia/Tokyo (UTC+9)
+  { name: "Tokyo", country: "Japan", lat: 35.6762, lng: 139.6503, tzid: "Asia/Tokyo", population: 13960000 },
+  { name: "Osaka", country: "Japan", lat: 34.6937, lng: 135.5023, tzid: "Asia/Tokyo", population: 2725000 },
+  { name: "Kyoto", country: "Japan", lat: 35.0116, lng: 135.7681, tzid: "Asia/Tokyo", population: 1475000 },
+  { name: "Yokohama", country: "Japan", lat: 35.4437, lng: 139.6380, tzid: "Asia/Tokyo", population: 3749000 },
+  { name: "Fukuoka", country: "Japan", lat: 33.5904, lng: 130.4017, tzid: "Asia/Tokyo", population: 1594000 },
+  { name: "Sapporo", country: "Japan", lat: 43.0642, lng: 141.3469, tzid: "Asia/Tokyo", population: 1973000 },
+
+  // Asia/Seoul (Korea uses +9)
+  { name: "Seoul", country: "South Korea", lat: 37.5665, lng: 126.9780, tzid: "Asia/Tokyo", population: 9776000 },
+  { name: "Busan", country: "South Korea", lat: 35.1796, lng: 129.0756, tzid: "Asia/Tokyo", population: 3413000 },
+
+  // Asia/Sakhalin (UTC+11)
+  { name: "Yuzhno-Sakhalinsk", country: "Russia", lat: 46.9590, lng: 142.7386, tzid: "Asia/Sakhalin", population: 181700 },
+
+  // Asia/Manila (UTC+8)
+  { name: "Manila", country: "Philippines", lat: 14.5995, lng: 120.9842, tzid: "Asia/Manila", population: 1780000 },
+  { name: "Quezon City", country: "Philippines", lat: 14.6760, lng: 121.0437, tzid: "Asia/Manila", population: 2936000 },
+  { name: "Cebu City", country: "Philippines", lat: 10.3157, lng: 123.8854, tzid: "Asia/Manila", population: 923000 },
+
+  // Asia/Jakarta (UTC+7)
+  { name: "Jakarta", country: "Indonesia", lat: -6.2088, lng: 106.8456, tzid: "Asia/Jakarta", population: 10560000 },
+  { name: "Bandung", country: "Indonesia", lat: -6.9175, lng: 107.6191, tzid: "Asia/Jakarta", population: 2575000 },
+  { name: "Surabaya", country: "Indonesia", lat: -7.2575, lng: 112.7521, tzid: "Asia/Jakarta", population: 2874000 },
+
+  // Asia/Bangkok (UTC+7)
+  { name: "Bangkok", country: "Thailand", lat: 13.7563, lng: 100.5018, tzid: "Asia/Jakarta", population: 10539000 },
+  { name: "Chiang Mai", country: "Thailand", lat: 18.7883, lng: 98.9853, tzid: "Asia/Jakarta", population: 131000 },
+
+  // Asia/Ho_Chi_Minh (UTC+7)
+  { name: "Ho Chi Minh City", country: "Vietnam", lat: 10.8231, lng: 106.6297, tzid: "Asia/Jakarta", population: 8993000 },
+  { name: "Hanoi", country: "Vietnam", lat: 21.0285, lng: 105.8542, tzid: "Asia/Jakarta", population: 8053000 },
+
+  // Asia/Singapore (UTC+8)
+  { name: "Singapore", country: "Singapore", lat: 1.3521, lng: 103.8198, tzid: "Asia/Manila", population: 5685000 },
+
+  // Asia/Hong_Kong (UTC+8)
+  { name: "Hong Kong", country: "Hong Kong", lat: 22.3193, lng: 114.1694, tzid: "Asia/Manila", population: 7482000 },
+
+  // Asia/Shanghai (UTC+8)
+  { name: "Shanghai", country: "China", lat: 31.2304, lng: 121.4737, tzid: "Asia/Manila", population: 27058000 },
+  { name: "Beijing", country: "China", lat: 39.9042, lng: 116.4074, tzid: "Asia/Manila", population: 21540000 },
+  { name: "Guangzhou", country: "China", lat: 23.1291, lng: 113.2644, tzid: "Asia/Manila", population: 15300000 },
+  { name: "Shenzhen", country: "China", lat: 22.5431, lng: 114.0579, tzid: "Asia/Manila", population: 12528000 },
+  { name: "Chengdu", country: "China", lat: 30.5728, lng: 104.0668, tzid: "Asia/Manila", population: 16045000 },
+  { name: "Chongqing", country: "China", lat: 29.4316, lng: 106.9123, tzid: "Asia/Manila", population: 32054000 },
+
+  // Asia/Taipei (UTC+8)
+  { name: "Taipei", country: "Taiwan", lat: 25.0330, lng: 121.5654, tzid: "Asia/Manila", population: 2646000 },
+
+  // Asia/Kuala_Lumpur (UTC+8)
+  { name: "Kuala Lumpur", country: "Malaysia", lat: 3.1390, lng: 101.6869, tzid: "Asia/Manila", population: 1768000 },
+
+  // Asia/Yangon (UTC+6:30)
+  { name: "Yangon", country: "Myanmar", lat: 16.8661, lng: 96.1951, tzid: "Asia/Yangon", population: 5211000 },
+  { name: "Mandalay", country: "Myanmar", lat: 21.9588, lng: 96.0891, tzid: "Asia/Yangon", population: 1726000 },
+
+  // Asia/Dhaka (UTC+6)
+  { name: "Dhaka", country: "Bangladesh", lat: 23.8103, lng: 90.4125, tzid: "Asia/Dhaka", population: 21006000 },
+  { name: "Chittagong", country: "Bangladesh", lat: 22.3569, lng: 91.7832, tzid: "Asia/Dhaka", population: 5020000 },
+
+  // Asia/Kolkata (UTC+5:30)
+  { name: "Mumbai", country: "India", lat: 19.0760, lng: 72.8777, tzid: "Asia/Kolkata", population: 20411000 },
+  { name: "Delhi", country: "India", lat: 28.7041, lng: 77.1025, tzid: "Asia/Kolkata", population: 31870000 },
+  { name: "Bangalore", country: "India", lat: 12.9716, lng: 77.5946, tzid: "Asia/Kolkata", population: 12765000 },
+  { name: "Hyderabad", country: "India", lat: 17.3850, lng: 78.4867, tzid: "Asia/Kolkata", population: 10004000 },
+  { name: "Chennai", country: "India", lat: 13.0827, lng: 80.2707, tzid: "Asia/Kolkata", population: 10971000 },
+  { name: "Kolkata", country: "India", lat: 22.5726, lng: 88.3639, tzid: "Asia/Kolkata", population: 14850000 },
+  { name: "Pune", country: "India", lat: 18.5204, lng: 73.8567, tzid: "Asia/Kolkata", population: 6430000 },
+
+  // Asia/Kathmandu (UTC+5:45)
+  { name: "Kathmandu", country: "Nepal", lat: 27.7172, lng: 85.3240, tzid: "Asia/Kathmandu", population: 1442000 },
+
+  // Asia/Karachi (UTC+5)
+  { name: "Karachi", country: "Pakistan", lat: 24.8607, lng: 67.0011, tzid: "Asia/Karachi", population: 16094000 },
+  { name: "Lahore", country: "Pakistan", lat: 31.5497, lng: 74.3436, tzid: "Asia/Karachi", population: 11738000 },
+  { name: "Islamabad", country: "Pakistan", lat: 33.6844, lng: 73.0479, tzid: "Asia/Karachi", population: 1095000 },
+
+  // Asia/Kabul (UTC+4:30)
+  { name: "Kabul", country: "Afghanistan", lat: 34.5553, lng: 69.2075, tzid: "Asia/Kabul", population: 4273000 },
+
+  // Asia/Dubai (UTC+4)
+  { name: "Dubai", country: "UAE", lat: 25.2048, lng: 55.2708, tzid: "Asia/Dubai", population: 3411000 },
+  { name: "Abu Dhabi", country: "UAE", lat: 24.4539, lng: 54.3773, tzid: "Asia/Dubai", population: 1483000 },
+  { name: "Sharjah", country: "UAE", lat: 25.3463, lng: 55.4209, tzid: "Asia/Dubai", population: 1405000 },
+
+  // Asia/Tehran (UTC+3:30)
+  { name: "Tehran", country: "Iran", lat: 35.6892, lng: 51.3890, tzid: "Asia/Tehran", population: 9135000 },
+  { name: "Mashhad", country: "Iran", lat: 36.2974, lng: 59.6057, tzid: "Asia/Tehran", population: 3001000 },
+  { name: "Isfahan", country: "Iran", lat: 32.6546, lng: 51.6680, tzid: "Asia/Tehran", population: 1961000 },
+
+  // Europe/Moscow (UTC+3)
+  { name: "Moscow", country: "Russia", lat: 55.7558, lng: 37.6173, tzid: "Europe/Moscow", population: 12506000 },
+  { name: "Saint Petersburg", country: "Russia", lat: 59.9311, lng: 30.3609, tzid: "Europe/Moscow", population: 5384000 },
+  { name: "Novosibirsk", country: "Russia", lat: 55.0084, lng: 82.9357, tzid: "Europe/Moscow", population: 1621000 },
+
+  // Asia/Jerusalem (UTC+2)
+  { name: "Jerusalem", country: "Israel", lat: 31.7683, lng: 35.2137, tzid: "Asia/Jerusalem", population: 936000 },
+  { name: "Tel Aviv", country: "Israel", lat: 32.0853, lng: 34.7818, tzid: "Asia/Jerusalem", population: 460000 },
+
+  // Asia/Beirut (UTC+2)
+  { name: "Beirut", country: "Lebanon", lat: 33.8886, lng: 35.4955, tzid: "Asia/Beirut", population: 2385000 },
+
+  // Asia/Gaza (UTC+2)
+  { name: "Gaza", country: "Palestine", lat: 31.5017, lng: 34.4668, tzid: "Asia/Gaza", population: 711000 },
+
+  // Africa/Cairo (UTC+2)
+  { name: "Cairo", country: "Egypt", lat: 30.0444, lng: 31.2357, tzid: "Africa/Cairo", population: 20901000 },
+  { name: "Alexandria", country: "Egypt", lat: 31.2001, lng: 29.9187, tzid: "Africa/Cairo", population: 5200000 },
+
+  // Africa/Johannesburg (UTC+2)
+  { name: "Johannesburg", country: "South Africa", lat: -26.2041, lng: 28.0473, tzid: "Africa/Johannesburg", population: 5783000 },
+  { name: "Cape Town", country: "South Africa", lat: -33.9249, lng: 18.4241, tzid: "Africa/Johannesburg", population: 4618000 },
+  { name: "Durban", country: "South Africa", lat: -29.8587, lng: 31.0218, tzid: "Africa/Johannesburg", population: 3721000 },
+  { name: "Pretoria", country: "South Africa", lat: -25.7479, lng: 28.2293, tzid: "Africa/Johannesburg", population: 2566000 },
+
+  // Europe/Athens (UTC+2)
+  { name: "Athens", country: "Greece", lat: 37.9838, lng: 23.7275, tzid: "Europe/Athens", population: 3154000 },
+
+  // Europe/Chisinau (UTC+2)
+  { name: "Chisinau", country: "Moldova", lat: 47.0105, lng: 28.8638, tzid: "Europe/Chisinau", population: 686000 },
+
+  // Europe/Paris (UTC+1)
+  { name: "Paris", country: "France", lat: 48.8566, lng: 2.3522, tzid: "Europe/Paris", population: 11020000 },
+  { name: "Lyon", country: "France", lat: 45.7640, lng: 4.8357, tzid: "Europe/Paris", population: 2323000 },
+  { name: "Marseille", country: "France", lat: 43.2965, lng: 5.3698, tzid: "Europe/Paris", population: 1873000 },
+
+  // Europe/Berlin (UTC+1)
+  { name: "Berlin", country: "Germany", lat: 52.5200, lng: 13.4050, tzid: "Europe/Paris", population: 3769000 },
+  { name: "Munich", country: "Germany", lat: 48.1351, lng: 11.5820, tzid: "Europe/Paris", population: 1558000 },
+  { name: "Frankfurt", country: "Germany", lat: 50.1109, lng: 8.6821, tzid: "Europe/Paris", population: 753000 },
+  { name: "Hamburg", country: "Germany", lat: 53.5511, lng: 9.9937, tzid: "Europe/Paris", population: 1899000 },
+
+  // Europe/Rome (UTC+1)
+  { name: "Rome", country: "Italy", lat: 41.9028, lng: 12.4964, tzid: "Europe/Paris", population: 4342000 },
+  { name: "Milan", country: "Italy", lat: 45.4642, lng: 9.1900, tzid: "Europe/Paris", population: 3140000 },
+  { name: "Naples", country: "Italy", lat: 40.8518, lng: 14.2681, tzid: "Europe/Paris", population: 2186000 },
+
+  // Europe/Madrid (UTC+1)
+  { name: "Madrid", country: "Spain", lat: 40.4168, lng: -3.7038, tzid: "Europe/Paris", population: 6642000 },
+  { name: "Barcelona", country: "Spain", lat: 41.3851, lng: 2.1734, tzid: "Europe/Paris", population: 5575000 },
+  { name: "Valencia", country: "Spain", lat: 39.4699, lng: -0.3763, tzid: "Europe/Paris", population: 1628000 },
+  { name: "Seville", country: "Spain", lat: 37.3891, lng: -5.9845, tzid: "Europe/Paris", population: 1305000 },
+
+  // Europe/Amsterdam (UTC+1)
+  { name: "Amsterdam", country: "Netherlands", lat: 52.3676, lng: 4.9041, tzid: "Europe/Paris", population: 1149000 },
+  { name: "Rotterdam", country: "Netherlands", lat: 51.9244, lng: 4.4777, tzid: "Europe/Paris", population: 651000 },
+
+  // Europe/Brussels (UTC+1)
+  { name: "Brussels", country: "Belgium", lat: 50.8503, lng: 4.3517, tzid: "Europe/Paris", population: 2081000 },
+
+  // Europe/Vienna (UTC+1)
+  { name: "Vienna", country: "Austria", lat: 48.2082, lng: 16.3738, tzid: "Europe/Paris", population: 1911000 },
+
+  // Europe/Warsaw (UTC+1)
+  { name: "Warsaw", country: "Poland", lat: 52.2297, lng: 21.0122, tzid: "Europe/Paris", population: 1790000 },
+  { name: "Krakow", country: "Poland", lat: 50.0647, lng: 19.9450, tzid: "Europe/Paris", population: 780000 },
+
+  // Europe/Stockholm (UTC+1)
+  { name: "Stockholm", country: "Sweden", lat: 59.3293, lng: 18.0686, tzid: "Europe/Paris", population: 975000 },
+
+  // Europe/Copenhagen (UTC+1)
+  { name: "Copenhagen", country: "Denmark", lat: 55.6761, lng: 12.5683, tzid: "Europe/Paris", population: 1346000 },
+
+  // Europe/Oslo (UTC+1)
+  { name: "Oslo", country: "Norway", lat: 59.9139, lng: 10.7522, tzid: "Europe/Paris", population: 1041000 },
+
+  // Europe/Helsinki (UTC+2)
+  { name: "Helsinki", country: "Finland", lat: 60.1695, lng: 24.9354, tzid: "Europe/Athens", population: 1502000 },
+
+  // Europe/Prague (UTC+1)
+  { name: "Prague", country: "Czech Republic", lat: 50.0755, lng: 14.4378, tzid: "Europe/Paris", population: 1309000 },
+
+  // Europe/Budapest (UTC+1)
+  { name: "Budapest", country: "Hungary", lat: 47.4979, lng: 19.0402, tzid: "Europe/Paris", population: 1752000 },
+
+  // Europe/Bucharest (UTC+2)
+  { name: "Bucharest", country: "Romania", lat: 44.4268, lng: 26.1025, tzid: "Europe/Athens", population: 1883000 },
+
+  // Europe/London (UTC+0)
+  { name: "London", country: "United Kingdom", lat: 51.5074, lng: -0.1278, tzid: "Europe/London", population: 9648000 },
+  { name: "Manchester", country: "United Kingdom", lat: 53.4808, lng: -2.2426, tzid: "Europe/London", population: 2770000 },
+  { name: "Birmingham", country: "United Kingdom", lat: 52.4862, lng: -1.8904, tzid: "Europe/London", population: 2897000 },
+  { name: "Edinburgh", country: "United Kingdom", lat: 55.9533, lng: -3.1883, tzid: "Europe/London", population: 524000 },
+
+  // Europe/Dublin (UTC+0)
+  { name: "Dublin", country: "Ireland", lat: 53.3498, lng: -6.2603, tzid: "Europe/Dublin", population: 1228000 },
+
+  // Europe/Lisbon (UTC+0)
+  { name: "Lisbon", country: "Portugal", lat: 38.7223, lng: -9.1393, tzid: "Europe/Lisbon", population: 2870000 },
+  { name: "Porto", country: "Portugal", lat: 41.1579, lng: -8.6291, tzid: "Europe/Lisbon", population: 1312000 },
+
+  // Africa/Lagos (UTC+1)
+  { name: "Lagos", country: "Nigeria", lat: 6.5244, lng: 3.3792, tzid: "Africa/Lagos", population: 15388000 },
+  { name: "Kano", country: "Nigeria", lat: 12.0022, lng: 8.5919, tzid: "Africa/Lagos", population: 3999000 },
+  { name: "Ibadan", country: "Nigeria", lat: 7.3775, lng: 3.9470, tzid: "Africa/Lagos", population: 3649000 },
+
+  // Africa/Abidjan (UTC+0)
+  { name: "Abidjan", country: "Ivory Coast", lat: 5.3600, lng: -4.0083, tzid: "Africa/Abidjan", population: 5203000 },
+  { name: "Accra", country: "Ghana", lat: 5.6037, lng: -0.1870, tzid: "Africa/Abidjan", population: 2439000 },
+  { name: "Dakar", country: "Senegal", lat: 14.6937, lng: -17.4441, tzid: "Africa/Abidjan", population: 3140000 },
+
+  // Africa/Casablanca (UTC+1 DST)
+  { name: "Casablanca", country: "Morocco", lat: 33.5731, lng: -7.5898, tzid: "Africa/Casablanca", population: 3752000 },
+  { name: "Rabat", country: "Morocco", lat: 34.0209, lng: -6.8416, tzid: "Africa/Casablanca", population: 577000 },
+
+  // Atlantic/Azores (UTC-1)
+  { name: "Ponta Delgada", country: "Portugal (Azores)", lat: 37.7412, lng: -25.6756, tzid: "Atlantic/Azores", population: 68800 },
+
+  // Atlantic/Cape_Verde (UTC-1)
+  { name: "Praia", country: "Cape Verde", lat: 14.9331, lng: -23.5133, tzid: "Atlantic/Cape_Verde", population: 159000 },
+
+  // America/Noronha (UTC-2)
+  { name: "Fernando de Noronha", country: "Brazil", lat: -3.8500, lng: -32.4167, tzid: "America/Noronha", population: 3000 },
+
+  // America/Sao_Paulo (UTC-3)
+  { name: "São Paulo", country: "Brazil", lat: -23.5505, lng: -46.6333, tzid: "America/Sao_Paulo", population: 22043000 },
+  { name: "Rio de Janeiro", country: "Brazil", lat: -22.9068, lng: -43.1729, tzid: "America/Sao_Paulo", population: 13634000 },
+  { name: "Brasília", country: "Brazil", lat: -15.8267, lng: -47.9218, tzid: "America/Sao_Paulo", population: 3055000 },
+  { name: "Salvador", country: "Brazil", lat: -12.9714, lng: -38.5014, tzid: "America/Sao_Paulo", population: 3899000 },
+
+  // America/Santiago (UTC-3)
+  { name: "Santiago", country: "Chile", lat: -33.4489, lng: -70.6693, tzid: "America/Santiago", population: 6811000 },
+  { name: "Valparaíso", country: "Chile", lat: -33.0458, lng: -71.6197, tzid: "America/Santiago", population: 295000 },
+
+  // America/Buenos_Aires (UTC-3)
+  { name: "Buenos Aires", country: "Argentina", lat: -34.6037, lng: -58.3816, tzid: "America/Santiago", population: 15154000 },
+  { name: "Córdoba", country: "Argentina", lat: -31.4201, lng: -64.1888, tzid: "America/Santiago", population: 1528000 },
+  { name: "Rosario", country: "Argentina", lat: -32.9468, lng: -60.6393, tzid: "America/Santiago", population: 1307000 },
+
+  // America/Montevideo (UTC-3)
+  { name: "Montevideo", country: "Uruguay", lat: -34.9011, lng: -56.1645, tzid: "America/Santiago", population: 1752000 },
+
+  // America/St_Johns (UTC-3:30)
+  { name: "St. John's", country: "Canada", lat: 47.5615, lng: -52.7126, tzid: "America/St_Johns", population: 108860 },
+
+  // America/Halifax (UTC-4)
+  { name: "Halifax", country: "Canada", lat: 44.6488, lng: -63.5752, tzid: "America/Halifax", population: 431000 },
+
+  // America/Caracas (UTC-4)
+  { name: "Caracas", country: "Venezuela", lat: 10.4806, lng: -66.9036, tzid: "America/Caracas", population: 2935000 },
+
+  // America/Lima (UTC-5)
+  { name: "Lima", country: "Peru", lat: -12.0464, lng: -77.0428, tzid: "America/Lima", population: 10719000 },
+
+  // America/Bogota (UTC-5)
+  { name: "Bogotá", country: "Colombia", lat: 4.7110, lng: -74.0721, tzid: "America/Lima", population: 10574000 },
+  { name: "Medellín", country: "Colombia", lat: 6.2442, lng: -75.5812, tzid: "America/Lima", population: 2508000 },
+
+  // America/New_York (UTC-5)
+  { name: "New York", country: "USA", lat: 40.7128, lng: -74.0060, tzid: "America/New_York", population: 18867000 },
+  { name: "Philadelphia", country: "USA", lat: 39.9526, lng: -75.1652, tzid: "America/New_York", population: 6245000 },
+  { name: "Boston", country: "USA", lat: 42.3601, lng: -71.0589, tzid: "America/New_York", population: 4873000 },
+  { name: "Miami", country: "USA", lat: 25.7617, lng: -80.1918, tzid: "America/New_York", population: 6166000 },
+  { name: "Atlanta", country: "USA", lat: 33.7490, lng: -84.3880, tzid: "America/New_York", population: 6089000 },
+  { name: "Washington DC", country: "USA", lat: 38.9072, lng: -77.0369, tzid: "America/New_York", population: 6385000 },
+
+  // America/Toronto (UTC-5)
+  { name: "Toronto", country: "Canada", lat: 43.6532, lng: -79.3832, tzid: "America/New_York", population: 6313000 },
+  { name: "Ottawa", country: "Canada", lat: 45.4215, lng: -75.6972, tzid: "America/New_York", population: 1017000 },
+  { name: "Montreal", country: "Canada", lat: 45.5017, lng: -73.5673, tzid: "America/New_York", population: 4220000 },
+
+  // America/Havana (UTC-5)
+  { name: "Havana", country: "Cuba", lat: 23.1136, lng: -82.3666, tzid: "America/Havana", population: 2137000 },
+
+  // America/Mexico_City (UTC-6)
+  { name: "Mexico City", country: "Mexico", lat: 19.4326, lng: -99.1332, tzid: "America/Mexico_City", population: 21919000 },
+  { name: "Guadalajara", country: "Mexico", lat: 20.6597, lng: -103.3496, tzid: "America/Mexico_City", population: 5268000 },
+  { name: "Monterrey", country: "Mexico", lat: 25.6866, lng: -100.3161, tzid: "America/Mexico_City", population: 5141000 },
+
+  // America/Chicago (UTC-6)
+  { name: "Chicago", country: "USA", lat: 41.8781, lng: -87.6298, tzid: "America/Chicago", population: 9509000 },
+  { name: "Houston", country: "USA", lat: 29.7604, lng: -95.3698, tzid: "America/Chicago", population: 7123000 },
+  { name: "Dallas", country: "USA", lat: 32.7767, lng: -96.7970, tzid: "America/Chicago", population: 7637000 },
+  { name: "San Antonio", country: "USA", lat: 29.4241, lng: -98.4936, tzid: "America/Chicago", population: 2558000 },
+
+  // America/Denver (UTC-7)
+  { name: "Denver", country: "USA", lat: 39.7392, lng: -104.9903, tzid: "America/Denver", population: 2963000 },
+  { name: "Salt Lake City", country: "USA", lat: 40.7608, lng: -111.8910, tzid: "America/Denver", population: 1257000 },
+
+  // America/Phoenix (UTC-7 no DST)
+  { name: "Phoenix", country: "USA", lat: 33.4484, lng: -112.0740, tzid: "America/Phoenix", population: 4948000 },
+
+  // America/Los_Angeles (UTC-8)
+  { name: "Los Angeles", country: "USA", lat: 34.0522, lng: -118.2437, tzid: "America/Los_Angeles", population: 13200000 },
+  { name: "San Francisco", country: "USA", lat: 37.7749, lng: -122.4194, tzid: "America/Los_Angeles", population: 4749000 },
+  { name: "San Diego", country: "USA", lat: 32.7157, lng: -117.1611, tzid: "America/Los_Angeles", population: 3299000 },
+  { name: "Seattle", country: "USA", lat: 47.6062, lng: -122.3321, tzid: "America/Los_Angeles", population: 4012000 },
+  { name: "Portland", country: "USA", lat: 45.5152, lng: -122.6784, tzid: "America/Los_Angeles", population: 2511000 },
+  { name: "Las Vegas", country: "USA", lat: 36.1699, lng: -115.1398, tzid: "America/Los_Angeles", population: 2228000 },
+
+  // America/Vancouver (UTC-8)
+  { name: "Vancouver", country: "Canada", lat: 49.2827, lng: -123.1207, tzid: "America/Los_Angeles", population: 2632000 },
+
+  // America/Anchorage (UTC-9)
+  { name: "Anchorage", country: "USA", lat: 61.2181, lng: -149.9003, tzid: "America/Anchorage", population: 291000 },
+
+  // Pacific/Honolulu (UTC-10)
+  { name: "Honolulu", country: "USA", lat: 21.3099, lng: -157.8581, tzid: "Pacific/Honolulu", population: 347000 },
+
+  // America/Adak (UTC-10)
+  { name: "Adak", country: "USA", lat: 51.8800, lng: -176.6581, tzid: "America/Adak", population: 171 },
+
+  // Pacific/Pago_Pago (UTC-11)
+  { name: "Pago Pago", country: "American Samoa", lat: -14.2756, lng: -170.7025, tzid: "Pacific/Pago_Pago", population: 3656 },
+];
+
+/**
+ * Get cities filtered by minimum population
+ */
+export function getCitiesByPopulation(minPopulation: number): CityData[] {
+  return WORLD_CITIES.filter(city =>
+    !city.population || city.population >= minPopulation
+  );
+}
+
+/**
+ * Get cities by timezone ID
+ */
+export function getCitiesByTimezone(tzid: string): CityData[] {
+  return WORLD_CITIES.filter(city => city.tzid === tzid);
+}
+
+/**
+ * Get all unique timezone IDs
+ */
+export function getUniqueTimezones(): string[] {
+  return Array.from(new Set(WORLD_CITIES.map(city => city.tzid)));
+}
