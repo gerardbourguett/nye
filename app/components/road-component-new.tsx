@@ -132,8 +132,8 @@ export default function RoadComponent() {
 
         if ((hours === 23 && minutes >= 30) || (hours === 0 && minutes < 30)) {
           status = "celebrating";
-        } else if (timeUntil < 6 * 60 * 60 * 1000) {
-          // Next 6 hours
+        } else if (timeUntil < 2 * 60 * 60 * 1000) {
+          // Next 2 hours
           status = "next-up";
         } else {
           status = "upcoming";
@@ -253,7 +253,7 @@ export default function RoadComponent() {
               >
                 <h2 className="text-2xl sm:text-3xl font-light text-slate-900 dark:text-white mb-6 flex items-center gap-3">
                   <div className="w-3 h-3 rounded-full bg-amber-400" />
-                  Next Up (Within 6 Hours)
+                  Next Up (Within 2 Hours)
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {nextUpZones.map((zone) => (
@@ -393,7 +393,7 @@ function TimelineView({ zones, currentTime }: { zones: ActiveZone[]; currentTime
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded-full bg-amber-400" />
-            <span className="text-xs text-slate-600 dark:text-slate-400">Next 6 Hours</span>
+            <span className="text-xs text-slate-600 dark:text-slate-400">Next 2 Hours</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-600" />

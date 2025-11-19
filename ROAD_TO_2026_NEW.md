@@ -57,12 +57,12 @@ Cuando `TEST_MODE = true`, aparece un banner amarillo indicando la fecha de prue
 - Aparece con animación pulsante
 - Se actualiza automáticamente cuando una zona entra/sale
 
-#### ⏰ **Next Up (Within 6 Hours)**
-- Muestra hasta 3 zonas que celebrarán en las próximas 6 horas
+#### ⏰ **Next Up (Within 2 Hours)**
+- Muestra hasta 3 zonas que celebrarán en las próximas 2 horas
 - Layout de grid responsive
 
 #### 🔜 **Next in Line**
-- Muestra la siguiente zona en celebrar después de las 6 horas
+- Muestra la siguiente zona en celebrar después de las 2 horas
 - Vista única destacada
 
 ### 3. **Cards de Zona Horaria**
@@ -116,13 +116,13 @@ Ventana: 30 minutos antes y después de medianoche
 
 ### Estado: "Next Up"
 ```typescript
-Condición: timeUntilMidnight < 6 horas
+Condición: timeUntilMidnight < 2 horas
 Mostrar: Primeras 3 zonas
 ```
 
 ### Estado: "Upcoming"
 ```typescript
-Condición: Primera zona después de las 6 horas
+Condición: Primera zona después de las 2 horas
 Mostrar: Solo 1 zona
 ```
 
@@ -209,9 +209,9 @@ return "#cbd5e1";                                     // Y este
 
 ### Cambiar Ventana de "Next Up":
 
-Línea 96:
+Línea 135:
 ```typescript
-} else if (timeUntil < 6 * 60 * 60 * 1000) {  // Cambia "6" a las horas que quieras
+} else if (timeUntil < 2 * 60 * 60 * 1000) {  // Cambia "2" a las horas que quieras
   status = "next-up";
 }
 ```
@@ -258,7 +258,7 @@ const nextUpZones = activeZones.filter((z) => z.status === "next-up").slice(0, 3
 ### Timeline de prueba (20 Nov 2025):
 
 ```
-23:00 tu hora → Tu zona aparece en "Next Up" (6h antes)
+22:00 tu hora → Tu zona aparece en "Next Up" (2h antes)
 23:30 tu hora → Tu zona pasa a "Celebrating Now" 🎉
 00:00 tu hora → ¡Medianoche! Contador en 00:00:00
 00:30 tu hora → Tu zona sale de "Celebrating Now"
