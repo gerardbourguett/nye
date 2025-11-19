@@ -5,6 +5,18 @@ import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 
+// ========================================
+// 🧪 TEST CONFIGURATION
+// ========================================
+// Change this to test the component with different dates
+const TEST_MODE = true;
+const TEST_TARGET_DATE = {
+  year: 2025,
+  month: 10, // 0-indexed: 10 = November
+  day: 20,
+};
+// ========================================
+
 interface TimezoneFeature {
   type: "Feature";
   properties: {
@@ -119,9 +131,20 @@ export default function RoadComponent() {
           currentTime.toLocaleString("en-US", { timeZone: tzid })
         );
 
-        // Calculate time until next midnight
+        // Calculate time until next midnight (or test target date)
         const nextMidnight = new Date(zoneTime);
-        nextMidnight.setHours(24, 0, 0, 0);
+
+        if (TEST_MODE) {
+          // Use test target date
+          nextMidnight.setFullYear(TEST_TARGET_DATE.year);
+          nextMidnight.setMonth(TEST_TARGET_DATE.month);
+          nextMidnight.setDate(TEST_TARGET_DATE.day);
+          nextMidnight.setHours(0, 0, 0, 0);
+        } else {
+          // Use actual next year
+          nextMidnight.setHours(24, 0, 0, 0);
+        }
+
         const timeUntil = nextMidnight.getTime() - zoneTime.getTime();
 
         // Determine status
@@ -189,6 +212,13 @@ export default function RoadComponent() {
           <p className="text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400">
             Live Progression Across Timezones
           </p>
+          {TEST_MODE && (
+            <div className="mt-4 inline-block px-4 py-2 bg-amber-500/20 border border-amber-500 rounded-lg">
+              <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                🧪 TEST MODE: Targeting {TEST_TARGET_DATE.day} Nov {TEST_TARGET_DATE.year}
+              </p>
+            </div>
+          )}
         </motion.div>
 
         {/* World Map */}
