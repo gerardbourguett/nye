@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { Link, Outlet, useLocation } from "react-router";
 import {
   Globe,
-  Heart,
   Home,
   Radio,
   Map,
@@ -32,7 +31,6 @@ export default function Layout() {
 
   const navLinks = [
     { to: "/", label: "Home", icon: Home },
-    { to: "/tribute", label: "Tribute", icon: Heart },
     { to: "/roadto2026", label: "Road To 2026", icon: Globe },
     { to: "/stream", label: "Stream", icon: Radio },
     { to: "/traditions", label: "Traditions", icon: Sparkles },
