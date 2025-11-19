@@ -2,18 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import NumberFlow from "@number-flow/react";
 import { LayoutGrid, LayoutList } from "lucide-react";
-
-// ========================================
-// 🧪 TEST CONFIGURATION
-// ========================================
-// Change this to test the component with different dates
-const TEST_MODE = true;
-const TEST_TARGET_DATE = {
-  year: 2025,
-  month: 10, // 0-indexed: 10 = November
-  day: 20,
-};
-// ========================================
+import { TEST_MODE, TEST_TARGET_DATE, getTargetMidnight } from "~/config/test-mode";
 
 interface ActiveZone {
   tzid: string;
@@ -107,22 +96,7 @@ export default function RoadComponent() {
         );
 
         // Calculate time until next midnight (or test target date)
-        const nextMidnight = new Date(zoneTime);
-
-        if (TEST_MODE) {
-          // Use test target date
-          nextMidnight.setFullYear(TEST_TARGET_DATE.year);
-          nextMidnight.setMonth(TEST_TARGET_DATE.month);
-          nextMidnight.setDate(TEST_TARGET_DATE.day);
-          nextMidnight.setHours(0, 0, 0, 0);
-        } else {
-          // Use actual New Year 2026
-          nextMidnight.setFullYear(2026);
-          nextMidnight.setMonth(0); // January (0-indexed)
-          nextMidnight.setDate(1);
-          nextMidnight.setHours(0, 0, 0, 0);
-        }
-
+        const nextMidnight = getTargetMidnight(zoneTime);
         const timeUntil = nextMidnight.getTime() - zoneTime.getTime();
 
         // Determine status

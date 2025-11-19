@@ -9,6 +9,7 @@ import {
 } from "react-simple-maps";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
+import { getTargetMidnightUTC } from "~/config/test-mode";
 
 interface TimezoneProperties {
   tzid?: string;
@@ -26,6 +27,7 @@ interface TimezoneFeature {
 export default function MapComponent() {
   const [topoData, setTopoData] = useState<Topology | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [currentTime, setCurrentTime] = useState(new Date());
 
   // Cargar el archivo TopoJSON
   useEffect(() => {
@@ -41,7 +43,16 @@ export default function MapComponent() {
       });
   }, []);
 
-  // Convertir TopoJSON a GeoJSON
+  // Update time every second
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Convertir TopoJSON a GeoJSON and recalculate colors based on current time
   const geoData = useMemo(() => {
     if (!topoData) return null;
 
@@ -50,23 +61,24 @@ export default function MapComponent() {
     const geometries = topoData.objects[objectKey] as GeometryCollection;
 
     return feature(topoData, geometries);
-  }, [topoData]);
+  }, [topoData, currentTime]);
 
-  // Calcular el estado de cada zona horaria (versión estática para pruebas)
+  // Calcular el estado de cada zona horaria
   const getTimezoneStatus = (offsetHours: number): "celebrated" | "celebrating" | "waiting" => {
-    // Simulamos medianoche del 21 de octubre de 2025 (00:00 UTC del 21)
-    // Para ver la "ola" de celebración
+    const now = currentTime;
+    const midnightUTC = getTargetMidnightUTC(offsetHours);
 
-    // Zonas que ya pasaron medianoche del 21 (UTC+1 hacia el este)
-    if (offsetHours >= 1) {
+    const diff = now.getTime() - midnightUTC;
+    const thirtyMinutes = 30 * 60 * 1000;
+
+    if (diff >= thirtyMinutes) {
+      // Ya pasó medianoche (más de 30 minutos después)
       return "celebrated";
-    }
-    // Zonas a una hora de medianoche (UTC-1 a UTC+0)
-    else if (offsetHours >= -1 && offsetHours < 1) {
+    } else if (diff >= -thirtyMinutes && diff < thirtyMinutes) {
+      // Está en la ventana de medianoche (-30min a +30min)
       return "celebrating";
-    }
-    // Resto de zonas (aún están en el 20 de octubre)
-    else {
+    } else {
+      // Aún no llega (más de 30 minutos antes)
       return "waiting";
     }
   };
@@ -238,7 +250,7 @@ export default function MapComponent() {
           className="text-center mt-12 text-slate-500 dark:text-slate-400"
         >
           <p className="text-sm tracking-wider">
-            Simulación: 21 de Octubre 2025, 00:00 UTC
+            Hora actual UTC: {currentTime.toUTCString()}
           </p>
         </motion.div>
       </div>

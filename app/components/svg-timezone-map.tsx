@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { motion } from "motion/react";
 import { ShareButtons } from "~/components/share-buttons";
+import { getTargetMidnightUTC } from "~/config/test-mode";
 
 export default function SvgTimezoneMap() {
   const [svgContent, setSvgContent] = useState<string>("");
@@ -327,11 +328,8 @@ export default function SvgTimezoneMap() {
     const getZoneStatus = (
       offset: number
     ): "celebrated" | "celebrating" | "waiting" => {
-      // Calcular cuando es medianoche del 21 oct 2025 en UTC para esta zona
-      // Si offset es +5, su medianoche local del 21 oct es 21 oct 00:00 +5 = 20 oct 19:00 UTC
-      // Fórmula: medianoche_utc = medianoche_local - offset
-      const midnightUTC =
-        Date.UTC(2026, 0, 1, 0, 0, 0) - offset * 60 * 60 * 1000;
+      // Get the target midnight UTC timestamp for this timezone
+      const midnightUTC = getTargetMidnightUTC(offset);
 
       // Diferencia entre ahora y la medianoche de esa zona (en milisegundos)
       const diff = now.getTime() - midnightUTC;
