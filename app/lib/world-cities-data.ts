@@ -162,12 +162,34 @@ export const WORLD_CITIES: CityData[] = [
   // Africa/Cairo (UTC+2)
   { name: "Cairo", country: "Egypt", lat: 30.0444, lng: 31.2357, tzid: "Africa/Cairo", population: 20901000 },
   { name: "Alexandria", country: "Egypt", lat: 31.2001, lng: 29.9187, tzid: "Africa/Cairo", population: 5200000 },
+  { name: "Giza", country: "Egypt", lat: 30.0131, lng: 31.2089, tzid: "Africa/Cairo", population: 4367000 },
+  { name: "Khartoum", country: "Sudan", lat: 15.5007, lng: 32.5599, tzid: "Africa/Cairo", population: 5534000 },
+  { name: "Tripoli", country: "Libya", lat: 32.8872, lng: 13.1913, tzid: "Africa/Cairo", population: 1165000 },
+
+  // East Africa (UTC+3)
+  { name: "Nairobi", country: "Kenya", lat: -1.2864, lng: 36.8172, tzid: "Africa/Cairo", population: 4922000 },
+  { name: "Addis Ababa", country: "Ethiopia", lat: 9.0320, lng: 38.7469, tzid: "Africa/Cairo", population: 5005000 },
+  { name: "Dar es Salaam", country: "Tanzania", lat: -6.7924, lng: 39.2083, tzid: "Africa/Cairo", population: 6702000 },
+  { name: "Kampala", country: "Uganda", lat: 0.3476, lng: 32.5825, tzid: "Africa/Cairo", population: 3652000 },
+  { name: "Mogadishu", country: "Somalia", lat: 2.0469, lng: 45.3182, tzid: "Africa/Cairo", population: 2610000 },
+  { name: "Antananarivo", country: "Madagascar", lat: -18.8792, lng: 47.5079, tzid: "Africa/Cairo", population: 3369000 },
+  { name: "Mombasa", country: "Kenya", lat: -4.0435, lng: 39.6682, tzid: "Africa/Cairo", population: 1208000 },
+  { name: "Dodoma", country: "Tanzania", lat: -6.1630, lng: 35.7516, tzid: "Africa/Cairo", population: 410000 },
 
   // Africa/Johannesburg (UTC+2)
   { name: "Johannesburg", country: "South Africa", lat: -26.2041, lng: 28.0473, tzid: "Africa/Johannesburg", population: 5783000 },
   { name: "Cape Town", country: "South Africa", lat: -33.9249, lng: 18.4241, tzid: "Africa/Johannesburg", population: 4618000 },
   { name: "Durban", country: "South Africa", lat: -29.8587, lng: 31.0218, tzid: "Africa/Johannesburg", population: 3721000 },
   { name: "Pretoria", country: "South Africa", lat: -25.7479, lng: 28.2293, tzid: "Africa/Johannesburg", population: 2566000 },
+  { name: "Port Elizabeth", country: "South Africa", lat: -33.9608, lng: 25.6022, tzid: "Africa/Johannesburg", population: 1263000 },
+  { name: "Harare", country: "Zimbabwe", lat: -17.8252, lng: 31.0335, tzid: "Africa/Johannesburg", population: 1515000 },
+  { name: "Lusaka", country: "Zambia", lat: -15.3875, lng: 28.3228, tzid: "Africa/Johannesburg", population: 2774000 },
+  { name: "Maputo", country: "Mozambique", lat: -25.9692, lng: 32.5732, tzid: "Africa/Johannesburg", population: 1101000 },
+  { name: "Gaborone", country: "Botswana", lat: -24.6282, lng: 25.9231, tzid: "Africa/Johannesburg", population: 246000 },
+  { name: "Windhoek", country: "Namibia", lat: -22.5597, lng: 17.0832, tzid: "Africa/Johannesburg", population: 431000 },
+  { name: "Mbabane", country: "Eswatini", lat: -26.3054, lng: 31.1367, tzid: "Africa/Johannesburg", population: 94900 },
+  { name: "Maseru", country: "Lesotho", lat: -29.3167, lng: 27.4833, tzid: "Africa/Johannesburg", population: 330000 },
+  { name: "Bloemfontein", country: "South Africa", lat: -29.0852, lng: 26.1596, tzid: "Africa/Johannesburg", population: 520000 },
 
   // Europe/Athens (UTC+2)
   { name: "Athens", country: "Greece", lat: 37.9838, lng: 23.7275, tzid: "Europe/Athens", population: 3154000 },
@@ -249,15 +271,42 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Lagos", country: "Nigeria", lat: 6.5244, lng: 3.3792, tzid: "Africa/Lagos", population: 15388000 },
   { name: "Kano", country: "Nigeria", lat: 12.0022, lng: 8.5919, tzid: "Africa/Lagos", population: 3999000 },
   { name: "Ibadan", country: "Nigeria", lat: 7.3775, lng: 3.9470, tzid: "Africa/Lagos", population: 3649000 },
+  { name: "Abuja", country: "Nigeria", lat: 9.0765, lng: 7.3986, tzid: "Africa/Lagos", population: 3278000 },
+  { name: "Port Harcourt", country: "Nigeria", lat: 4.8156, lng: 7.0498, tzid: "Africa/Lagos", population: 3171000 },
+  { name: "Kinshasa", country: "DR Congo", lat: -4.4419, lng: 15.2663, tzid: "Africa/Lagos", population: 14970000 },
+  { name: "Luanda", country: "Angola", lat: -8.8368, lng: 13.2343, tzid: "Africa/Lagos", population: 8330000 },
+  { name: "Douala", country: "Cameroon", lat: 4.0511, lng: 9.7679, tzid: "Africa/Lagos", population: 3663000 },
+  { name: "Yaoundé", country: "Cameroon", lat: 3.8480, lng: 11.5021, tzid: "Africa/Lagos", population: 3656000 },
+  { name: "Brazzaville", country: "Republic of Congo", lat: -4.2634, lng: 15.2429, tzid: "Africa/Lagos", population: 2388000 },
+  { name: "Libreville", country: "Gabon", lat: 0.4162, lng: 9.4673, tzid: "Africa/Lagos", population: 797000 },
+  { name: "Niamey", country: "Niger", lat: 13.5127, lng: 2.1128, tzid: "Africa/Lagos", population: 1302000 },
+  { name: "N'Djamena", country: "Chad", lat: 12.1348, lng: 15.0557, tzid: "Africa/Lagos", population: 1323000 },
+  { name: "Malabo", country: "Equatorial Guinea", lat: 3.7500, lng: 8.7833, tzid: "Africa/Lagos", population: 297000 },
+  { name: "Bangui", country: "Central African Republic", lat: 4.3947, lng: 18.5582, tzid: "Africa/Lagos", population: 889000 },
+  { name: "Algiers", country: "Algeria", lat: 36.7538, lng: 3.0588, tzid: "Africa/Lagos", population: 3416000 },
+  { name: "Tunis", country: "Tunisia", lat: 36.8065, lng: 10.1815, tzid: "Africa/Lagos", population: 2365000 },
+  { name: "Benin City", country: "Nigeria", lat: 6.3350, lng: 5.6037, tzid: "Africa/Lagos", population: 1782000 },
 
   // Africa/Abidjan (UTC+0)
   { name: "Abidjan", country: "Ivory Coast", lat: 5.3600, lng: -4.0083, tzid: "Africa/Abidjan", population: 5203000 },
   { name: "Accra", country: "Ghana", lat: 5.6037, lng: -0.1870, tzid: "Africa/Abidjan", population: 2439000 },
   { name: "Dakar", country: "Senegal", lat: 14.6937, lng: -17.4441, tzid: "Africa/Abidjan", population: 3140000 },
+  { name: "Bamako", country: "Mali", lat: 12.6392, lng: -8.0029, tzid: "Africa/Abidjan", population: 2713000 },
+  { name: "Conakry", country: "Guinea", lat: 9.6412, lng: -13.5784, tzid: "Africa/Abidjan", population: 2055000 },
+  { name: "Ouagadougou", country: "Burkina Faso", lat: 12.3714, lng: -1.5197, tzid: "Africa/Abidjan", population: 2780000 },
+  { name: "Monrovia", country: "Liberia", lat: 6.3156, lng: -10.8074, tzid: "Africa/Abidjan", population: 1469000 },
+  { name: "Freetown", country: "Sierra Leone", lat: 8.4657, lng: -13.2317, tzid: "Africa/Abidjan", population: 1202000 },
+  { name: "Lomé", country: "Togo", lat: 6.1256, lng: 1.2318, tzid: "Africa/Abidjan", population: 1870000 },
+  { name: "Cotonou", country: "Benin", lat: 6.3703, lng: 2.3912, tzid: "Africa/Abidjan", population: 679000 },
+  { name: "Kumasi", country: "Ghana", lat: 6.6885, lng: -1.6244, tzid: "Africa/Abidjan", population: 3348000 },
+  { name: "Nouakchott", country: "Mauritania", lat: 18.0735, lng: -15.9582, tzid: "Africa/Abidjan", population: 1259000 },
 
   // Africa/Casablanca (UTC+1 DST)
   { name: "Casablanca", country: "Morocco", lat: 33.5731, lng: -7.5898, tzid: "Africa/Casablanca", population: 3752000 },
   { name: "Rabat", country: "Morocco", lat: 34.0209, lng: -6.8416, tzid: "Africa/Casablanca", population: 577000 },
+  { name: "Marrakech", country: "Morocco", lat: 31.6295, lng: -7.9811, tzid: "Africa/Casablanca", population: 928850 },
+  { name: "Fes", country: "Morocco", lat: 34.0181, lng: -5.0078, tzid: "Africa/Casablanca", population: 1112000 },
+  { name: "Tangier", country: "Morocco", lat: 35.7595, lng: -5.8340, tzid: "Africa/Casablanca", population: 947952 },
 
   // Atlantic/Azores (UTC-1)
   { name: "Ponta Delgada", country: "Portugal (Azores)", lat: 37.7412, lng: -25.6756, tzid: "Atlantic/Azores", population: 68800 },
