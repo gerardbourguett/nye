@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Globe from "globe.gl";
 import { WORLD_CITIES, getCitiesByPopulation, type CityData } from "~/lib/world-cities-data";
+import { getTargetMidnight } from "~/config/test-mode";
 
 interface TimezoneData {
   lat: number;
@@ -59,18 +60,22 @@ export function Globe3D() {
       const now = new Date();
       const cityTime = new Date(now.toLocaleString('en-US', { timeZone: tzid }));
 
-      const hours = cityTime.getHours();
-      const minutes = cityTime.getMinutes();
+      // Get target midnight for this timezone
+      const targetMidnight = getTargetMidnight(cityTime);
+      const timeUntilMidnight = targetMidnight.getTime() - cityTime.getTime();
 
-      // Celebrating: 23:30 - 00:29 (30 minutes before and after midnight)
-      if ((hours === 23 && minutes >= 30) || (hours === 0 && minutes < 30)) {
+      // 30 minutes window (in milliseconds)
+      const thirtyMinutes = 30 * 60 * 1000;
+
+      // Celebrating: 30 minutes before to 30 minutes after midnight
+      if (timeUntilMidnight >= -thirtyMinutes && timeUntilMidnight < thirtyMinutes) {
         return "celebrating";
       }
-      // Celebrated: Past 00:30
-      if (hours > 0 || (hours === 0 && minutes >= 30)) {
+      // Celebrated: More than 30 minutes past midnight
+      if (timeUntilMidnight < -thirtyMinutes) {
         return "celebrated";
       }
-      // Waiting: Before 23:30
+      // Waiting: More than 30 minutes before midnight
       return "waiting";
     } catch (error) {
       // Fallback to manual calculation if timezone API fails
@@ -78,13 +83,14 @@ export function Globe3D() {
       const utc = now.getTime() + now.getTimezoneOffset() * 60000;
       const cityTime = new Date(utc + 3600000 * offset);
 
-      const hours = cityTime.getHours();
-      const minutes = cityTime.getMinutes();
+      const targetMidnight = getTargetMidnight(cityTime);
+      const timeUntilMidnight = targetMidnight.getTime() - cityTime.getTime();
+      const thirtyMinutes = 30 * 60 * 1000;
 
-      if ((hours === 23 && minutes >= 30) || (hours === 0 && minutes < 30)) {
+      if (timeUntilMidnight >= -thirtyMinutes && timeUntilMidnight < thirtyMinutes) {
         return "celebrating";
       }
-      if (hours > 0 || (hours === 0 && minutes >= 30)) {
+      if (timeUntilMidnight < -thirtyMinutes) {
         return "celebrated";
       }
       return "waiting";
