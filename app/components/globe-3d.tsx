@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import Globe from "globe.gl";
+import { WORLD_CITIES, getCitiesByPopulation, type CityData } from "~/lib/world-cities-data";
 
 interface TimezoneData {
   lat: number;
   lng: number;
   name: string;
+  country: string;
+  tzid: string;
   offset: number;
   status: "celebrated" | "celebrating" | "waiting";
 }
@@ -13,59 +16,109 @@ export function Globe3D() {
   const globeRef = useRef<HTMLDivElement>(null);
   const globeInstanceRef = useRef<any>(null);
   const [timezones, setTimezones] = useState<TimezoneData[]>([]);
+  const [minPopulation, setMinPopulation] = useState(500000); // Show cities with 500k+ population
 
-  // Major cities with timezones
-  const majorCities = [
-    { name: "Auckland", lat: -36.8485, lng: 174.7633, offset: 13 },
-    { name: "Sydney", lat: -33.8688, lng: 151.2093, offset: 11 },
-    { name: "Tokyo", lat: 35.6762, lng: 139.6503, offset: 9 },
-    { name: "Hong Kong", lat: 22.3193, lng: 114.1694, offset: 8 },
-    { name: "Singapore", lat: 1.3521, lng: 103.8198, offset: 8 },
-    { name: "Dubai", lat: 25.2048, lng: 55.2708, offset: 4 },
-    { name: "Moscow", lat: 55.7558, lng: 37.6173, offset: 3 },
-    { name: "Paris", lat: 48.8566, lng: 2.3522, offset: 1 },
-    { name: "London", lat: 51.5074, lng: -0.1278, offset: 0 },
-    { name: "New York", lat: 40.7128, lng: -74.0060, offset: -5 },
-    { name: "Los Angeles", lat: 34.0522, lng: -118.2437, offset: -8 },
-    { name: "Honolulu", lat: 21.3099, lng: -157.8581, offset: -10 },
-  ];
+  // Calculate timezone offset from timezone ID using Intl API
+  const getTimezoneOffset = (tzid: string): number => {
+    try {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: tzid,
+        timeZoneName: 'longOffset'
+      });
+
+      // Get the formatted offset (e.g., "GMT-5" or "GMT+9")
+      const parts = formatter.formatToParts(now);
+      const offsetPart = parts.find(part => part.type === 'timeZoneName');
+
+      if (offsetPart && offsetPart.value) {
+        // Extract offset from string like "GMT-5" or "GMT+9:30"
+        const match = offsetPart.value.match(/GMT([+-])(\d+)(?::(\d+))?/);
+        if (match) {
+          const sign = match[1] === '+' ? 1 : -1;
+          const hours = parseInt(match[2], 10);
+          const minutes = match[3] ? parseInt(match[3], 10) : 0;
+          return sign * (hours + minutes / 60);
+        }
+      }
+
+      // Fallback: calculate offset manually
+      const utcDate = new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }));
+      const tzDate = new Date(now.toLocaleString('en-US', { timeZone: tzid }));
+      const offset = (tzDate.getTime() - utcDate.getTime()) / (1000 * 60 * 60);
+      return Math.round(offset * 2) / 2; // Round to nearest 0.5
+    } catch (error) {
+      console.warn(`Failed to get offset for timezone ${tzid}:`, error);
+      return 0;
+    }
+  };
 
   // Calculate timezone status
-  const calculateStatus = (offset: number): "celebrated" | "celebrating" | "waiting" => {
-    const now = new Date();
-    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-    const cityTime = new Date(utc + 3600000 * offset);
+  const calculateStatus = (tzid: string, offset: number): "celebrated" | "celebrating" | "waiting" => {
+    try {
+      const now = new Date();
+      const cityTime = new Date(now.toLocaleString('en-US', { timeZone: tzid }));
 
-    const hours = cityTime.getHours();
-    const minutes = cityTime.getMinutes();
-    const totalMinutes = hours * 60 + minutes;
+      const hours = cityTime.getHours();
+      const minutes = cityTime.getMinutes();
 
-    // Celebrating: 23:30 - 00:29 (30 minutes before and after midnight)
-    if ((hours === 23 && minutes >= 30) || (hours === 0 && minutes < 30)) {
-      return "celebrating";
+      // Celebrating: 23:30 - 00:29 (30 minutes before and after midnight)
+      if ((hours === 23 && minutes >= 30) || (hours === 0 && minutes < 30)) {
+        return "celebrating";
+      }
+      // Celebrated: Past 00:30
+      if (hours > 0 || (hours === 0 && minutes >= 30)) {
+        return "celebrated";
+      }
+      // Waiting: Before 23:30
+      return "waiting";
+    } catch (error) {
+      // Fallback to manual calculation if timezone API fails
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const cityTime = new Date(utc + 3600000 * offset);
+
+      const hours = cityTime.getHours();
+      const minutes = cityTime.getMinutes();
+
+      if ((hours === 23 && minutes >= 30) || (hours === 0 && minutes < 30)) {
+        return "celebrating";
+      }
+      if (hours > 0 || (hours === 0 && minutes >= 30)) {
+        return "celebrated";
+      }
+      return "waiting";
     }
-    // Celebrated: Past 00:30
-    if (hours > 0 || (hours === 0 && minutes >= 30)) {
-      return "celebrated";
-    }
-    // Waiting: Before 23:30
-    return "waiting";
   };
 
   // Update timezones every minute
   useEffect(() => {
     const updateTimezones = () => {
-      const updated = majorCities.map((city) => ({
-        ...city,
-        status: calculateStatus(city.offset),
-      }));
+      // Get cities filtered by minimum population
+      const cities = minPopulation > 0
+        ? getCitiesByPopulation(minPopulation)
+        : WORLD_CITIES;
+
+      const updated: TimezoneData[] = cities.map((city: CityData) => {
+        const offset = getTimezoneOffset(city.tzid);
+        return {
+          lat: city.lat,
+          lng: city.lng,
+          name: city.name,
+          country: city.country,
+          tzid: city.tzid,
+          offset,
+          status: calculateStatus(city.tzid, offset),
+        };
+      });
+
       setTimezones(updated);
     };
 
     updateTimezones();
-    const interval = setInterval(updateTimezones, 60000);
+    const interval = setInterval(updateTimezones, 60000); // Update every minute
     return () => clearInterval(interval);
-  }, []);
+  }, [minPopulation]);
 
   // Get theme colors - Sky Blue 2026
   const getThemeColors = () => {
@@ -128,7 +181,8 @@ export function Globe3D() {
       .pointRadius(0.5)
       .pointLabel((d: any) => `
         <div style="background: rgba(0,0,0,0.8); padding: 8px 12px; border-radius: 8px; color: white;">
-          <strong style="font-size: 14px;">${d.name}</strong><br/>
+          <strong style="font-size: 14px;">${d.name}, ${d.country}</strong><br/>
+          <span style="font-size: 11px; color: #94a3b8;">UTC${d.offset >= 0 ? '+' : ''}${d.offset}</span><br/>
           <span style="font-size: 12px; color: ${
             d.status === "celebrated"
               ? colors.celebrated
@@ -145,6 +199,13 @@ export function Globe3D() {
     globeInstanceRef.current.atmosphereColor(colors.atmosphere);
   }, [timezones]);
 
+  // Count cities by status
+  const statusCounts = {
+    celebrated: timezones.filter(t => t.status === "celebrated").length,
+    celebrating: timezones.filter(t => t.status === "celebrating").length,
+    waiting: timezones.filter(t => t.status === "waiting").length,
+  };
+
   return (
     <div className="relative w-full h-full">
       <div ref={globeRef} className="w-full h-full" />
@@ -156,17 +217,22 @@ export function Globe3D() {
         </h3>
         <div className="space-y-2">
           {[
-            { status: "celebrated", label: "🎉 Celebrated", color: getThemeColors().celebrated },
-            { status: "celebrating", label: "🎆 Celebrating", color: getThemeColors().celebrating },
-            { status: "waiting", label: "⏰ Waiting", color: getThemeColors().waiting },
+            { status: "celebrated", label: "🎉 Celebrated", color: getThemeColors().celebrated, count: statusCounts.celebrated },
+            { status: "celebrating", label: "🎆 Celebrating", color: getThemeColors().celebrating, count: statusCounts.celebrating },
+            { status: "waiting", label: "⏰ Waiting", color: getThemeColors().waiting, count: statusCounts.waiting },
           ].map((item) => (
-            <div key={item.status} className="flex items-center gap-2">
-              <div
-                className="w-3 h-3 rounded-full shadow-lg"
-                style={{ backgroundColor: item.color }}
-              />
-              <span className="text-xs text-slate-700 dark:text-slate-300">
-                {item.label}
+            <div key={item.status} className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <div
+                  className="w-3 h-3 rounded-full shadow-lg"
+                  style={{ backgroundColor: item.color }}
+                />
+                <span className="text-xs text-slate-700 dark:text-slate-300">
+                  {item.label}
+                </span>
+              </div>
+              <span className="text-xs font-bold text-slate-900 dark:text-white">
+                {item.count}
               </span>
             </div>
           ))}
@@ -178,10 +244,28 @@ export function Globe3D() {
         <h3 className="text-sm font-bold mb-2 text-slate-900 dark:text-white">
           🌍 Global New Year Wave
         </h3>
-        <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-          Watch as 2026 arrives around the world! Major cities light up as they
-          celebrate the new year in real-time.
+        <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed mb-3">
+          Watch as 2026 arrives around the world! Tracking {timezones.length} major cities
+          across all time zones in real-time.
         </p>
+
+        {/* Population Filter */}
+        <div className="space-y-2">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+            City Size Filter:
+          </label>
+          <select
+            value={minPopulation}
+            onChange={(e) => setMinPopulation(Number(e.target.value))}
+            className="w-full px-2 py-1 text-xs rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+          >
+            <option value={0}>All Cities ({WORLD_CITIES.length})</option>
+            <option value={500000}>Major Cities (500k+)</option>
+            <option value={1000000}>Large Cities (1M+)</option>
+            <option value={3000000}>Megacities (3M+)</option>
+            <option value={10000000}>Global Giants (10M+)</option>
+          </select>
+        </div>
       </div>
     </div>
   );
