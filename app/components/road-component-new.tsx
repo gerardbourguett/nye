@@ -116,8 +116,11 @@ export default function RoadComponent() {
           nextMidnight.setDate(TEST_TARGET_DATE.day);
           nextMidnight.setHours(0, 0, 0, 0);
         } else {
-          // Use actual next year
-          nextMidnight.setHours(24, 0, 0, 0);
+          // Use actual New Year 2026
+          nextMidnight.setFullYear(2026);
+          nextMidnight.setMonth(0); // January (0-indexed)
+          nextMidnight.setDate(1);
+          nextMidnight.setHours(0, 0, 0, 0);
         }
 
         const timeUntil = nextMidnight.getTime() - zoneTime.getTime();
