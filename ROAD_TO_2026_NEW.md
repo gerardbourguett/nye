@@ -6,6 +6,40 @@
 
 Este es un componente alternativo mejorado para la página "Road to 2026" que muestra solo las zonas horarias más relevantes con visualización de mapa.
 
+## 🧪 MODO DE PRUEBA
+
+El componente incluye un **modo de testing** que te permite probar la funcionalidad sin esperar al 31 de diciembre.
+
+### Configuración Actual:
+```typescript
+const TEST_MODE = true;  // Cambiar a false para producción
+const TEST_TARGET_DATE = {
+  year: 2025,
+  month: 10,  // 0-indexed: 10 = November
+  day: 20,    // Targeting Nov 20, 2025
+};
+```
+
+### Cómo cambiar la fecha de prueba:
+
+1. Abre `app/components/road-component-new.tsx`
+2. Modifica las constantes al inicio del archivo:
+```typescript
+const TEST_MODE = true;  // true = testing, false = producción
+const TEST_TARGET_DATE = {
+  year: 2025,
+  month: 11,  // 11 = Diciembre (0-indexed)
+  day: 31,    // 31 de diciembre
+};
+```
+
+### Para activar en producción (1 de Enero 2026):
+```typescript
+const TEST_MODE = false;  // ← Cambia a false
+```
+
+Cuando `TEST_MODE = true`, aparece un banner amarillo indicando la fecha de prueba.
+
 ## ✨ Características
 
 ### 1. **Visualización de Mapa Mundial**
@@ -207,6 +241,30 @@ const nextUpZones = activeZones.filter((z) => z.status === "next-up").slice(0, 3
 2. Aumenta el intervalo de actualización (de 1000ms a 5000ms)
 3. Usa `React.memo()` en ZoneCard si no está
 
+## 🧪 Testing el Componente
+
+### Test para mañana (20 Nov 2025):
+
+1. Asegúrate que `TEST_MODE = true` y fecha = 20 Nov 2025
+2. Abre la página `/road` en tu navegador
+3. Verás el banner amarillo "🧪 TEST MODE: Targeting 20 Nov 2025"
+4. **Mañana a las 23:30 de tu zona horaria:**
+   - Tu zona aparecerá en "Celebrating Now" con punto azul pulsante
+   - El mapa pintará tu zona en azul cielo
+5. **Mañana a las 00:30:**
+   - Tu zona desaparecerá de "Celebrating Now"
+   - La siguiente zona horaria tomará su lugar
+
+### Timeline de prueba (20 Nov 2025):
+
+```
+23:00 tu hora → Tu zona aparece en "Next Up" (6h antes)
+23:30 tu hora → Tu zona pasa a "Celebrating Now" 🎉
+00:00 tu hora → ¡Medianoche! Contador en 00:00:00
+00:30 tu hora → Tu zona sale de "Celebrating Now"
+01:00 tu hora → Siguiente zona toma el turno
+```
+
 ## 📝 TODO / Mejoras Futuras
 
 - [ ] Agregar animación cuando una zona pasa de "next-up" a "celebrating"
@@ -216,6 +274,7 @@ const nextUpZones = activeZones.filter((z) => z.status === "next-up").slice(0, 3
 - [ ] Filtro para mostrar solo continentes específicos
 - [ ] Vista de timeline horizontal alternativa
 - [ ] Export de screenshot del mapa en momento específico
+- [x] Modo de testing con fecha configurable
 
 ## 🔗 Dependencias
 

@@ -1,5 +1,5 @@
 import type { Route } from "./+types/roadto2026";
-import RoadComponent from "~/components/road-component";
+import RoadComponent from "~/components/road-component-new";
 import { generateSEO } from "~/lib/seo";
 
 export function meta({}: Route.MetaArgs) {
