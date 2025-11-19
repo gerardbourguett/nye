@@ -43,6 +43,10 @@ export const WORLD_CITIES: CityData[] = [
   // Australia/Lord_Howe (UTC+10:30)
   { name: "Lord Howe Island", country: "Australia", lat: -31.5500, lng: 159.0833, tzid: "Australia/Lord_Howe", population: 350 },
 
+  // Pacific/Norfolk (UTC+11/+12 DST)
+  { name: "Kingston", country: "Norfolk Island", lat: -29.0545, lng: 167.9597, tzid: "Pacific/Norfolk", population: 880 },
+  { name: "Burnt Pine", country: "Norfolk Island", lat: -29.0333, lng: 167.9500, tzid: "Pacific/Norfolk", population: 600 },
+
   // Australia/Brisbane (UTC+10)
   { name: "Brisbane", country: "Australia", lat: -27.4698, lng: 153.0251, tzid: "Australia/Brisbane", population: 2560000 },
   { name: "Gold Coast", country: "Australia", lat: -28.0167, lng: 153.4000, tzid: "Australia/Brisbane", population: 679000 },
@@ -52,6 +56,10 @@ export const WORLD_CITIES: CityData[] = [
 
   // Australia/Darwin (UTC+9:30)
   { name: "Darwin", country: "Australia", lat: -12.4634, lng: 130.8456, tzid: "Australia/Darwin", population: 148000 },
+
+  // Australia/Eucla (UTC+8:45) - Unique timezone!
+  { name: "Eucla", country: "Australia", lat: -31.6833, lng: 128.8667, tzid: "Australia/Eucla", population: 86 },
+  { name: "Border Village", country: "Australia", lat: -31.7833, lng: 129.0000, tzid: "Australia/Eucla", population: 12 },
 
   // Asia/Tokyo (UTC+9)
   { name: "Tokyo", country: "Japan", lat: 35.6762, lng: 139.6503, tzid: "Asia/Tokyo", population: 13960000 },
@@ -267,6 +275,9 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Lisbon", country: "Portugal", lat: 38.7223, lng: -9.1393, tzid: "Europe/Lisbon", population: 2870000 },
   { name: "Porto", country: "Portugal", lat: 41.1579, lng: -8.6291, tzid: "Europe/Lisbon", population: 1312000 },
 
+  // Antarctica/Troll (UTC+0/+2 DST) - Norwegian research station
+  { name: "Troll Station", country: "Antarctica (Norway)", lat: -72.0114, lng: 2.5350, tzid: "Antarctica/Troll", population: 40 },
+
   // Africa/Lagos (UTC+1)
   { name: "Lagos", country: "Nigeria", lat: 6.5244, lng: 3.3792, tzid: "Africa/Lagos", population: 15388000 },
   { name: "Kano", country: "Nigeria", lat: 12.0022, lng: 8.5919, tzid: "Africa/Lagos", population: 3999000 },
@@ -338,6 +349,14 @@ export const WORLD_CITIES: CityData[] = [
   // America/St_Johns (UTC-3:30)
   { name: "St. John's", country: "Canada", lat: 47.5615, lng: -52.7126, tzid: "America/St_Johns", population: 108860 },
 
+  // America/Miquelon (UTC-3/-2 DST) - French territory
+  { name: "Saint-Pierre", country: "France (St. Pierre & Miquelon)", lat: 46.7811, lng: -56.1764, tzid: "America/Miquelon", population: 5394 },
+
+  // America/Nuuk (UTC-2/-1 DST) - Greenland
+  { name: "Nuuk", country: "Greenland (Denmark)", lat: 64.1814, lng: -51.6941, tzid: "America/Nuuk", population: 19604 },
+  { name: "Sisimiut", country: "Greenland (Denmark)", lat: 66.9395, lng: -53.6673, tzid: "America/Nuuk", population: 5582 },
+  { name: "Ilulissat", country: "Greenland (Denmark)", lat: 69.2196, lng: -51.0986, tzid: "America/Nuuk", population: 4670 },
+
   // America/Halifax (UTC-4)
   { name: "Halifax", country: "Canada", lat: 44.6488, lng: -63.5752, tzid: "America/Halifax", population: 431000 },
 
@@ -404,6 +423,19 @@ export const WORLD_CITIES: CityData[] = [
 
   // America/Adak (UTC-10)
   { name: "Adak", country: "USA", lat: 51.8800, lng: -176.6581, tzid: "America/Adak", population: 171 },
+
+  // Pacific/Gambier (UTC-9) - French Polynesia
+  { name: "Rikitea", country: "French Polynesia (Gambier)", lat: -23.1203, lng: -134.9692, tzid: "Pacific/Gambier", population: 1337 },
+
+  // Pacific/Marquesas (UTC-9:30) - French Polynesia
+  { name: "Taiohae", country: "French Polynesia (Marquesas)", lat: -8.9167, lng: -140.1000, tzid: "Pacific/Marquesas", population: 2190 },
+  { name: "Atuona", country: "French Polynesia (Marquesas)", lat: -9.8000, lng: -139.0333, tzid: "Pacific/Marquesas", population: 2000 },
+
+  // Pacific/Pitcairn (UTC-8)
+  { name: "Adamstown", country: "Pitcairn Islands", lat: -25.0667, lng: -130.1000, tzid: "Pacific/Pitcairn", population: 50 },
+
+  // Pacific/Easter (UTC-6/-5 DST) - Easter Island, Chile
+  { name: "Hanga Roa", country: "Chile (Easter Island)", lat: -27.1500, lng: -109.4333, tzid: "Pacific/Easter", population: 7750 },
 
   // Pacific/Pago_Pago (UTC-11)
   { name: "Pago Pago", country: "American Samoa", lat: -14.2756, lng: -170.7025, tzid: "Pacific/Pago_Pago", population: 3656 },
