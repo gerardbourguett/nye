@@ -99,17 +99,21 @@ export default function RoadComponent() {
         const nextMidnight = getTargetMidnight(zoneTime);
         const timeUntil = nextMidnight.getTime() - zoneTime.getTime();
 
-        // Determine status
+        // Determine status based on time until midnight
         let status: "celebrating" | "next-up" | "upcoming";
-        const hours = zoneTime.getHours();
-        const minutes = zoneTime.getMinutes();
+        const thirtyMinutes = 30 * 60 * 1000; // 30 minutes in milliseconds
+        const twoHours = 2 * 60 * 60 * 1000; // 2 hours in milliseconds
 
-        if ((hours === 23 && minutes >= 30) || (hours === 0 && minutes < 30)) {
+        // Celebrating: within 30 minutes before or after midnight
+        if (timeUntil >= -thirtyMinutes && timeUntil < thirtyMinutes) {
           status = "celebrating";
-        } else if (timeUntil < 2 * 60 * 60 * 1000) {
-          // Next 2 hours
+        }
+        // Next Up: within the next 2 hours (but not celebrating)
+        else if (timeUntil >= 0 && timeUntil < twoHours) {
           status = "next-up";
-        } else {
+        }
+        // Upcoming: everything else (more than 2 hours away or already celebrated)
+        else {
           status = "upcoming";
         }
 
