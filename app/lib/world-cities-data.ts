@@ -270,6 +270,12 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Antananarivo", country: "Madagascar", lat: -18.8792, lng: 47.5079, tzid: "Africa/Cairo", population: 3369000 },
   { name: "Mombasa", country: "Kenya", lat: -4.0435, lng: 39.6682, tzid: "Africa/Cairo", population: 1208000 },
   { name: "Dodoma", country: "Tanzania", lat: -6.1630, lng: 35.7516, tzid: "Africa/Cairo", population: 410000 },
+  { name: "Kigali", country: "Rwanda", lat: -1.9536, lng: 30.0606, tzid: "Africa/Cairo", population: 1132000 },
+  { name: "Bujumbura", country: "Burundi", lat: -3.3761, lng: 29.3600, tzid: "Africa/Cairo", population: 1013000 },
+  { name: "Asmara", country: "Eritrea", lat: 15.3229, lng: 38.9251, tzid: "Africa/Cairo", population: 963000 },
+  { name: "Djibouti City", country: "Djibouti", lat: 11.8251, lng: 42.5903, tzid: "Africa/Cairo", population: 604000 },
+  { name: "Juba", country: "South Sudan", lat: 4.8594, lng: 31.5713, tzid: "Africa/Cairo", population: 525000 },
+  { name: "Toamasina", country: "Madagascar", lat: -18.1443, lng: 49.4021, tzid: "Africa/Cairo", population: 325000 },
 
   // Africa/Johannesburg (UTC+2)
   { name: "Johannesburg", country: "South Africa", lat: -26.2041, lng: 28.0473, tzid: "Africa/Johannesburg", population: 5783000 },
@@ -285,6 +291,11 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Mbabane", country: "Eswatini", lat: -26.3054, lng: 31.1367, tzid: "Africa/Johannesburg", population: 94900 },
   { name: "Maseru", country: "Lesotho", lat: -29.3167, lng: 27.4833, tzid: "Africa/Johannesburg", population: 330000 },
   { name: "Bloemfontein", country: "South Africa", lat: -29.0852, lng: 26.1596, tzid: "Africa/Johannesburg", population: 520000 },
+  { name: "Bulawayo", country: "Zimbabwe", lat: -20.1500, lng: 28.5833, tzid: "Africa/Johannesburg", population: 665000 },
+  { name: "Kitwe", country: "Zambia", lat: -12.8024, lng: 28.2132, tzid: "Africa/Johannesburg", population: 522000 },
+  { name: "Beira", country: "Mozambique", lat: -19.8436, lng: 34.8389, tzid: "Africa/Johannesburg", population: 533000 },
+  { name: "Lilongwe", country: "Malawi", lat: -13.9626, lng: 33.7741, tzid: "Africa/Johannesburg", population: 1122000 },
+  { name: "Blantyre", country: "Malawi", lat: -15.7861, lng: 35.0058, tzid: "Africa/Johannesburg", population: 800000 },
 
   // Europe/Athens (UTC+2)
   { name: "Athens", country: "Greece", lat: 37.9838, lng: 23.7275, tzid: "Europe/Athens", population: 3154000 },
@@ -384,6 +395,10 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Algiers", country: "Algeria", lat: 36.7538, lng: 3.0588, tzid: "Africa/Lagos", population: 3416000 },
   { name: "Tunis", country: "Tunisia", lat: 36.8065, lng: 10.1815, tzid: "Africa/Lagos", population: 2365000 },
   { name: "Benin City", country: "Nigeria", lat: 6.3350, lng: 5.6037, tzid: "Africa/Lagos", population: 1782000 },
+  { name: "Lubumbashi", country: "DR Congo", lat: -11.6709, lng: 27.4794, tzid: "Africa/Lagos", population: 2584000 },
+  { name: "Mbuji-Mayi", country: "DR Congo", lat: -6.1500, lng: 23.6000, tzid: "Africa/Lagos", population: 2525000 },
+  { name: "Oran", country: "Algeria", lat: 35.6969, lng: -0.6331, tzid: "Africa/Lagos", population: 852000 },
+  { name: "Constantine", country: "Algeria", lat: 36.3650, lng: 6.6147, tzid: "Africa/Lagos", population: 450000 },
 
   // Africa/Abidjan (UTC+0)
   { name: "Abidjan", country: "Ivory Coast", lat: 5.3600, lng: -4.0083, tzid: "Africa/Abidjan", population: 5203000 },
@@ -398,6 +413,8 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Cotonou", country: "Benin", lat: 6.3703, lng: 2.3912, tzid: "Africa/Abidjan", population: 679000 },
   { name: "Kumasi", country: "Ghana", lat: 6.6885, lng: -1.6244, tzid: "Africa/Abidjan", population: 3348000 },
   { name: "Nouakchott", country: "Mauritania", lat: 18.0735, lng: -15.9582, tzid: "Africa/Abidjan", population: 1259000 },
+  { name: "Bissau", country: "Guinea-Bissau", lat: 11.8592, lng: -15.5956, tzid: "Africa/Abidjan", population: 492000 },
+  { name: "Banjul", country: "Gambia", lat: 13.4549, lng: -16.5790, tzid: "Africa/Abidjan", population: 437000 },
 
   // Africa/Casablanca (UTC+1 DST)
   { name: "Casablanca", country: "Morocco", lat: 33.5731, lng: -7.5898, tzid: "Africa/Casablanca", population: 3752000 },
@@ -420,6 +437,38 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Rio de Janeiro", country: "Brazil", lat: -22.9068, lng: -43.1729, tzid: "America/Sao_Paulo", population: 13634000 },
   { name: "Brasília", country: "Brazil", lat: -15.8267, lng: -47.9218, tzid: "America/Sao_Paulo", population: 3055000 },
   { name: "Salvador", country: "Brazil", lat: -12.9714, lng: -38.5014, tzid: "America/Sao_Paulo", population: 3899000 },
+  { name: "Belo Horizonte", country: "Brazil", lat: -19.9167, lng: -43.9345, tzid: "America/Sao_Paulo", population: 6000000 },
+  { name: "Fortaleza", country: "Brazil", lat: -3.7319, lng: -38.5267, tzid: "America/Sao_Paulo", population: 4000000 },
+  { name: "Recife", country: "Brazil", lat: -8.0476, lng: -34.8770, tzid: "America/Sao_Paulo", population: 4140000 },
+  { name: "Curitiba", country: "Brazil", lat: -25.4284, lng: -49.2733, tzid: "America/Sao_Paulo", population: 3574000 },
+  { name: "Porto Alegre", country: "Brazil", lat: -30.0346, lng: -51.2177, tzid: "America/Sao_Paulo", population: 4140000 },
+  { name: "Manaus", country: "Brazil", lat: -3.1190, lng: -60.0217, tzid: "America/Manaus", population: 2220000 },
+  { name: "Belém", country: "Brazil", lat: -1.4558, lng: -48.5039, tzid: "America/Sao_Paulo", population: 2491000 },
+
+  // America/Campo_Grande (UTC-4)
+  { name: "Campo Grande", country: "Brazil", lat: -20.4697, lng: -54.6201, tzid: "America/Campo_Grande", population: 906000 },
+
+  // America/Cuiaba (UTC-4)
+  { name: "Cuiabá", country: "Brazil", lat: -15.6014, lng: -56.0979, tzid: "America/Cuiaba", population: 618000 },
+
+  // America/Boa_Vista (UTC-4)
+  { name: "Boa Vista", country: "Brazil", lat: 2.8235, lng: -60.6758, tzid: "America/Boa_Vista", population: 420000 },
+
+  // America/Porto_Velho (UTC-4)
+  { name: "Porto Velho", country: "Brazil", lat: -8.7612, lng: -63.9004, tzid: "America/Porto_Velho", population: 539000 },
+
+  // America/Rio_Branco (UTC-5)
+  { name: "Rio Branco", country: "Brazil", lat: -9.9747, lng: -67.8244, tzid: "America/Rio_Branco", population: 413000 },
+
+  // America/Asuncion (UTC-4/-3 DST)
+  { name: "Asunción", country: "Paraguay", lat: -25.2637, lng: -57.5759, tzid: "America/Asuncion", population: 3279000 },
+  { name: "Ciudad del Este", country: "Paraguay", lat: -25.5095, lng: -54.6112, tzid: "America/Asuncion", population: 301000 },
+
+  // America/La_Paz (UTC-4)
+  { name: "La Paz", country: "Bolivia", lat: -16.5000, lng: -68.1500, tzid: "America/La_Paz", population: 2003000 },
+  { name: "Santa Cruz", country: "Bolivia", lat: -17.8146, lng: -63.1561, tzid: "America/La_Paz", population: 1454000 },
+  { name: "Cochabamba", country: "Bolivia", lat: -17.3895, lng: -66.1568, tzid: "America/La_Paz", population: 630000 },
+  { name: "Sucre", country: "Bolivia", lat: -19.0196, lng: -65.2619, tzid: "America/La_Paz", population: 299000 },
 
   // America/Santiago (UTC-3)
   { name: "Santiago", country: "Chile", lat: -33.4489, lng: -70.6693, tzid: "America/Santiago", population: 6811000 },
@@ -452,10 +501,24 @@ export const WORLD_CITIES: CityData[] = [
 
   // America/Lima (UTC-5)
   { name: "Lima", country: "Peru", lat: -12.0464, lng: -77.0428, tzid: "America/Lima", population: 10719000 },
+  { name: "Arequipa", country: "Peru", lat: -16.4090, lng: -71.5375, tzid: "America/Lima", population: 1080000 },
+  { name: "Cusco", country: "Peru", lat: -13.5319, lng: -71.9675, tzid: "America/Lima", population: 428000 },
 
   // America/Bogota (UTC-5)
   { name: "Bogotá", country: "Colombia", lat: 4.7110, lng: -74.0721, tzid: "America/Lima", population: 10574000 },
   { name: "Medellín", country: "Colombia", lat: 6.2442, lng: -75.5812, tzid: "America/Lima", population: 2508000 },
+  { name: "Cali", country: "Colombia", lat: 3.4516, lng: -76.5320, tzid: "America/Lima", population: 2227000 },
+  { name: "Barranquilla", country: "Colombia", lat: 10.3910, lng: -75.4794, tzid: "America/Lima", population: 1386000 },
+  { name: "Cartagena", country: "Colombia", lat: 10.3910, lng: -75.4794, tzid: "America/Lima", population: 1028000 },
+
+  // America/Guayaquil (UTC-5)
+  { name: "Quito", country: "Ecuador", lat: -0.1807, lng: -78.4678, tzid: "America/Guayaquil", population: 2781000 },
+  { name: "Guayaquil", country: "Ecuador", lat: -2.1894, lng: -79.8883, tzid: "America/Guayaquil", population: 2723000 },
+  { name: "Cuenca", country: "Ecuador", lat: -2.9001, lng: -79.0059, tzid: "America/Guayaquil", population: 636000 },
+
+  // Pacific/Galapagos (UTC-6)
+  { name: "Puerto Ayora", country: "Ecuador (Galápagos)", lat: -0.7436, lng: -90.3127, tzid: "Pacific/Galapagos", population: 12000 },
+  { name: "Puerto Baquerizo Moreno", country: "Ecuador (Galápagos)", lat: -0.9019, lng: -89.6106, tzid: "Pacific/Galapagos", population: 8000 },
 
   // America/New_York (UTC-5)
   { name: "New York", country: "USA", lat: 40.7128, lng: -74.0060, tzid: "America/New_York", population: 18867000 },
@@ -477,6 +540,35 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Mexico City", country: "Mexico", lat: 19.4326, lng: -99.1332, tzid: "America/Mexico_City", population: 21919000 },
   { name: "Guadalajara", country: "Mexico", lat: 20.6597, lng: -103.3496, tzid: "America/Mexico_City", population: 5268000 },
   { name: "Monterrey", country: "Mexico", lat: 25.6866, lng: -100.3161, tzid: "America/Mexico_City", population: 5141000 },
+  { name: "Puebla", country: "Mexico", lat: 19.0414, lng: -98.2063, tzid: "America/Mexico_City", population: 3250000 },
+  { name: "Tijuana", country: "Mexico", lat: 32.5149, lng: -117.0382, tzid: "America/Tijuana", population: 1922000 },
+  { name: "León", country: "Mexico", lat: 21.1167, lng: -101.6833, tzid: "America/Mexico_City", population: 1579000 },
+
+  // America/Belize (UTC-6)
+  { name: "Belize City", country: "Belize", lat: 17.4979, lng: -88.1883, tzid: "America/Belize", population: 61000 },
+  { name: "Belmopan", country: "Belize", lat: 17.2510, lng: -88.7590, tzid: "America/Belize", population: 20000 },
+
+  // America/Guatemala (UTC-6)
+  { name: "Guatemala City", country: "Guatemala", lat: 14.6349, lng: -90.5069, tzid: "America/Guatemala", population: 2935000 },
+  { name: "Quetzaltenango", country: "Guatemala", lat: 14.8356, lng: -91.5178, tzid: "America/Guatemala", population: 180000 },
+
+  // America/Tegucigalpa (UTC-6)
+  { name: "Tegucigalpa", country: "Honduras", lat: 14.0723, lng: -87.1921, tzid: "America/Tegucigalpa", population: 1363000 },
+  { name: "San Pedro Sula", country: "Honduras", lat: 15.5047, lng: -88.0250, tzid: "America/Tegucigalpa", population: 719000 },
+
+  // America/El_Salvador (UTC-6)
+  { name: "San Salvador", country: "El Salvador", lat: 13.6929, lng: -89.2182, tzid: "America/El_Salvador", population: 1870000 },
+
+  // America/Managua (UTC-6)
+  { name: "Managua", country: "Nicaragua", lat: 12.1364, lng: -86.2514, tzid: "America/Managua", population: 1055000 },
+  { name: "León", country: "Nicaragua", lat: 12.4343, lng: -86.8779, tzid: "America/Managua", population: 201000 },
+
+  // America/Costa_Rica (UTC-6)
+  { name: "San José", country: "Costa Rica", lat: 9.9281, lng: -84.0907, tzid: "America/Costa_Rica", population: 1401000 },
+
+  // America/Panama (UTC-5)
+  { name: "Panama City", country: "Panama", lat: 8.9824, lng: -79.5199, tzid: "America/Panama", population: 1938000 },
+  { name: "Colón", country: "Panama", lat: 9.3592, lng: -79.9009, tzid: "America/Panama", population: 78000 },
 
   // America/Chicago (UTC-6)
   { name: "Chicago", country: "USA", lat: 41.8781, lng: -87.6298, tzid: "America/Chicago", population: 9509000 },
