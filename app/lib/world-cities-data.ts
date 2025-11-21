@@ -156,6 +156,93 @@ export const WORLD_CITIES: CityData[] = [
   { name: "Moscow", country: "Russia", lat: 55.7558, lng: 37.6173, tzid: "Europe/Moscow", population: 12506000 },
   { name: "Saint Petersburg", country: "Russia", lat: 59.9311, lng: 30.3609, tzid: "Europe/Moscow", population: 5384000 },
   { name: "Novosibirsk", country: "Russia", lat: 55.0084, lng: 82.9357, tzid: "Europe/Moscow", population: 1621000 },
+  { name: "Volgograd", country: "Russia", lat: 48.7080, lng: 44.5133, tzid: "Europe/Moscow", population: 1008000 },
+  { name: "Voronezh", country: "Russia", lat: 51.6720, lng: 39.1843, tzid: "Europe/Moscow", population: 1058000 },
+  { name: "Rostov-on-Don", country: "Russia", lat: 47.2357, lng: 39.7015, tzid: "Europe/Moscow", population: 1137000 },
+  { name: "Krasnodar", country: "Russia", lat: 45.0355, lng: 38.9753, tzid: "Europe/Moscow", population: 948000 },
+  { name: "Kaliningrad", country: "Russia", lat: 54.7104, lng: 20.4522, tzid: "Europe/Kaliningrad", population: 490000 },
+
+  // Europe/Kyiv (UTC+2)
+  { name: "Kyiv", country: "Ukraine", lat: 50.4501, lng: 30.5234, tzid: "Europe/Kyiv", population: 2950000 },
+  { name: "Kharkiv", country: "Ukraine", lat: 49.9935, lng: 36.2304, tzid: "Europe/Kyiv", population: 1433000 },
+  { name: "Odesa", country: "Ukraine", lat: 46.4825, lng: 30.7233, tzid: "Europe/Kyiv", population: 1017000 },
+  { name: "Dnipro", country: "Ukraine", lat: 48.4647, lng: 35.0462, tzid: "Europe/Kyiv", population: 980000 },
+  { name: "Lviv", country: "Ukraine", lat: 49.8397, lng: 24.0297, tzid: "Europe/Kyiv", population: 721000 },
+
+  // Europe/Minsk (UTC+3)
+  { name: "Minsk", country: "Belarus", lat: 53.9006, lng: 27.5590, tzid: "Europe/Minsk", population: 2009000 },
+  { name: "Gomel", country: "Belarus", lat: 52.4345, lng: 30.9754, tzid: "Europe/Minsk", population: 481000 },
+
+  // Europe/Vilnius (UTC+2)
+  { name: "Vilnius", country: "Lithuania", lat: 54.6872, lng: 25.2797, tzid: "Europe/Vilnius", population: 580000 },
+
+  // Europe/Riga (UTC+2)
+  { name: "Riga", country: "Latvia", lat: 56.9496, lng: 24.1052, tzid: "Europe/Riga", population: 633000 },
+
+  // Europe/Tallinn (UTC+2)
+  { name: "Tallinn", country: "Estonia", lat: 59.4370, lng: 24.7536, tzid: "Europe/Tallinn", population: 438000 },
+
+  // Europe/Tbilisi (UTC+4)
+  { name: "Tbilisi", country: "Georgia", lat: 41.7151, lng: 44.8271, tzid: "Asia/Tbilisi", population: 1118000 },
+  { name: "Batumi", country: "Georgia", lat: 41.6168, lng: 41.6367, tzid: "Asia/Tbilisi", population: 154000 },
+
+  // Asia/Yerevan (UTC+4)
+  { name: "Yerevan", country: "Armenia", lat: 40.1792, lng: 44.4991, tzid: "Asia/Yerevan", population: 1093000 },
+
+  // Asia/Baku (UTC+4)
+  { name: "Baku", country: "Azerbaijan", lat: 40.4093, lng: 49.8671, tzid: "Asia/Baku", population: 2277000 },
+
+  // Asia/Yekaterinburg (UTC+5)
+  { name: "Yekaterinburg", country: "Russia", lat: 56.8389, lng: 60.6057, tzid: "Asia/Yekaterinburg", population: 1493000 },
+  { name: "Chelyabinsk", country: "Russia", lat: 55.1644, lng: 61.4368, tzid: "Asia/Yekaterinburg", population: 1196000 },
+  { name: "Ufa", country: "Russia", lat: 54.7388, lng: 55.9721, tzid: "Asia/Yekaterinburg", population: 1128000 },
+  { name: "Perm", country: "Russia", lat: 58.0105, lng: 56.2502, tzid: "Asia/Yekaterinburg", population: 1055000 },
+
+  // Asia/Omsk (UTC+6)
+  { name: "Omsk", country: "Russia", lat: 54.9885, lng: 73.3242, tzid: "Asia/Omsk", population: 1154000 },
+
+  // Asia/Almaty (UTC+6)
+  { name: "Almaty", country: "Kazakhstan", lat: 43.2220, lng: 76.8512, tzid: "Asia/Almaty", population: 2000000 },
+  { name: "Shymkent", country: "Kazakhstan", lat: 42.3000, lng: 69.6000, tzid: "Asia/Almaty", population: 1011000 },
+
+  // Asia/Qostanay (UTC+6)
+  { name: "Nur-Sultan", country: "Kazakhstan", lat: 51.1694, lng: 71.4491, tzid: "Asia/Qostanay", population: 1136000 },
+
+  // Asia/Tashkent (UTC+5)
+  { name: "Tashkent", country: "Uzbekistan", lat: 41.2995, lng: 69.2401, tzid: "Asia/Tashkent", population: 2516000 },
+  { name: "Samarkand", country: "Uzbekistan", lat: 39.6270, lng: 66.9750, tzid: "Asia/Tashkent", population: 546000 },
+  { name: "Bukhara", country: "Uzbekistan", lat: 39.7747, lng: 64.4286, tzid: "Asia/Tashkent", population: 280000 },
+
+  // Asia/Ashgabat (UTC+5)
+  { name: "Ashgabat", country: "Turkmenistan", lat: 37.9601, lng: 58.3261, tzid: "Asia/Ashgabat", population: 1032000 },
+
+  // Asia/Dushanbe (UTC+5)
+  { name: "Dushanbe", country: "Tajikistan", lat: 38.5598, lng: 68.7738, tzid: "Asia/Dushanbe", population: 846000 },
+
+  // Asia/Bishkek (UTC+6)
+  { name: "Bishkek", country: "Kyrgyzstan", lat: 42.8746, lng: 74.5698, tzid: "Asia/Bishkek", population: 1027000 },
+
+  // Asia/Krasnoyarsk (UTC+7)
+  { name: "Krasnoyarsk", country: "Russia", lat: 56.0153, lng: 92.8932, tzid: "Asia/Krasnoyarsk", population: 1095000 },
+
+  // Asia/Irkutsk (UTC+8)
+  { name: "Irkutsk", country: "Russia", lat: 52.2870, lng: 104.2805, tzid: "Asia/Irkutsk", population: 623000 },
+
+  // Asia/Yakutsk (UTC+9)
+  { name: "Yakutsk", country: "Russia", lat: 62.0355, lng: 129.6755, tzid: "Asia/Yakutsk", population: 311000 },
+
+  // Asia/Vladivostok (UTC+10)
+  { name: "Vladivostok", country: "Russia", lat: 43.1056, lng: 131.8735, tzid: "Asia/Vladivostok", population: 604000 },
+  { name: "Khabarovsk", country: "Russia", lat: 48.4827, lng: 135.0838, tzid: "Asia/Vladivostok", population: 617000 },
+
+  // Asia/Magadan (UTC+11)
+  { name: "Magadan", country: "Russia", lat: 59.5638, lng: 150.8027, tzid: "Asia/Magadan", population: 92000 },
+
+  // Asia/Kamchatka (UTC+12)
+  { name: "Petropavlovsk-Kamchatsky", country: "Russia", lat: 53.0245, lng: 158.6433, tzid: "Asia/Kamchatka", population: 179000 },
+
+  // Asia/Anadyr (UTC+12)
+  { name: "Anadyr", country: "Russia", lat: 64.7336, lng: 177.4965, tzid: "Asia/Anadyr", population: 15000 },
 
   // Asia/Jerusalem (UTC+2)
   { name: "Jerusalem", country: "Israel", lat: 31.7683, lng: 35.2137, tzid: "Asia/Jerusalem", population: 936000 },
