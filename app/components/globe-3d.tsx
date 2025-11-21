@@ -155,8 +155,8 @@ export function Globe3D() {
     globe.controls().autoRotate = true;
     globe.controls().autoRotateSpeed = 0.5;
 
-    // Set initial point of view
-    globe.pointOfView({ lat: 20, lng: 0, altitude: 2.5 });
+    // Set initial point of view - centered on Eurasia for better coverage of new cities
+    globe.pointOfView({ lat: 40, lng: 40, altitude: 2.5 });
 
     globeInstanceRef.current = globe;
 
