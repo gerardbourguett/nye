@@ -94,20 +94,42 @@ export const WORLD_CITIES: CityData[] = [
     population: 5312000,
   },
   {
-    name: "Melbourne",
-    country: "Australia",
-    lat: -37.8136,
-    lng: 144.9631,
-    tzid: "Australia/Sydney",
-    population: 5078000,
-  },
-  {
     name: "Canberra",
     country: "Australia",
     lat: -35.2809,
     lng: 149.13,
     tzid: "Australia/Sydney",
     population: 431000,
+  },
+
+  // Australia/Melbourne (UTC+11 DST)
+  {
+    name: "Melbourne",
+    country: "Australia",
+    lat: -37.8136,
+    lng: 144.9631,
+    tzid: "Australia/Melbourne",
+    population: 5078000,
+  },
+
+  // Australia/Hobart (UTC+11 DST)
+  {
+    name: "Hobart",
+    country: "Australia",
+    lat: -42.8821,
+    lng: 147.3272,
+    tzid: "Australia/Hobart",
+    population: 240000,
+  },
+
+  // Australia/Broken_Hill (UTC+10:30 DST)
+  {
+    name: "Broken Hill",
+    country: "Australia",
+    lat: -31.9505,
+    lng: 141.4333,
+    tzid: "Australia/Broken_Hill",
+    population: 17734,
   },
 
   // Australia/Lord_Howe (UTC+10:30)
@@ -370,7 +392,7 @@ export const WORLD_CITIES: CityData[] = [
     country: "Thailand",
     lat: 13.7563,
     lng: 100.5018,
-    tzid: "Asia/Jakarta",
+    tzid: "Asia/Bangkok",
     population: 10539000,
   },
   {
@@ -378,27 +400,21 @@ export const WORLD_CITIES: CityData[] = [
     country: "Thailand",
     lat: 18.7883,
     lng: 98.9853,
-    tzid: "Asia/Jakarta",
+    tzid: "Asia/Bangkok",
     population: 131000,
   },
 
-  // Asia/Ho_Chi_Minh (UTC+7)
+  // Asia/Phnom_Penh (UTC+7)
   {
-    name: "Ho Chi Minh City",
-    country: "Vietnam",
-    lat: 10.8231,
-    lng: 106.6297,
-    tzid: "Asia/Jakarta",
-    population: 8993000,
+    name: "Phnom Penh",
+    country: "Cambodia",
+    lat: 11.5564,
+    lng: 104.9282,
+    tzid: "Asia/Phnom_Penh",
+    population: 2281000,
   },
-  {
-    name: "Hanoi",
-    country: "Vietnam",
-    lat: 21.0285,
-    lng: 105.8542,
-    tzid: "Asia/Jakarta",
-    population: 8053000,
-  },
+
+  // Asia/Vientiane (UTC+7)
   {
     name: "Vientiane",
     country: "Laos",
@@ -408,14 +424,72 @@ export const WORLD_CITIES: CityData[] = [
     population: 840000,
   },
 
+  // Asia/Pontianak (UTC+7)
+  {
+    name: "Pontianak",
+    country: "Indonesia",
+    lat: -0.0263,
+    lng: 109.3425,
+    tzid: "Asia/Pontianak",
+    population: 658685,
+  },
+
+  // Asia/Ho_Chi_Minh (UTC+7)
+  {
+    name: "Ho Chi Minh City",
+    country: "Vietnam",
+    lat: 10.8231,
+    lng: 106.6297,
+    tzid: "Asia/Ho_Chi_Minh",
+    population: 8993000,
+  },
+  {
+    name: "Hanoi",
+    country: "Vietnam",
+    lat: 21.0285,
+    lng: 105.8542,
+    tzid: "Asia/Ho_Chi_Minh",
+    population: 8053000,
+  },
+
   // Asia/Singapore (UTC+8)
   {
     name: "Singapore",
     country: "Singapore",
     lat: 1.3521,
     lng: 103.8198,
-    tzid: "Asia/Manila",
+    tzid: "Asia/Singapore",
     population: 5685000,
+  },
+
+  // Asia/Kuching (UTC+8)
+  {
+    name: "Kuching",
+    country: "Malaysia",
+    lat: 1.5535,
+    lng: 110.3593,
+    tzid: "Asia/Kuching",
+    population: 325132,
+  },
+
+  // Asia/Brunei (UTC+8)
+  {
+    name: "Bandar Seri Begawan",
+    country: "Brunei",
+    lat: 4.9031,
+    lng: 114.9398,
+    tzid: "Asia/Brunei",
+    population: 100700,
+  },
+
+  // Asia/Makassar (UTC+8)
+  {
+    name: "Makassar",
+    country: "Indonesia",
+    lat: -5.1477,
+    lng: 119.4327,
+    tzid: "Asia/Makassar",
+    population: 1423877,
   },
 
   // Asia/Hong_Kong (UTC+8)
@@ -424,8 +498,18 @@ export const WORLD_CITIES: CityData[] = [
     country: "Hong Kong",
     lat: 22.3193,
     lng: 114.1694,
-    tzid: "Asia/Manila",
+    tzid: "Asia/Hong_Kong",
     population: 7482000,
+  },
+
+  // Asia/Macau (UTC+8)
+  {
+    name: "Macau",
+    country: "Macao",
+    lat: 22.1987,
+    lng: 113.5439,
+    tzid: "Asia/Macau",
+    population: 682800,
   },
 
   // Asia/Shanghai (UTC+8)
@@ -501,12 +585,14 @@ export const WORLD_CITIES: CityData[] = [
     tzid: "Asia/Shanghai",
     population: 559000,
   },
+
+  // Asia/Urumqi (UTC+6)
   {
     name: "Urumqi",
     country: "China",
     lat: 43.83,
     lng: 87.6167,
-    tzid: "Asia/Shanghai",
+    tzid: "Asia/Urumqi",
     population: 3200000,
   },
 
@@ -516,17 +602,17 @@ export const WORLD_CITIES: CityData[] = [
     country: "Taiwan",
     lat: 25.033,
     lng: 121.5654,
-    tzid: "Asia/Manila",
+    tzid: "Asia/Taipei",
     population: 2646000,
   },
 
-  // Asia/Ulan_Bator (UTC+8)
+  // Asia/Ulaanbaatar (UTC+8)
   {
     name: "Ulan Bator",
     country: "Mongolia",
     lat: 47.8864,
     lng: 106.9286,
-    tzid: "Asia/Manila",
+    tzid: "Asia/Ulaanbaatar",
     population: 1378000,
   },
 
@@ -634,6 +720,16 @@ export const WORLD_CITIES: CityData[] = [
     population: 6430000,
   },
 
+  // Asia/Colombo (UTC+5:30)
+  {
+    name: "Colombo",
+    country: "Sri Lanka",
+    lat: 6.9271,
+    lng: 79.8612,
+    tzid: "Asia/Colombo",
+    population: 752993,
+  },
+
   // Asia/Kathmandu (UTC+5:45)
   {
     name: "Kathmandu",
@@ -728,6 +824,86 @@ export const WORLD_CITIES: CityData[] = [
     lng: 46.6753,
     tzid: "Asia/Riyadh",
     population: 6506700,
+  },
+
+  // Asia/Baghdad (UTC+3)
+  {
+    name: "Baghdad",
+    country: "Iraq",
+    lat: 33.3152,
+    lng: 44.3661,
+    tzid: "Asia/Baghdad",
+    population: 7216000,
+  },
+
+  // Asia/Kuwait (UTC+3)
+  {
+    name: "Kuwait City",
+    country: "Kuwait",
+    lat: 29.3759,
+    lng: 47.9774,
+    tzid: "Asia/Kuwait",
+    population: 2989000,
+  },
+
+  // Asia/Bahrain (UTC+3)
+  {
+    name: "Manama",
+    country: "Bahrain",
+    lat: 26.2285,
+    lng: 50.586,
+    tzid: "Asia/Bahrain",
+    population: 1571000,
+  },
+
+  // Asia/Amman (UTC+3)
+  {
+    name: "Amman",
+    country: "Jordan",
+    lat: 31.9454,
+    lng: 35.9284,
+    tzid: "Asia/Amman",
+    population: 2065000,
+  },
+
+  // Asia/Damascus (UTC+3)
+  {
+    name: "Damascus",
+    country: "Syria",
+    lat: 33.5138,
+    lng: 36.2765,
+    tzid: "Asia/Damascus",
+    population: 2320000,
+  },
+
+  // Asia/Nicosia (UTC+3)
+  {
+    name: "Nicosia",
+    country: "Cyprus",
+    lat: 35.1856,
+    lng: 33.3823,
+    tzid: "Asia/Nicosia",
+    population: 330000,
+  },
+
+  // Asia/Famagusta (UTC+3)
+  {
+    name: "Famagusta",
+    country: "Cyprus",
+    lat: 35.1264,
+    lng: 33.9501,
+    tzid: "Asia/Famagusta",
+    population: 40920,
+  },
+
+  // Asia/Hebron (UTC+3)
+  {
+    name: "Hebron",
+    country: "Palestinian Territory",
+    lat: 31.5326,
+    lng: 35.0998,
+    tzid: "Asia/Hebron",
+    population: 215452,
   },
 
   // Asia/Tehran (UTC+3:30)
@@ -950,6 +1126,16 @@ export const WORLD_CITIES: CityData[] = [
     population: 2277000,
   },
 
+  // Asia/Muscat (UTC+4)
+  {
+    name: "Muscat",
+    country: "Oman",
+    lat: 23.588,
+    lng: 58.3829,
+    tzid: "Asia/Muscat",
+    population: 1447000,
+  },
+
   // Asia/Yekaterinburg (UTC+5)
   {
     name: "Yekaterinburg",
@@ -1012,6 +1198,56 @@ export const WORLD_CITIES: CityData[] = [
     population: 1011000,
   },
 
+  // Asia/Qyzylorda (UTC+5)
+  {
+    name: "Qyzylorda",
+    country: "Kazakhstan",
+    lat: 44.8479,
+    lng: 65.5093,
+    tzid: "Asia/Qyzylorda",
+    population: 234000,
+  },
+
+  // Asia/Aqtobe (UTC+5)
+  {
+    name: "Aqtobe",
+    country: "Kazakhstan",
+    lat: 50.2839,
+    lng: 57.167,
+    tzid: "Asia/Aqtobe",
+    population: 500757,
+  },
+
+  // Asia/Aqtau (UTC+5)
+  {
+    name: "Aqtau",
+    country: "Kazakhstan",
+    lat: 43.65,
+    lng: 51.2,
+    tzid: "Asia/Aqtau",
+    population: 188902,
+  },
+
+  // Asia/Atyrau (UTC+5)
+  {
+    name: "Atyrau",
+    country: "Kazakhstan",
+    lat: 47.1164,
+    lng: 51.8828,
+    tzid: "Asia/Atyrau",
+    population: 290639,
+  },
+
+  // Asia/Oral (UTC+5)
+  {
+    name: "Oral",
+    country: "Kazakhstan",
+    lat: 51.2333,
+    lng: 51.3667,
+    tzid: "Asia/Oral",
+    population: 228896,
+  },
+
   // Asia/Qostanay (UTC+6)
   {
     name: "Nur-Sultan",
@@ -1031,12 +1267,14 @@ export const WORLD_CITIES: CityData[] = [
     tzid: "Asia/Tashkent",
     population: 2516000,
   },
+
+  // Asia/Samarkand (UTC+5)
   {
     name: "Samarkand",
     country: "Uzbekistan",
     lat: 39.627,
     lng: 66.975,
-    tzid: "Asia/Tashkent",
+    tzid: "Asia/Samarkand",
     population: 546000,
   },
   {
@@ -1044,7 +1282,7 @@ export const WORLD_CITIES: CityData[] = [
     country: "Uzbekistan",
     lat: 39.7747,
     lng: 64.4286,
-    tzid: "Asia/Tashkent",
+    tzid: "Asia/Samarkand",
     population: 280000,
   },
 
@@ -1078,6 +1316,16 @@ export const WORLD_CITIES: CityData[] = [
     population: 1027000,
   },
 
+  // Asia/Hovd (UTC+7)
+  {
+    name: "Hovd",
+    country: "Mongolia",
+    lat: 48.0056,
+    lng: 91.6419,
+    tzid: "Asia/Hovd",
+    population: 30500,
+  },
+
   // Asia/Krasnoyarsk (UTC+7)
   {
     name: "Krasnoyarsk",
@@ -1086,6 +1334,46 @@ export const WORLD_CITIES: CityData[] = [
     lng: 92.8932,
     tzid: "Asia/Krasnoyarsk",
     population: 1095000,
+  },
+
+  // Asia/Barnaul (UTC+7)
+  {
+    name: "Barnaul",
+    country: "Russia",
+    lat: 53.3606,
+    lng: 83.7636,
+    tzid: "Asia/Barnaul",
+    population: 635585,
+  },
+
+  // Asia/Tomsk (UTC+7)
+  {
+    name: "Tomsk",
+    country: "Russia",
+    lat: 56.4977,
+    lng: 84.9744,
+    tzid: "Asia/Tomsk",
+    population: 575352,
+  },
+
+  // Asia/Novokuznetsk (UTC+7)
+  {
+    name: "Novokuznetsk",
+    country: "Russia",
+    lat: 53.7557,
+    lng: 87.1099,
+    tzid: "Asia/Novokuznetsk",
+    population: 547904,
+  },
+
+  // Asia/Novosibirsk (UTC+7)
+  {
+    name: "Novosibirsk",
+    country: "Russia",
+    lat: 55.0084,
+    lng: 82.9357,
+    tzid: "Asia/Novosibirsk",
+    population: 1612833,
   },
 
   // Asia/Irkutsk (UTC+8)
@@ -1106,6 +1394,66 @@ export const WORLD_CITIES: CityData[] = [
     lng: 129.6755,
     tzid: "Asia/Yakutsk",
     population: 311000,
+  },
+
+  // Asia/Chita (UTC+9)
+  {
+    name: "Chita",
+    country: "Russia",
+    lat: 52.0339,
+    lng: 113.5004,
+    tzid: "Asia/Chita",
+    population: 349005,
+  },
+
+  // Asia/Khandyga (UTC+9)
+  {
+    name: "Khandyga",
+    country: "Russia",
+    lat: 62.6564,
+    lng: 135.5986,
+    tzid: "Asia/Khandyga",
+    population: 6000,
+  },
+
+  // Asia/Seoul (UTC+9)
+  {
+    name: "Seoul",
+    country: "South Korea",
+    lat: 37.5665,
+    lng: 126.978,
+    tzid: "Asia/Seoul",
+    population: 9776000,
+  },
+
+  // Asia/Pyongyang (UTC+9)
+  {
+    name: "Pyongyang",
+    country: "North Korea",
+    lat: 39.0392,
+    lng: 125.7625,
+    tzid: "Asia/Pyongyang",
+    population: 3038000,
+  },
+
+  // Asia/Dili (UTC+9)
+  {
+    name: "Dili",
+    country: "Timor Leste",
+    lat: -8.5569,
+    lng: 125.5603,
+    tzid: "Asia/Dili",
+    population: 234026,
+  },
+
+  // Asia/Jayapura (UTC+9)
+  {
+    name: "Jayapura",
+    country: "Indonesia",
+    lat: -2.5333,
+    lng: 140.7167,
+    tzid: "Asia/Jayapura",
+    population: 315872,
   },
 
   // Asia/Vladivostok (UTC+10)
@@ -2535,6 +2883,14 @@ export const WORLD_CITIES: CityData[] = [
   },
 
   // America/Santiago (UTC-3)
+  {
+    name: "Antofagasta",
+    country: "Chile",
+    lat: -23.65,
+    lng: -70.4,
+    tzid: "America/Santiago",
+    population: 150000,
+  },
   {
     name: "Santiago",
     country: "Chile",
