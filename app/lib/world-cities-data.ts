@@ -119,6 +119,14 @@ export const WORLD_CITIES: CityData[] = [
     tzid: "Australia/Lord_Howe",
     population: 350,
   },
+  {
+    name: "Port Moresby",
+    country: "Papua New Guinea",
+    lat: -9.4787,
+    lng: 147.0855,
+    tzid: "Pacific/Port_Moresby",
+    population: 470000,
+  },
 
   // Pacific/Norfolk (UTC+11/+12 DST)
   {
@@ -3458,6 +3466,476 @@ export const WORLD_CITIES: CityData[] = [
     lng: -170.7025,
     tzid: "Pacific/Pago_Pago",
     population: 3656,
+  },
+
+  // Indian/Chagos (UTC+6)
+  {
+    name: "Diego Garcia",
+    country: "British Indian Ocean Territory",
+    lat: -7.3,
+    lng: 72.4,
+    tzid: "Indian/Chagos",
+    population: 0,
+  },
+
+  // Indian/Christmas (UTC+7)
+  {
+    name: "Flying Fish Cove",
+    country: "Christmas Island",
+    lat: -10.4286,
+    lng: 105.6807,
+    tzid: "Indian/Christmas",
+    population: 1500,
+  },
+
+  // Indian/Cocos (UTC+6:30)
+  {
+    name: "West Island",
+    country: "Cocos Islands",
+    lat: -12.1569,
+    lng: 96.8218,
+    tzid: "Indian/Cocos",
+    population: 120,
+  },
+
+  // Indian/Comoro (UTC+3)
+  {
+    name: "Moroni",
+    country: "Comoros",
+    lat: -11.7042,
+    lng: 43.2402,
+    tzid: "Indian/Comoro",
+    population: 56000,
+  },
+
+  // Indian/Kerguelen (UTC+5)
+  {
+    name: "Port-aux-Français",
+    country: "French Southern Territories",
+    lat: -49.35,
+    lng: 70.2167,
+    tzid: "Indian/Kerguelen",
+    population: 100,
+  },
+
+  // Indian/Mahe (UTC+4)
+  {
+    name: "Victoria",
+    country: "Seychelles",
+    lat: -4.6236,
+    lng: 55.4544,
+    tzid: "Indian/Mahe",
+    population: 26450,
+  },
+
+  // Indian/Maldives (UTC+5)
+  {
+    name: "Malé",
+    country: "Maldives",
+    lat: 4.1755,
+    lng: 73.5093,
+    tzid: "Indian/Maldives",
+    population: 133019,
+  },
+
+  // Indian/Mauritius (UTC+4)
+  {
+    name: "Port Louis",
+    country: "Mauritius",
+    lat: -20.1609,
+    lng: 57.5012,
+    tzid: "Indian/Mauritius",
+    population: 149194,
+  },
+
+  // Indian/Mayotte (UTC+3)
+  {
+    name: "Mamoudzou",
+    country: "Mayotte",
+    lat: -12.7806,
+    lng: 45.2278,
+    tzid: "Indian/Mayotte",
+    population: 54831,
+  },
+
+  // Indian/Reunion (UTC+4)
+  {
+    name: "Saint-Denis",
+    country: "Reunion",
+    lat: -20.8789,
+    lng: 55.4481,
+    tzid: "Indian/Reunion",
+    population: 147920,
+  },
+
+  // Pacific/Apia (UTC+13)
+  {
+    name: "Apia",
+    country: "Samoa",
+    lat: -13.8333,
+    lng: -171.7667,
+    tzid: "Pacific/Apia",
+    population: 37708,
+  },
+
+  // Pacific/Auckland (UTC+13)
+  {
+    name: "Auckland",
+    country: "New Zealand",
+    lat: -36.8485,
+    lng: 174.7633,
+    tzid: "Pacific/Auckland",
+    population: 1467800,
+  },
+
+  // Pacific/Bougainville (UTC+11)
+  {
+    name: "Arawa",
+    country: "Papua New Guinea",
+    lat: -6.2139,
+    lng: 155.5664,
+    tzid: "Pacific/Bougainville",
+    population: 40266,
+  },
+
+  // Pacific/Chatham (UTC+13:45)
+  {
+    name: "Waitangi",
+    country: "New Zealand",
+    lat: -43.95,
+    lng: -176.5667,
+    tzid: "Pacific/Chatham",
+    population: 600,
+  },
+
+  // Pacific/Chuuk (UTC+10)
+  {
+    name: "Weno",
+    country: "Micronesia",
+    lat: 7.4462,
+    lng: 151.8473,
+    tzid: "Pacific/Chuuk",
+    population: 13856,
+  },
+
+  // Pacific/Easter (UTC-5)
+  {
+    name: "Hanga Roa",
+    country: "Chile",
+    lat: -27.1489,
+    lng: -109.4261,
+    tzid: "Pacific/Easter",
+    population: 3304,
+  },
+
+  // Pacific/Efate (UTC+11)
+  {
+    name: "Port Vila",
+    country: "Vanuatu",
+    lat: -17.7333,
+    lng: 168.3167,
+    tzid: "Pacific/Efate",
+    population: 44040,
+  },
+
+  // Pacific/Fakaofo (UTC+13)
+  {
+    name: "Atafu",
+    country: "Tokelau",
+    lat: -9.1667,
+    lng: -171.8333,
+    tzid: "Pacific/Fakaofo",
+    population: 541,
+  },
+
+  // Pacific/Fiji (UTC+12)
+  {
+    name: "Suva",
+    country: "Fiji",
+    lat: -18.1416,
+    lng: 178.4415,
+    tzid: "Pacific/Fiji",
+    population: 88271,
+  },
+
+  // Pacific/Funafuti (UTC+12)
+  {
+    name: "Funafuti",
+    country: "Tuvalu",
+    lat: -8.5167,
+    lng: 179.2167,
+    tzid: "Pacific/Funafuti",
+    population: 6025,
+  },
+
+  // Pacific/Galapagos (UTC-6)
+  {
+    name: "Puerto Baquerizo Moreno",
+    country: "Ecuador",
+    lat: -0.9,
+    lng: -89.6167,
+    tzid: "Pacific/Galapagos",
+    population: 6672,
+  },
+
+  // Pacific/Gambier (UTC-9)
+  {
+    name: "Rikitea",
+    country: "French Polynesia",
+    lat: -23.1203,
+    lng: -134.9692,
+    tzid: "Pacific/Gambier",
+    population: 456,
+  },
+
+  // Pacific/Guadalcanal (UTC+11)
+  {
+    name: "Honiara",
+    country: "Solomon Islands",
+    lat: -9.4333,
+    lng: 159.95,
+    tzid: "Pacific/Guadalcanal",
+    population: 64609,
+  },
+
+  // Pacific/Guam (UTC+10)
+  {
+    name: "Hagåtña",
+    country: "Guam",
+    lat: 13.4757,
+    lng: 144.7519,
+    tzid: "Pacific/Guam",
+    population: 1051,
+  },
+
+  // Pacific/Honolulu (UTC-10)
+  {
+    name: "Honolulu",
+    country: "United States",
+    lat: 21.3099,
+    lng: -157.8581,
+    tzid: "Pacific/Honolulu",
+    population: 371657,
+  },
+
+  // Pacific/Kanton (UTC+13)
+  {
+    name: "Kanton Island",
+    country: "Kiribati",
+    lat: -2.8,
+    lng: -171.6667,
+    tzid: "Pacific/Kanton",
+    population: 20,
+  },
+
+  // Pacific/Kiritimati (UTC+14)
+  {
+    name: "Kiritimati",
+    country: "Kiribati",
+    lat: 1.8721,
+    lng: -157.4278,
+    tzid: "Pacific/Kiritimati",
+    population: 6447,
+  },
+
+  // Pacific/Kosrae (UTC+11)
+  {
+    name: "Tofol",
+    country: "Micronesia",
+    lat: 5.3189,
+    lng: 163.0067,
+    tzid: "Pacific/Kosrae",
+    population: 6616,
+  },
+
+  // Pacific/Kwajalein (UTC+12)
+  {
+    name: "Ebeye",
+    country: "Marshall Islands",
+    lat: 8.7833,
+    lng: 167.7333,
+    tzid: "Pacific/Kwajalein",
+    population: 15000,
+  },
+
+  // Pacific/Majuro (UTC+12)
+  {
+    name: "Majuro",
+    country: "Marshall Islands",
+    lat: 7.0897,
+    lng: 171.3803,
+    tzid: "Pacific/Majuro",
+    population: 25400,
+  },
+
+  // Pacific/Marquesas (UTC-9:30)
+  {
+    name: "Taiohae",
+    country: "French Polynesia",
+    lat: -8.9167,
+    lng: -140.1,
+    tzid: "Pacific/Marquesas",
+    population: 1975,
+  },
+
+  // Pacific/Midway (UTC-11)
+  {
+    name: "Midway Atoll",
+    country: "United States Minor Outlying Islands",
+    lat: 28.2072,
+    lng: -177.3735,
+    tzid: "Pacific/Midway",
+    population: 40,
+  },
+
+  // Pacific/Nauru (UTC+12)
+  {
+    name: "Yaren",
+    country: "Nauru",
+    lat: -0.5477,
+    lng: 166.9209,
+    tzid: "Pacific/Nauru",
+    population: 1100,
+  },
+
+  // Pacific/Niue (UTC-11)
+  {
+    name: "Alofi",
+    country: "Niue",
+    lat: -19.0544,
+    lng: -169.9177,
+    tzid: "Pacific/Niue",
+    population: 624,
+  },
+
+  // Pacific/Norfolk (UTC+12)
+  {
+    name: "Kingston",
+    country: "Norfolk Island",
+    lat: -29.0568,
+    lng: 167.9614,
+    tzid: "Pacific/Norfolk",
+    population: 880,
+  },
+
+  // Pacific/Noumea (UTC+11)
+  {
+    name: "Nouméa",
+    country: "New Caledonia",
+    lat: -22.2758,
+    lng: 166.458,
+    tzid: "Pacific/Noumea",
+    population: 93060,
+  },
+
+  // Pacific/Palau (UTC+9)
+  {
+    name: "Ngerulmud",
+    country: "Palau",
+    lat: 7.5006,
+    lng: 134.6242,
+    tzid: "Pacific/Palau",
+    population: 391,
+  },
+
+  // Pacific/Pitcairn (UTC-8)
+  {
+    name: "Adamstown",
+    country: "Pitcairn",
+    lat: -25.0667,
+    lng: -130.1,
+    tzid: "Pacific/Pitcairn",
+    population: 46,
+  },
+
+  // Pacific/Pohnpei (UTC+11)
+  {
+    name: "Palikir",
+    country: "Micronesia",
+    lat: 6.9178,
+    lng: 158.161,
+    tzid: "Pacific/Pohnpei",
+    population: 6647,
+  },
+
+  // Pacific/Port_Moresby (UTC+10)
+  {
+    name: "Port Moresby",
+    country: "Papua New Guinea",
+    lat: -9.4438,
+    lng: 147.1803,
+    tzid: "Pacific/Port_Moresby",
+    population: 283733,
+  },
+
+  // Pacific/Rarotonga (UTC-10)
+  {
+    name: "Avarua",
+    country: "Cook Islands",
+    lat: -21.2078,
+    lng: -159.775,
+    tzid: "Pacific/Rarotonga",
+    population: 13373,
+  },
+
+  // Pacific/Saipan (UTC+10)
+  {
+    name: "Saipan",
+    country: "Northern Mariana Islands",
+    lat: 15.1772,
+    lng: 145.7506,
+    tzid: "Pacific/Saipan",
+    population: 48220,
+  },
+
+  // Pacific/Tahiti (UTC-10)
+  {
+    name: "Papeete",
+    country: "French Polynesia",
+    lat: -17.5334,
+    lng: -149.5667,
+    tzid: "Pacific/Tahiti",
+    population: 26357,
+  },
+
+  // Pacific/Tarawa (UTC+12)
+  {
+    name: "Tarawa",
+    country: "Kiribati",
+    lat: 1.3382,
+    lng: 173.0176,
+    tzid: "Pacific/Tarawa",
+    population: 50182,
+  },
+
+  // Pacific/Tongatapu (UTC+13)
+  {
+    name: "Nuku'alofa",
+    country: "Tonga",
+    lat: -21.1393,
+    lng: -175.2196,
+    tzid: "Pacific/Tongatapu",
+    population: 22400,
+  },
+
+  // Pacific/Wake (UTC+12)
+  {
+    name: "Wake Island",
+    country: "United States Minor Outlying Islands",
+    lat: 19.2833,
+    lng: 166.6167,
+    tzid: "Pacific/Wake",
+    population: 100,
+  },
+
+  // Pacific/Wallis (UTC+12)
+  {
+    name: "Mata-Utu",
+    country: "Wallis and Futuna",
+    lat: -13.2825,
+    lng: -176.175,
+    tzid: "Pacific/Wallis",
+    population: 1191,
   },
 ];
 
