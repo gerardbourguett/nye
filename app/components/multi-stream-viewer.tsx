@@ -34,8 +34,16 @@ export default function MultiStreamViewer() {
   useEffect(() => {
     // Initial fetch
     const fetchStreams = async () => {
-      const { data } = await supabase.from('streams').select('*');
+      console.log('🔄 Fetching streams from Supabase...');
+      const { data, error } = await supabase.from('streams').select('*');
+      
+      if (error) {
+        console.error('❌ Error fetching streams:', error);
+        return;
+      }
+      
       if (data) {
+        console.log(`✅ Fetched ${data.length} streams`);
         setStreams(data as StreamLocation[]);
         // Select first stream by default if none selected
         if (selectedStreams.length === 0 && data.length > 0) {
@@ -46,21 +54,40 @@ export default function MultiStreamViewer() {
 
     fetchStreams();
 
-    // Realtime subscription
+    // Realtime subscription with enhanced logging
+    console.log('🔌 Setting up Realtime subscription...');
     const subscription = supabase
       .channel('streams-channel')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'streams' }, (payload) => {
+        console.log('📡 Realtime event received:', payload.eventType, payload);
+        
         if (payload.eventType === 'INSERT') {
+          console.log('➕ New stream added:', payload.new);
           setStreams(prev => [...prev, payload.new as StreamLocation]);
         } else if (payload.eventType === 'UPDATE') {
+          console.log('📝 Stream updated:', payload.new);
           setStreams(prev => prev.map(s => s.id === payload.new.id ? payload.new as StreamLocation : s));
         } else if (payload.eventType === 'DELETE') {
+          console.log('🗑️ Stream deleted:', payload.old);
           setStreams(prev => prev.filter(s => s.id !== payload.old.id));
         }
       })
-      .subscribe();
+      .subscribe((status) => {
+        console.log('🔔 Realtime subscription status:', status);
+        
+        if (status === 'SUBSCRIBED') {
+          console.log('✅ Successfully subscribed to realtime updates');
+        } else if (status === 'CHANNEL_ERROR') {
+          console.error('❌ Realtime channel error');
+        } else if (status === 'TIMED_OUT') {
+          console.warn('⏱️ Realtime subscription timed out');
+        } else if (status === 'CLOSED') {
+          console.log('🔌 Realtime connection closed');
+        }
+      });
 
     return () => {
+      console.log('🔌 Cleaning up Realtime subscription...');
       supabase.removeChannel(subscription);
     };
   }, []);
