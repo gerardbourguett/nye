@@ -4,6 +4,8 @@ import { Grid3x3, Square, Grid2x2, LayoutGrid, Maximize2, Play, Clock, Volume2, 
 import supabase from "../utils/supabase";
 import ReactPlayer from "react-player";
 import YouTubePlayer from "./youtube-player";
+import toast, { Toaster } from "react-hot-toast";
+import { useStreamNotifications } from "~/hooks/use-stream-notifications";
 
 interface StreamLocation {
   id: string;
@@ -30,6 +32,7 @@ export default function MultiStreamViewer() {
   const [isTheaterMode, setIsTheaterMode] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const { notifyNewStream } = useStreamNotifications();
 
   useEffect(() => {
     // Initial fetch
@@ -63,7 +66,17 @@ export default function MultiStreamViewer() {
         
         if (payload.eventType === 'INSERT') {
           console.log('➕ New stream added:', payload.new);
-          setStreams(prev => [...prev, payload.new as StreamLocation]);
+          const newStream = payload.new as StreamLocation;
+          setStreams(prev => [...prev, newStream]);
+          
+          // Show notification for new stream
+          notifyNewStream({
+            id: newStream.id,
+            city: newStream.city,
+            country: newStream.country,
+            country_code: newStream.country_code,
+            platform: newStream.platform,
+          });
         } else if (payload.eventType === 'UPDATE') {
           console.log('📝 Stream updated:', payload.new);
           setStreams(prev => prev.map(s => s.id === payload.new.id ? payload.new as StreamLocation : s));
@@ -154,7 +167,21 @@ export default function MultiStreamViewer() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+      {/* Toast Notifications Container */}
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          className: '',
+          duration: 5000,
+          style: {
+            background: 'transparent',
+            boxShadow: 'none',
+          },
+        }}
+      />
+      
+      <div className="min-h-screen bg-slate-950 flex overflow-hidden">
       {/* Sidebar */}
       <AnimatePresence>
         {isSidebarOpen && !isTheaterMode && (
@@ -386,6 +413,7 @@ export default function MultiStreamViewer() {
             )}
           </AnimatePresence>
         </main>
+      </div>
       </div>
     </div>
   );
