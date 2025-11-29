@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Globe3D } from "~/components/globe-3d";
+import { ClientOnlyGlobe3D } from "~/components/client-only-globe";
 import type { Route } from "./+types/globe";
 import { generateSEO } from "~/lib/seo";
 
@@ -42,7 +42,7 @@ export default function GlobePage() {
         >
           <div className="glass-orange rounded-2xl shadow-2xl glow-orange overflow-hidden">
             <div className="w-full h-[70vh] min-h-[500px]">
-              <Globe3D />
+              <ClientOnlyGlobe3D />
             </div>
           </div>
         </motion.div>
