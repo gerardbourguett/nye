@@ -28,6 +28,12 @@ const YouTubePlayer = forwardRef<any, YouTubePlayerProps>(({
   const playerRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isAPIReady, setIsAPIReady] = useState(false);
+  const [isBrowser, setIsBrowser] = useState(false);
+
+  // Check if we're in the browser
+  useEffect(() => {
+    setIsBrowser(typeof window !== 'undefined');
+  }, []);
 
   // Expose player methods via ref
   useImperativeHandle(ref, () => ({
@@ -42,9 +48,21 @@ const YouTubePlayer = forwardRef<any, YouTubePlayerProps>(({
 
   // Load YouTube IFrame API
   useEffect(() => {
+    if (!isBrowser) return;
+
     // Check if API is already loaded
     if (window.YT && window.YT.Player) {
       setIsAPIReady(true);
+      return;
+    }
+
+    // Check if script is already being loaded
+    const existingScript = document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
+    if (existingScript) {
+      // Script is loading, wait for callback
+      window.onYouTubeIframeAPIReady = () => {
+        setIsAPIReady(true);
+      };
       return;
     }
 
@@ -58,11 +76,11 @@ const YouTubePlayer = forwardRef<any, YouTubePlayerProps>(({
     window.onYouTubeIframeAPIReady = () => {
       setIsAPIReady(true);
     };
-  }, []);
+  }, [isBrowser]);
 
   // Create player when API is ready
   useEffect(() => {
-    if (!isAPIReady || !containerRef.current || !videoId) return;
+    if (!isBrowser || !isAPIReady || !containerRef.current || !videoId) return;
 
     // Destroy existing player
     if (playerRef.current) {
@@ -114,7 +132,12 @@ const YouTubePlayer = forwardRef<any, YouTubePlayerProps>(({
         }
       }
     };
-  }, [isAPIReady, videoId, width, height]);
+  }, [isBrowser, isAPIReady, videoId, width, height]);
+
+  // Don't render anything on server
+  if (!isBrowser) {
+    return <div className={className} style={{ width, height, backgroundColor: '#000' }} />;
+  }
 
   return <div ref={containerRef} className={className} />;
 });
