@@ -31,6 +31,9 @@ export function ThemeProvider({
   );
 
   useEffect(() => {
+    // Only run on client side
+    if (typeof window === 'undefined') return;
+    
     const root = window.document.documentElement;
 
     root.classList.remove("light", "dark");
