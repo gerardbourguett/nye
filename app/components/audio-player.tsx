@@ -57,10 +57,8 @@ export function AudioPlayer() {
     currentTime,
     duration,
     volume,
-    isMuted,
     togglePlay,
     changeVolume,
-    toggleMute,
     changeTrack,
   } = useAudio(currentTrack, {
     volume: 0.3,
@@ -258,16 +256,6 @@ export function AudioPlayer() {
 
                   {/* Volume Control */}
                   <div className="flex items-center gap-3">
-                    <button
-                      onClick={toggleMute}
-                      className="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-colors"
-                    >
-                      {isMuted || volume === 0 ? (
-                        <VolumeX className="w-5 h-5" />
-                      ) : (
-                        <Volume2 className="w-5 h-5" />
-                      )}
-                    </button>
                     <input
                       type="range"
                       min="0"

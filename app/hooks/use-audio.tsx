@@ -19,7 +19,6 @@ export function useAudio(initialTrack?: Track, options: UseAudioOptions = {}) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(options.volume ?? 0.5);
-  const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [currentTrack, setCurrentTrack] = useState<Track | undefined>(initialTrack);
 
@@ -118,12 +117,6 @@ export function useAudio(initialTrack?: Track, options: UseAudioOptions = {}) {
     }
   }, []);
 
-  const toggleMute = useCallback(() => {
-    if (audioRef.current) {
-      audioRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  }, [isMuted]);
 
   const changeTrack = useCallback((track: Track) => {
     setCurrentTrack(track);
@@ -134,14 +127,12 @@ export function useAudio(initialTrack?: Track, options: UseAudioOptions = {}) {
     currentTime,
     duration,
     volume,
-    isMuted,
     currentTrack,
     play,
     pause,
     togglePlay,
     seek,
     changeVolume,
-    toggleMute,
     changeTrack,
   };
 }

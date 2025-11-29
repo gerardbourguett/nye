@@ -3,103 +3,38 @@ import { motion, useInView } from "motion/react";
 import NumberFlow from "@number-flow/react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import supabase from "../utils/supabase";
+import ReactPlayer from "react-player";
+import { Volume2, VolumeX } from "lucide-react";
 
 interface StreamLocation {
   id: string;
   city: string;
   country: string;
-  countryCode: string;
+  country_code: string;
   timezone: string;
-  gmtOffset: number;
-  embedUrl?: string;
+  gmt_offset: number;
+  embed_url?: string;
+  platform: string;
 }
-
-// NOTE: Update these URLs closer to New Year's Eve with live stream links
-// Most news channels announce their NYE live streams 1-2 weeks before the event
-// YouTube URLs can be in format: youtube.com/watch?v=VIDEO_ID or youtube.com/live/VIDEO_ID
-// See LIVE_STREAMS.md for instructions on how to update these URLs
-const STREAM_LOCATIONS: StreamLocation[] = [
-  {
-    id: "1",
-    city: "Auckland",
-    country: "New Zealand",
-    countryCode: "nz",
-    timezone: "Pacific/Auckland",
-    gmtOffset: 46800, // UTC+13
-    // TVNZ or 1News typically streams Auckland NYE celebrations
-    // Example: 24/7 stream from New Zealand
-    embedUrl: "https://www.youtube.com/watch?v=DlBTPWJQGKI", // NZ scenic stream
-  },
-  {
-    id: "2",
-    city: "Sydney",
-    country: "Australia",
-    countryCode: "au",
-    timezone: "Australia/Sydney",
-    gmtOffset: 39600, // UTC+11
-    // ABC News Australia or 7News streams Sydney NYE fireworks
-    // Example: ABC News Australia 24/7 stream
-    embedUrl: "https://www.youtube.com/watch?v=vOTiJkg1voo", // ABC News 24/7
-  },
-  {
-    id: "3",
-    city: "Tokyo",
-    country: "Japan",
-    countryCode: "jp",
-    timezone: "Asia/Tokyo",
-    gmtOffset: 32400, // UTC+9
-    // NHK World or TBS News streams Tokyo celebrations
-    // Example: NHK World Japan 24/7 stream
-    embedUrl: "https://www.youtube.com/watch?v=f0lYkdA-Gtw", // NHK World
-  },
-  {
-    id: "4",
-    city: "Bishkek",
-    country: "Kyrgyzstan",
-    countryCode: "kg",
-    timezone: "Asia/Bishkek",
-    gmtOffset: 21600, // UTC+6
-    // Local Kyrgyz channels stream Ala-Too Square celebrations
-    // Example: Kyrgyz scenic/city stream
-    embedUrl: "https://www.youtube.com/watch?v=W_sJchcIEB8", // Central Asia stream
-  },
-  {
-    id: "5",
-    city: "Athens",
-    country: "Greece",
-    countryCode: "gr",
-    timezone: "Europe/Athens",
-    gmtOffset: 7200, // UTC+2
-    // ERT or Greek news channels stream Syntagma Square
-    // Example: Athens city stream
-    embedUrl: "https://www.youtube.com/watch?v=wCcMSegETDw", // Athens stream
-  },
-  {
-    id: "6",
-    city: "Reykjavik",
-    country: "Iceland",
-    countryCode: "is",
-    timezone: "Atlantic/Reykjavik",
-    gmtOffset: 0, // UTC+0
-    // RÚV (Iceland National Broadcasting) streams Reykjavik fireworks
-    // Example: Iceland scenic stream
-    embedUrl: "https://www.youtube.com/watch?v=KZ0dVF4K0zY", // Iceland stream
-  },
-  {
-    id: "7",
-    city: "Santiago",
-    country: "Chile",
-    countryCode: "cl",
-    timezone: "America/Santiago",
-    gmtOffset: -10800, // UTC-3
-    // TVN Chile or 24 Horas streams Valparaíso fireworks
-    // Example: 24 Horas Chile 24/7 news stream
-    embedUrl: "https://www.youtube.com/watch?v=NXN2yzstreE", // 24 Horas Chile
-  },
-];
 
 export default function StreamComponent() {
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [streams, setStreams] = useState<StreamLocation[]>([]);
+
+  useEffect(() => {
+    const fetchStreams = async () => {
+      const { data, error } = await supabase
+        .from('streams')
+        .select('*');
+      
+      if (data) {
+        setStreams(data as StreamLocation[]);
+      }
+    };
+
+    fetchStreams();
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -141,28 +76,11 @@ export default function StreamComponent() {
     return nextYear.getTime() - zoneTime.getTime();
   };
 
-  const getYouTubeEmbedUrl = (url: string): string => {
-    try {
-      const urlObj = new URL(url);
-      let videoId = "";
-
-      if (urlObj.pathname.includes("/live/")) {
-        videoId = urlObj.pathname.split("/live/")[1];
-      } else if (urlObj.searchParams.has("v")) {
-        videoId = urlObj.searchParams.get("v") || "";
-      }
-
-      return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1`;
-    } catch {
-      return "";
-    }
-  };
-
   // Filtrar y ordenar - mostrar streams según proximidad a medianoche
-  const activeStreams = STREAM_LOCATIONS
+  const activeStreams = streams
     .map((location) => ({
       ...location,
-      timeUntil: getTimeUntil2026(location.gmtOffset),
+      timeUntil: getTimeUntil2026(location.gmt_offset),
     }))
     .filter((location) => {
       const hoursUntil = location.timeUntil / (1000 * 60 * 60);
@@ -246,10 +164,9 @@ export default function StreamComponent() {
               <MinimalStreamCard
                 key={location.id}
                 location={location}
-                timeComponents={getTimeComponents(location.gmtOffset)}
+                timeComponents={getTimeComponents(location.gmt_offset)}
                 getFormattedOffset={getFormattedOffset}
                 getFlagUrl={getFlagUrl}
-                getYouTubeEmbedUrl={getYouTubeEmbedUrl}
                 index={index}
               />
             ))
@@ -277,19 +194,17 @@ function MinimalStreamCard({
   timeComponents,
   getFormattedOffset,
   getFlagUrl,
-  getYouTubeEmbedUrl,
   index,
 }: {
   location: StreamLocation & { timeUntil: number };
   timeComponents: { hours: number; minutes: number; seconds: number };
   getFormattedOffset: (offset: number) => string;
   getFlagUrl: (code: string) => string;
-  getYouTubeEmbedUrl: (url: string) => string;
   index: number;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(cardRef, { once: true, amount: 0.3 });
-  const hasEmbed = !!location.embedUrl;
+  const hasEmbed = !!location.embed_url;
 
   // GSAP subtle hover
   useGSAP(() => {
@@ -345,14 +260,14 @@ function MinimalStreamCard({
               {location.city}
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 dark:text-slate-600">
-              {getFormattedOffset(location.gmtOffset)}
+              {getFormattedOffset(location.gmt_offset)}
             </p>
           </div>
 
           {/* Flag */}
           <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
             <img
-              src={getFlagUrl(location.countryCode)}
+              src={getFlagUrl(location.country_code)}
               alt={location.country}
               className="w-full h-full object-cover"
               onError={(e) => {
@@ -365,13 +280,26 @@ function MinimalStreamCard({
         {/* Stream Video - Full Width with Glassmorphism */}
         <div className="mb-8 sm:mb-10 md:mb-12">
           <div className="relative aspect-video glass-orange overflow-hidden shadow-xl group-hover:glow-orange-strong transition-all duration-500">
-            {hasEmbed && location.embedUrl ? (
-              <iframe
-                className="w-full h-full"
-                src={getYouTubeEmbedUrl(location.embedUrl)}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+            {hasEmbed && location.embed_url ? (
+              location.platform === 'iframe' ? (
+                <iframe
+                  className="w-full h-full"
+                  src={location.embed_url}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <div className="w-full h-full">
+                  {/* @ts-ignore */}
+                  <ReactPlayer
+                    src={location.embed_url}
+                    width="100%"
+                    height="100%"
+                    playing
+                    controls
+                  />
+                </div>
+              )
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
