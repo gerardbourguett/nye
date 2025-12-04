@@ -6,6 +6,7 @@ import gsap from "gsap";
 import supabase from "../utils/supabase";
 import ReactPlayer from "react-player";
 import { Volume2, VolumeX } from "lucide-react";
+import StreamCountdown from "./stream-countdown";
 
 interface StreamLocation {
   id: string;
@@ -16,6 +17,11 @@ interface StreamLocation {
   gmt_offset: number;
   embed_url?: string;
   platform: string;
+  status: 'active' | 'warning' | 'inactive';
+  warning_at?: string | null;
+  deactivate_at?: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 export default function StreamComponent() {
@@ -78,6 +84,7 @@ export default function StreamComponent() {
 
   // Filtrar y ordenar - mostrar streams según proximidad a medianoche
   const activeStreams = streams
+    .filter((stream) => stream.status !== 'inactive') // Solo streams activos y en warning
     .map((location) => ({
       ...location,
       timeUntil: getTimeUntil2026(location.gmt_offset),
@@ -312,11 +319,16 @@ function MinimalStreamCard({
             )}
 
             {/* Live indicator - subtle */}
-            <div className="absolute top-4 left-4 z-10">
+            <div className="absolute top-4 left-4 z-10 flex gap-2">
               <div className="flex items-center gap-2 px-3 py-1.5 glass-orange-vivid rounded-full">
                 <div className="w-2 h-2 bg-primary rounded-full animate-pulse glow-orange" />
                 <span className="text-xs font-medium tracking-wider text-primary dark:text-accent uppercase">Live</span>
               </div>
+              
+              {/* Stream Warning Countdown */}
+              {location.status === 'warning' && location.deactivate_at && (
+                <StreamCountdown deactivateAt={location.deactivate_at} />
+              )}
             </div>
           </div>
         </div>

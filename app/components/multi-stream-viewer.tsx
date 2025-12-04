@@ -6,6 +6,7 @@ import ReactPlayer from "react-player";
 import YouTubePlayer from "./youtube-player";
 import toast, { Toaster } from "react-hot-toast";
 import { useStreamNotifications } from "~/hooks/use-stream-notifications";
+import StreamCountdown, { StreamCountdownCompact } from "./stream-countdown";
 
 interface StreamLocation {
   id: string;
@@ -16,6 +17,11 @@ interface StreamLocation {
   gmt_offset: number;
   embed_url?: string;
   platform: string;
+  status: 'active' | 'warning' | 'inactive';
+  warning_at?: string | null;
+  deactivate_at?: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 // NOTE: Update these URLs closer to New Year's Eve with live stream links
@@ -32,6 +38,7 @@ export default function MultiStreamViewer() {
   const [isTheaterMode, setIsTheaterMode] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const [hoveredStreamId, setHoveredStreamId] = useState<string | null>(null);
   const { notifyNewStream } = useStreamNotifications();
 
   useEffect(() => {
@@ -138,11 +145,14 @@ export default function MultiStreamViewer() {
   const toggleStreamSelection = (streamId: string) => {
     setSelectedStreams(prev => {
       if (prev.includes(streamId)) {
+        // Deseleccionar stream
         return prev.filter(id => id !== streamId);
       } else {
         if (prev.length >= maxStreams) {
-          return [...prev.slice(1), streamId];
+          // Reemplazar el último stream por el nuevo (más intuitivo)
+          return [...prev.slice(0, -1), streamId];
         }
+        // Agregar stream si hay espacio
         return [...prev, streamId];
       }
     });
@@ -152,10 +162,12 @@ export default function MultiStreamViewer() {
     selectedStreams.includes(stream.id)
   ).slice(0, maxStreams);
 
-  const filteredStreams = streams.filter(stream =>
-    stream.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    stream.country.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredStreams = streams
+    .filter(stream => stream.status !== 'inactive') // Only show active and warning streams
+    .filter(stream =>
+      stream.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      stream.country.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
   const getGridClass = () => {
     switch (layoutMode) {
@@ -226,20 +238,45 @@ export default function MultiStreamViewer() {
                   const hoursUntil = timeUntil / (1000 * 60 * 60);
                   const isLive = hoursUntil <= 24;
                   const zoneTime = getLocalTimeForZone(stream.gmt_offset);
+                  const willReplace = !isSelected && selectedStreams.length >= maxStreams;
+                  const willBeReplaced = isSelected && hoveredStreamId && selectedStreams.length >= maxStreams && selectedStreams[selectedStreams.length - 1] === stream.id;
 
                   return (
                     <motion.button
                       key={stream.id}
                       onClick={() => toggleStreamSelection(stream.id)}
-                      disabled={!isSelected && selectedStreams.length >= maxStreams}
+                      onMouseEnter={() => willReplace && setHoveredStreamId(stream.id)}
+                      onMouseLeave={() => setHoveredStreamId(null)}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className={`w-full p-3 mb-2 rounded-lg transition-all text-left group ${
+                      className={`w-full p-3 mb-2 rounded-lg transition-all text-left group relative overflow-hidden ${
                         isSelected
-                          ? "bg-primary/20 border border-primary/50 shadow-lg shadow-primary/10"
+                          ? willBeReplaced
+                            ? "bg-red-500/20 border border-red-500/50 shadow-lg shadow-red-500/10"
+                            : "bg-primary/20 border border-primary/50 shadow-lg shadow-primary/10"
+                          : willReplace
+                          ? "bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500/50"
                           : "bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 hover:border-slate-600"
-                      } ${!isSelected && selectedStreams.length >= maxStreams ? "opacity-40 cursor-not-allowed" : ""}`}
+                      }`}
                     >
+                      {/* Replace indicator */}
+                      {willReplace && (
+                        <div className="absolute top-1 right-1 z-10">
+                          <span className="px-1.5 py-0.5 bg-amber-500 text-white text-[9px] font-bold uppercase rounded shadow-lg">
+                            Replace
+                          </span>
+                        </div>
+                      )}
+                      
+                      {/* Will be replaced indicator */}
+                      {willBeReplaced && (
+                        <div className="absolute top-1 right-1 z-10">
+                          <span className="px-1.5 py-0.5 bg-red-500 text-white text-[9px] font-bold uppercase rounded shadow-lg animate-pulse">
+                            Will Remove
+                          </span>
+                        </div>
+                      )}
+                      
                       <div className="flex items-center gap-3">
                         <div className="relative">
                           <img
@@ -263,11 +300,24 @@ export default function MultiStreamViewer() {
                             )}
                           </div>
                           <p className="text-xs text-slate-400 truncate">{stream.country}</p>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            {zoneTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </p>
+                          <div className="flex items-center gap-2 mt-0.5">
+                            <p className="text-xs text-slate-500">
+                              {zoneTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </p>
+                            {stream.status === 'warning' && stream.deactivate_at && (
+                              <StreamCountdownCompact deactivateAt={stream.deactivate_at} />
+                            )}
+                          </div>
                         </div>
-                        <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? "text-primary rotate-90" : "text-slate-600 group-hover:translate-x-1"}`} />
+                        <ChevronRight className={`w-4 h-4 transition-transform ${
+                          isSelected 
+                            ? willBeReplaced
+                              ? "text-red-500 rotate-90"
+                              : "text-primary rotate-90" 
+                            : willReplace
+                            ? "text-amber-500 group-hover:translate-x-1"
+                            : "text-slate-600 group-hover:translate-x-1"
+                        }`} />
                       </div>
                     </motion.button>
                   );
@@ -277,12 +327,17 @@ export default function MultiStreamViewer() {
 
             {/* Selected Count */}
             <div className="p-4 border-t border-slate-800 bg-slate-900/80 backdrop-blur">
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex items-center justify-between text-sm mb-2">
                 <span className="text-slate-400">Selected</span>
                 <span className="font-bold text-white">
                   {selectedStreams.length} / {maxStreams}
                 </span>
               </div>
+              {selectedStreams.length >= maxStreams && (
+                <p className="text-xs text-amber-400/80 mt-2 leading-relaxed">
+                  💡 Click another stream to replace the current one
+                </p>
+              )}
             </div>
           </motion.aside>
         )}
@@ -720,6 +775,17 @@ function StreamPlayer({
                         <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
                         <span className="text-xs font-bold text-white uppercase tracking-wider">Live</span>
                       </div>
+                    )}
+                    
+                    {/* Stream Warning Countdown */}
+                    {stream.status === 'warning' && stream.deactivate_at && (
+                      <StreamCountdown 
+                        deactivateAt={stream.deactivate_at}
+                        onExpire={() => {
+                          // Stream expired - it will be removed via realtime update
+                          console.log('Stream expired:', stream.id);
+                        }}
+                      />
                     )}
                   </div>
 
