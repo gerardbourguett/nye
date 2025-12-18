@@ -335,15 +335,6 @@ export default function SvgTimezoneMap() {
       const diff = now.getTime() - midnightUTC;
       const diffMin = diff / (1000 * 60);
 
-      // Debug para UTC+1 (Europa)
-      if (offset === 1) {
-        console.log(
-          `DEBUG UTC+1: midnight=${new Date(
-            midnightUTC
-          ).toISOString()}, diff=${diffMin.toFixed(1)}min`
-        );
-      }
-
       // Ventana de "celebrando": 30 minutos antes y 30 minutos después de medianoche
       const thirtyMinutes = 30 * 60 * 1000;
 
@@ -374,23 +365,6 @@ export default function SvgTimezoneMap() {
       const offset = parseFloat(offsetStr);
       const status = getZoneStatus(offset);
       states[status].push(...classes);
-
-      // Debug para offsets importantes
-      if (offset === 1 || offset === 0 || offset === -3) {
-        console.log(
-          `DEBUG UTC${
-            offset >= 0 ? "+" : ""
-          }${offset}: status=${status}, classes=${classes
-            .slice(0, 3)
-            .join(",")}`
-        );
-      }
-    });
-
-    console.log("DEBUG States:", {
-      celebrated: states.celebrated.length,
-      celebrating: states.celebrating.length,
-      waiting: states.waiting.length,
     });
 
     return states;

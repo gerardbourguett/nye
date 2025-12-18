@@ -4,11 +4,11 @@
 // Centralized test mode configuration for all components
 // Change these values to test the application with different dates
 
-export const TEST_MODE = false;
+export const TEST_MODE = true;
 
 export const TEST_TARGET_DATE = {
   year: 2025,
-  month: 10, // 0-indexed: 10 = November
+  month: 11, // 0-indexed: 11 = December
   day: 20,
 };
 

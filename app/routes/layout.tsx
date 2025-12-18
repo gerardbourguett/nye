@@ -8,7 +8,6 @@ import {
   Map,
   MapPinned,
   Earth,
-  BarChart3,
   Sparkles,
   Image,
   Menu,
@@ -36,7 +35,6 @@ export default function Layout() {
     { to: "/traditions", label: "Traditions", icon: Sparkles },
     { to: "/gallery", label: "Gallery", icon: Image },
     { to: "/map", label: "Map", icon: Map },
-    { to: "/stats", label: "Stats", icon: BarChart3 },
     { to: "/globe", label: "3D Globe", icon: Earth },
   ];
 

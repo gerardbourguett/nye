@@ -21,7 +21,6 @@ export function useStreamNotifications() {
         const permission = await Notification.requestPermission();
         return permission === 'granted';
       } catch (error) {
-        console.log('Notification permission error:', error);
         return false;
       }
     }

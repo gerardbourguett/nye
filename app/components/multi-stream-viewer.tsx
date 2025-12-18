@@ -44,16 +44,13 @@ export default function MultiStreamViewer() {
   useEffect(() => {
     // Initial fetch
     const fetchStreams = async () => {
-      console.log('🔄 Fetching streams from Supabase...');
       const { data, error } = await supabase.from('streams').select('*');
       
       if (error) {
-        console.error('❌ Error fetching streams:', error);
         return;
       }
       
       if (data) {
-        console.log(`✅ Fetched ${data.length} streams`);
         setStreams(data as StreamLocation[]);
         // Select first stream by default if none selected
         if (selectedStreams.length === 0 && data.length > 0) {
@@ -64,15 +61,12 @@ export default function MultiStreamViewer() {
 
     fetchStreams();
 
-    // Realtime subscription with enhanced logging
-    console.log('🔌 Setting up Realtime subscription...');
+    // Realtime subscription
     const subscription = supabase
       .channel('streams-channel')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'streams' }, (payload) => {
-        console.log('📡 Realtime event received:', payload.eventType, payload);
         
         if (payload.eventType === 'INSERT') {
-          console.log('➕ New stream added:', payload.new);
           const newStream = payload.new as StreamLocation;
           setStreams(prev => [...prev, newStream]);
           
@@ -85,29 +79,14 @@ export default function MultiStreamViewer() {
             platform: newStream.platform,
           });
         } else if (payload.eventType === 'UPDATE') {
-          console.log('📝 Stream updated:', payload.new);
           setStreams(prev => prev.map(s => s.id === payload.new.id ? payload.new as StreamLocation : s));
         } else if (payload.eventType === 'DELETE') {
-          console.log('🗑️ Stream deleted:', payload.old);
           setStreams(prev => prev.filter(s => s.id !== payload.old.id));
         }
       })
-      .subscribe((status) => {
-        console.log('🔔 Realtime subscription status:', status);
-        
-        if (status === 'SUBSCRIBED') {
-          console.log('✅ Successfully subscribed to realtime updates');
-        } else if (status === 'CHANNEL_ERROR') {
-          console.error('❌ Realtime channel error');
-        } else if (status === 'TIMED_OUT') {
-          console.warn('⏱️ Realtime subscription timed out');
-        } else if (status === 'CLOSED') {
-          console.log('🔌 Realtime connection closed');
-        }
-      });
+      .subscribe();
 
     return () => {
-      console.log('🔌 Cleaning up Realtime subscription...');
       supabase.removeChannel(subscription);
     };
   }, []);
@@ -498,6 +477,9 @@ function StreamPlayer({
   const [isMuted, setIsMuted] = useState(true);
   const [volume, setVolume] = useState(50);
   const [showControls, setShowControls] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
   const zoneTime = getLocalTimeForZone(stream.gmt_offset);
   const timeUntil = getTimeUntil2026(stream.gmt_offset);
   const hoursUntil = timeUntil / (1000 * 60 * 60);
@@ -534,9 +516,8 @@ function StreamPlayer({
           youtubePlayerRef.current.unMute();
           youtubePlayerRef.current.setVolume(volume);
         }
-        console.log(`YouTube ${newMutedState ? 'muted' : 'unmuted'}`);
       } catch (error) {
-        console.error('YouTube API error:', error);
+        // YouTube API error ignored
       }
     } else if (reactPlayerRef.current) {
       // For non-YouTube players
@@ -550,7 +531,7 @@ function StreamPlayer({
           }
         }
       } catch (error) {
-        console.log('Player API error:', error);
+        // Player API error ignored
       }
     }
   };
@@ -588,7 +569,7 @@ function StreamPlayer({
           youtubePlayerRef.current.setVolume(volume);
         }
       } catch (error) {
-        console.log('Initial YouTube setup error:', error);
+        // YouTube setup error ignored
       }
     }
   }, [isReady, isYouTube]);
@@ -605,6 +586,43 @@ function StreamPlayer({
     >
       {/* Stream Video */}
       <div className={`relative ${isTheaterMode ? "h-full" : "aspect-video"} bg-black`}>
+        {/* Loading Spinner */}
+        {isLoading && !hasError && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/80 backdrop-blur-sm z-10">
+            <div className="text-center">
+              <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+              <p className="text-white font-medium">Loading stream...</p>
+              <p className="text-slate-400 text-sm mt-1">{stream.city}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Error State */}
+        {hasError && (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-red-950/50 to-slate-900 backdrop-blur-sm z-10">
+            <div className="text-center max-w-md px-4">
+              <div className="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <X className="w-8 h-8 text-red-500" />
+              </div>
+              <p className="text-white font-bold text-lg mb-2">Stream Error</p>
+              <p className="text-slate-300 text-sm mb-4">{errorMessage}</p>
+              <button
+                onClick={() => {
+                  setHasError(false);
+                  setIsLoading(true);
+                  setErrorMessage("");
+                  // Force re-render
+                  setIsReady(false);
+                  setTimeout(() => setIsReady(true), 100);
+                }}
+                className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition-colors"
+              >
+                Retry
+              </button>
+            </div>
+          </div>
+        )}
+
         {embedUrl ? (
           stream.platform === 'iframe' ? (
             <iframe
@@ -620,7 +638,6 @@ function StreamPlayer({
               width="100%"
               height="100%"
               onReady={(player: any) => {
-                console.log("YouTube player instance received:", player);
                 youtubePlayerRef.current = player;
                 setIsReady(true);
               }}
@@ -632,7 +649,7 @@ function StreamPlayer({
               {/* @ts-ignore */}
               <ReactPlayer
                 ref={reactPlayerRef}
-                src={embedUrl}
+                url={embedUrl}
                 width="100%"
                 height="100%"
                 playing={isReady}
@@ -640,7 +657,18 @@ function StreamPlayer({
                 volume={isMuted ? 0 : volume / 100}
                 controls={true}
                 playsinline={true}
-                onReady={() => setIsReady(true)}
+                onReady={() => {
+                  setIsReady(true);
+                  setIsLoading(false);
+                  setHasError(false);
+                }}
+                onError={(e: any) => {
+                  setIsLoading(false);
+                  setHasError(true);
+                  setErrorMessage(typeof e === 'string' ? e : e?.message || 'Stream unavailable');
+                }}
+                onBuffer={() => setIsLoading(true)}
+                onBufferEnd={() => setIsLoading(false)}
                 // @ts-ignore
                 config={{
                   vimeo: {
@@ -652,12 +680,40 @@ function StreamPlayer({
                   },
                   file: {
                     forceHLS: embedUrl.endsWith('.m3u8'),
+                    hlsOptions: {
+                      debug: false,
+                      enableWorker: true,
+                      lowLatencyMode: true,
+                      backBufferLength: 90,
+                      maxBufferLength: 30,
+                      maxMaxBufferLength: 600,
+                      maxBufferSize: 60 * 1000 * 1000,
+                      maxBufferHole: 0.5,
+                      highBufferWatchdogPeriod: 2,
+                      nudgeOffset: 0.1,
+                      nudgeMaxRetry: 3,
+                      maxFragLookUpTolerance: 0.25,
+                      liveSyncDurationCount: 3,
+                      liveMaxLatencyDurationCount: 10,
+                      liveDurationInfinity: false,
+                      manifestLoadingTimeOut: 10000,
+                      manifestLoadingMaxRetry: 3,
+                      manifestLoadingRetryDelay: 1000,
+                      levelLoadingTimeOut: 10000,
+                      levelLoadingMaxRetry: 4,
+                      levelLoadingRetryDelay: 1000,
+                      fragLoadingTimeOut: 20000,
+                      fragLoadingMaxRetry: 6,
+                      fragLoadingRetryDelay: 1000,
+                      startFragPrefetch: true,
+                    },
                     attributes: {
                       muted: isMuted,
+                      crossOrigin: 'anonymous',
+                      preload: 'auto',
                     },
                   },
                 }}
-                onError={(e: any) => console.error("Player Error:", e, embedUrl)}
               />
             </div>
           )
@@ -783,7 +839,6 @@ function StreamPlayer({
                         deactivateAt={stream.deactivate_at}
                         onExpire={() => {
                           // Stream expired - it will be removed via realtime update
-                          console.log('Stream expired:', stream.id);
                         }}
                       />
                     )}

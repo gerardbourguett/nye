@@ -87,7 +87,7 @@ const YouTubePlayer = forwardRef<any, YouTubePlayerProps>(({
       try {
         playerRef.current.destroy();
       } catch (e) {
-        console.log("Error destroying player:", e);
+        // Player already destroyed
       }
     }
 
@@ -107,7 +107,6 @@ const YouTubePlayer = forwardRef<any, YouTubePlayerProps>(({
         },
         events: {
           onReady: (event: any) => {
-            console.log("YouTube player ready");
             if (onReady) {
               onReady(playerRef.current);
             }
@@ -128,7 +127,7 @@ const YouTubePlayer = forwardRef<any, YouTubePlayerProps>(({
         try {
           playerRef.current.destroy();
         } catch (e) {
-          console.log("Error in cleanup:", e);
+          // Cleanup error ignored
         }
       }
     };
