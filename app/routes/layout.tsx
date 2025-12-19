@@ -9,7 +9,6 @@ import {
   MapPinned,
   Earth,
   Sparkles,
-  Image,
   Menu,
   X,
 } from "lucide-react";
@@ -30,10 +29,9 @@ export default function Layout() {
 
   const navLinks = [
     { to: "/", label: "Home", icon: Home },
+    { to: "/celebrating", label: "Celebrating Now", icon: Sparkles },
     { to: "/roadto2026", label: "Road To 2026", icon: Globe },
     { to: "/stream", label: "Stream", icon: Radio },
-    { to: "/traditions", label: "Traditions", icon: Sparkles },
-    { to: "/gallery", label: "Gallery", icon: Image },
     { to: "/map", label: "Map", icon: Map },
     { to: "/globe", label: "3D Globe", icon: Earth },
   ];

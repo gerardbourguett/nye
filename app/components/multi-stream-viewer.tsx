@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Grid3x3, Square, Grid2x2, LayoutGrid, Maximize2, Play, Clock, Volume2, VolumeX, X, Search, ChevronRight } from "lucide-react";
+import { useSearchParams } from "react-router";
 import supabase from "../utils/supabase";
 import ReactPlayer from "react-player";
 import YouTubePlayer from "./youtube-player";
@@ -40,6 +41,15 @@ export default function MultiStreamViewer() {
   const [searchQuery, setSearchQuery] = useState("");
   const [hoveredStreamId, setHoveredStreamId] = useState<string | null>(null);
   const { notifyNewStream } = useStreamNotifications();
+  const [searchParams] = useSearchParams();
+
+  // Read search parameter from URL on mount
+  useEffect(() => {
+    const searchFromUrl = searchParams.get('search');
+    if (searchFromUrl) {
+      setSearchQuery(searchFromUrl);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     // Initial fetch
@@ -573,6 +583,25 @@ function StreamPlayer({
       }
     }
   }, [isReady, isYouTube]);
+
+  // Timeout to prevent infinite loading
+  useEffect(() => {
+    if (!embedUrl) {
+      setIsLoading(false);
+      return;
+    }
+
+    // Set a timeout to show error if loading takes too long
+    const timeout = setTimeout(() => {
+      if (isLoading && !isReady && !hasError) {
+        setIsLoading(false);
+        setHasError(true);
+        setErrorMessage('Stream loading timeout. Please try again.');
+      }
+    }, 15000); // 15 seconds timeout
+
+    return () => clearTimeout(timeout);
+  }, [embedUrl, isLoading, isReady, hasError]);
 
   return (
     <motion.div

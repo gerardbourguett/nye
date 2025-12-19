@@ -158,13 +158,13 @@ export default function RoadComponent() {
           <p className="text-sm tracking-widest uppercase text-slate-500 dark:text-slate-400">
             Live Progression Across Timezones
           </p>
-          {TEST_MODE && (
+          {/* {TEST_MODE && (
             <div className="mt-4 inline-block px-4 py-2 bg-amber-500/20 border border-amber-500 rounded-lg">
               <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
-                🧪 TEST MODE: Targeting {TEST_TARGET_DATE.day} Nov {TEST_TARGET_DATE.year}
+                🧪 TEST MODE: Targeting {TEST_TARGET_DATE.day} Dic {TEST_TARGET_DATE.year}
               </p>
             </div>
-          )}
+          )} */}
 
           {/* View Mode Toggle */}
           <div className="mt-6 flex items-center justify-center gap-2">

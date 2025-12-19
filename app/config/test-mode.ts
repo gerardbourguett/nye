@@ -9,7 +9,7 @@ export const TEST_MODE = true;
 export const TEST_TARGET_DATE = {
   year: 2025,
   month: 11, // 0-indexed: 11 = December
-  day: 20,
+  day: 19,
 };
 
 // ========================================
