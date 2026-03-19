@@ -1,24 +1,13 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Link, Outlet, useLocation } from "react-router";
-import {
-  Globe,
-  Home,
-  Radio,
-  Map,
-  MapPinned,
-  Earth,
-  Sparkles,
-  Menu,
-  X,
-} from "lucide-react";
-import { TimezoneNotifications } from "~/components/timezone-notifications";
-import { AudioPlayer } from "~/components/audio-player";
-import { PartyMode } from "~/components/party-mode";
+import { Home, MapPin, Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "~/contexts/theme-context";
 
 export default function Layout() {
   const location = useLocation();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const { mode, toggleMode } = useTheme();
 
   const isActive = (path: string) => {
     if (path === "/") {
@@ -27,160 +16,141 @@ export default function Layout() {
     return location.pathname.startsWith(path);
   };
 
-  const navLinks = [
-    { to: "/", label: "Home", icon: Home },
-    { to: "/celebrating", label: "Celebrating Now", icon: Sparkles },
-    { to: "/roadto2026", label: "Road To 2026", icon: Globe },
-    { to: "/stream", label: "Stream", icon: Radio },
-    { to: "/map", label: "Map", icon: Map },
-    { to: "/globe", label: "3D Globe", icon: Earth },
-  ];
+  const navLinkClass = (path: string) =>
+    isActive(path)
+      ? "flex items-center gap-2 px-3 py-2 rounded-lg transition-all text-sm font-medium bg-sidebar-accent text-sidebar-primary"
+      : "flex items-center gap-2 px-3 py-2 rounded-lg transition-all text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-primary";
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
-      {/* Navbar */}
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50"
-      >
-        <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between">
-          <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="text-lg sm:text-xl md:text-2xl font-bold text-gradient-orange"
-            >
-              #2026Live
-            </motion.div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex gap-4 xl:gap-6 text-sm font-medium">
-            {navLinks.map((link) => {
-              const Icon = link.icon;
-              const active = isActive(link.to);
-
-              return (
-                <Link key={link.to} to={link.to}>
-                  <motion.div
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all ${
-                      active
-                        ? "bg-primary/10 dark:bg-primary/20 text-primary dark:text-accent glow-orange"
-                        : "hover:text-primary dark:hover:text-accent hover:bg-slate-100 dark:hover:bg-slate-800"
-                    }`}
-                  >
-                    <Icon size={16} />
-                    <span>{link.label}</span>
-                  </motion.div>
-                </Link>
-              );
-            })}
+    <div className="min-h-screen">
+      {/* Desktop Sidebar */}
+      <aside className="fixed left-0 top-0 bottom-0 w-[240px] z-40 flex-col bg-sidebar/80 backdrop-blur-md border-r border-sidebar-border hidden lg:flex">
+        <div className="flex flex-col h-full">
+          {/* Brand */}
+          <div className="p-6">
+            <Link to="/">
+              <span className="text-sidebar-primary font-bold text-lg">
+                #2027Live
+              </span>
+            </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </motion.button>
-        </div>
-      </motion.nav>
+          {/* Nav */}
+          <nav className="flex-1 px-4 space-y-1">
+            <Link to="/" className={navLinkClass("/")}>
+              <Home size={16} />
+              <span>Home</span>
+            </Link>
+            <Link to="/road-to-2027" className={navLinkClass("/road-to-2027")}>
+              <MapPin size={16} />
+              <span>Road to 2027</span>
+            </Link>
+          </nav>
 
-      {/* Mobile Menu Drawer */}
+          {/* Footer */}
+          <div className="p-4 border-t border-sidebar-border">
+            <button
+              onClick={toggleMode}
+              className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-primary transition-colors"
+              aria-label={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
+            >
+              {mode === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              <span>{mode === "dark" ? "Light mode" : "Dark mode"}</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Hamburger button (mobile only) */}
+      <button
+        className="fixed top-4 left-4 z-50 lg:hidden p-2 rounded-md bg-background/80 backdrop-blur-sm border border-border"
+        onClick={() => setIsMobileOpen(true)}
+        aria-label="Open menu"
+      >
+        <Menu size={20} />
+      </button>
+
+      {/* Mobile Drawer */}
       <AnimatePresence>
-        {isMobileMenuOpen && (
+        {isMobileOpen && (
           <>
             {/* Backdrop */}
             <motion.div
+              className="fixed inset-0 z-40 bg-black/50 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
+              onClick={() => setIsMobileOpen(false)}
             />
 
             {/* Drawer */}
-            <motion.div
-              initial={{ x: "100%" }}
+            <motion.aside
+              className="fixed left-0 top-0 bottom-0 w-[280px] z-50 flex flex-col bg-sidebar border-r border-sidebar-border lg:hidden"
+              initial={{ x: "-100%" }}
               animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 w-[280px] sm:w-[320px] bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 z-50 lg:hidden overflow-y-auto"
+              exit={{ x: "-100%" }}
+              transition={{ type: "tween", duration: 0.25 }}
             >
-              <div className="p-6">
-                {/* Header */}
-                <div className="flex items-center justify-between mb-8">
-                  <h2 className="text-xl font-bold text-gradient-orange">#2026Live</h2>
-                  <button
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
+              {/* Close button */}
+              <button
+                onClick={() => setIsMobileOpen(false)}
+                className="absolute top-4 right-4 p-1 rounded-md hover:bg-sidebar-accent transition-colors"
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+
+              <div className="flex flex-col h-full">
+                {/* Brand */}
+                <div className="p-6">
+                  <Link to="/" onClick={() => setIsMobileOpen(false)}>
+                    <span className="text-sidebar-primary font-bold text-lg">
+                      #2027Live
+                    </span>
+                  </Link>
                 </div>
 
-                {/* Navigation Links */}
-                <nav className="space-y-2">
-                  {navLinks.map((link) => {
-                    const Icon = link.icon;
-                    const active = isActive(link.to);
-
-                    return (
-                      <Link
-                        key={link.to}
-                        to={link.to}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        <motion.div
-                          whileTap={{ scale: 0.98 }}
-                          className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                            active
-                              ? "bg-primary/10 dark:bg-primary/20 text-primary dark:text-accent glow-orange"
-                              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
-                          }`}
-                        >
-                          <Icon size={20} />
-                          <span className="font-medium">{link.label}</span>
-                        </motion.div>
-                      </Link>
-                    );
-                  })}
+                {/* Nav */}
+                <nav className="flex-1 px-4 space-y-1">
+                  <Link
+                    to="/"
+                    onClick={() => setIsMobileOpen(false)}
+                    className={navLinkClass("/")}
+                  >
+                    <Home size={16} />
+                    <span>Home</span>
+                  </Link>
+                  <Link
+                    to="/road-to-2027"
+                    onClick={() => setIsMobileOpen(false)}
+                    className={navLinkClass("/road-to-2027")}
+                  >
+                    <MapPin size={16} />
+                    <span>Road to 2027</span>
+                  </Link>
                 </nav>
 
                 {/* Footer */}
-                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
-                  <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
-                    New Year 2026 • Worldwide
-                  </p>
+                <div className="p-4 border-t border-sidebar-border">
+                  <button
+                    onClick={toggleMode}
+                    className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-primary transition-colors"
+                    aria-label={`Switch to ${mode === "dark" ? "light" : "dark"} mode`}
+                  >
+                    {mode === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+                    <span>{mode === "dark" ? "Light mode" : "Dark mode"}</span>
+                  </button>
                 </div>
               </div>
-            </motion.div>
+            </motion.aside>
           </>
         )}
       </AnimatePresence>
 
-      {/* Page Content */}
-      <Outlet />
-
-      {/* Audio Player - Floating Button */}
-      <AudioPlayer />
-
-      {/* Timezone Notifications - Floating Button */}
-      <TimezoneNotifications />
-
-      {/* Party Mode - Floating Button & Effects */}
-      <PartyMode />
+      {/* Main content */}
+      <main className="lg:pl-[240px] min-h-screen">
+        <Outlet />
+      </main>
     </div>
   );
 }

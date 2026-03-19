@@ -14,8 +14,8 @@ export interface SEOConfig {
 }
 
 const DEFAULT_IMAGE = "/og-image.png"; // We'll create this later
-const SITE_NAME = "#2026Live";
-const TWITTER_HANDLE = "@2026Live"; // Update with actual handle if available
+const SITE_NAME = "#2027Live";
+const TWITTER_HANDLE = "@2027Live"; // Update with actual handle if available
 const BASE_URL = "https://nye.today"; // Update with actual domain
 
 /**
@@ -105,10 +105,10 @@ export function generateEventSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: "New Year 2026 Global Countdown",
-    description: "Watch the New Year 2026 celebration wave travel around the world in real-time across all time zones.",
-    startDate: "2025-12-31T00:00:00Z",
-    endDate: "2026-01-01T23:59:59Z",
+    name: "New Year 2027 Global Countdown",
+    description: "Watch the New Year 2027 celebration wave travel around the world in real-time across all time zones.",
+    startDate: "2026-12-31T00:00:00Z",
+    endDate: "2027-01-01T23:59:59Z",
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
     location: {

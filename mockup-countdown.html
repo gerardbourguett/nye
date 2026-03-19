@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYE Countdown — Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Design tokens (mirrors app.css dark) ── */
+    :root {
+      --bg:           oklch(0.13 0 0);
+      --fg:           oklch(0.98 0 0);
+      --primary:      oklch(0.72 0.16 160);   /* emerald */
+      --primary-dim:  oklch(0.72 0.16 160 / 18%);
+      --muted-fg:     oklch(0.65 0.03 160);
+      --border:       oklch(1 0 0 / 8%);
+      --track:        oklch(0.90 0.01 160 / 15%);
+
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-mono:    "JetBrains Mono", "Fira Code", monospace;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem 1rem;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted-fg);
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .section-label strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ── Grid ── */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(1rem, 3vw, 2rem);
+      width: 100%;
+      max-width: 800px;
+    }
+
+    @media (max-width: 640px) {
+      .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 320px) {
+      .countdown-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Arc cell ── */
+    .arc-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .arc-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arc-wrap svg {
+      display: block;
+      /* rotate so arc starts at top */
+      transform: rotate(-90deg);
+    }
+
+    /* Track circle */
+    .track {
+      fill: none;
+      stroke: var(--track);
+      stroke-width: 10;
+    }
+
+    /* Progress arc */
+    .progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      /* glow via filter */
+      filter: drop-shadow(0 0 6px oklch(0.72 0.16 160 / 70%));
+    }
+
+    /* Center label (number + unit) */
+    .arc-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.1em;
+    }
+
+    .arc-number {
+      font-family: var(--font-mono);
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1;
+      /* tabular nums so digits don't jump */
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    /* Unit label below the arc */
+    .arc-unit {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 400;
+      color: var(--muted-fg);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    /* ── Separator dots (desktop only) ── */
+    .sep {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 1.8rem; /* align with arc centers */
+    }
+
+    .sep-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .sep-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0.7;
+      box-shadow: 0 0 6px var(--primary);
+    }
+
+    /* ── Bottom label ── */
+    .countdown-target {
+      font-size: 0.7rem;
+      color: var(--muted-fg);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* ── Theme toggle (just for mockup testing) ── */
+    .toggle {
+      position: fixed;
+      top: 1rem; right: 1rem;
+      padding: 0.4rem 0.8rem;
+      background: var(--primary-dim);
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Light mode override ── */
+    body.light {
+      --bg:           oklch(0.99 0 0);
+      --fg:           oklch(0.15 0 0);
+      --primary:      oklch(0.55 0.18 160);
+      --primary-dim:  oklch(0.55 0.18 160 / 10%);
+      --muted-fg:     oklch(0.55 0.02 160);
+      --border:       oklch(0.90 0.01 160);
+      --track:        oklch(0.55 0.18 160 / 12%);
+    }
+  </style>
+</head>
+<body>
+
+  <button class="toggle" onclick="document.body.classList.toggle('light')">Toggle light</button>
+
+  <p class="section-label">
+    <strong>#2027</strong> starts in
+  </p>
+
+  <div class="countdown-grid" id="grid">
+    <!-- Rendered by JS below -->
+  </div>
+
+  <p class="countdown-target">Jan 1 2027 · 00:00:00</p>
+
+  <script>
+    // ── SVG arc helpers ──────────────────────────────────────────────────────
+    const SIZE = 160;
+    const SW   = 10;
+    const CX   = SIZE / 2;
+    const CY   = SIZE / 2;
+    const R    = CX - SW - 8;
+    const CIRC = 2 * Math.PI * R;
+
+    function makeArcSVG(progress01, value, unit) {
+      const offset = CIRC * (1 - progress01);
+
+      return `
+        <div class="arc-cell">
+          <div class="arc-wrap" style="width:${SIZE}px;height:${SIZE}px">
+            <svg viewBox="0 0 ${SIZE} ${SIZE}" width="${SIZE}" height="${SIZE}">
+              <circle class="track"
+                cx="${CX}" cy="${CY}" r="${R}" />
+              <circle class="progress"
+                cx="${CX}" cy="${CY}" r="${R}"
+                stroke-dasharray="${CIRC}"
+                stroke-dashoffset="${offset}"
+                id="arc-${unit}" />
+            </svg>
+            <div class="arc-center">
+              <span class="arc-number" id="num-${unit}">${String(value).padStart(2,'0')}</span>
+            </div>
+          </div>
+          <span class="arc-unit">${unit}</span>
+        </div>
+      `;
+    }
+
+    // ── Target: Jan 1 2027 00:00:00 ─────────────────────────────────────────
+    const TARGET = new Date('2027-01-01T00:00:00').getTime();
+
+    function getTimeLeft() {
+      const now  = Date.now();
+      const diff = Math.max(0, TARGET - now);
+
+      const totalSec = Math.floor(diff / 1000);
+      const s = totalSec % 60;
+      const m = Math.floor(totalSec / 60) % 60;
+      const h = Math.floor(totalSec / 3600) % 24;
+      const d = Math.floor(totalSec / 86400);
+
+      // Progress ratios (how much of the unit is "remaining" shown as fill)
+      // Arc fills proportionally to remaining fraction within its max
+      const MAX_DAYS = 365; // approx — good enough for visual
+      return {
+        d: { value: d, progress: Math.min(d / MAX_DAYS, 1) },
+        h: { value: h, progress: h / 23 },
+        m: { value: m, progress: m / 59 },
+        s: { value: s, progress: s / 59 },
+      };
+    }
+
+    // ── Initial render ───────────────────────────────────────────────────────
+    const UNITS = ['days', 'hours', 'mins', 'secs'];
+    const KEYS  = ['d', 'h', 'm', 's'];
+
+    const grid = document.getElementById('grid');
+    const tl   = getTimeLeft();
+
+    grid.innerHTML = KEYS.map((k, i) =>
+      makeArcSVG(tl[k].progress, tl[k].value, UNITS[i])
+    ).join('');
+
+    // ── Live update ──────────────────────────────────────────────────────────
+    function tick() {
+      const tl = getTimeLeft();
+
+      KEYS.forEach((k, i) => {
+        const unit   = UNITS[i];
+        const numEl  = document.getElementById(`num-${unit}`);
+        const arcEl  = document.getElementById(`arc-${unit}`);
+        const offset = CIRC * (1 - tl[k].progress);
+
+        if (numEl)  numEl.textContent = String(tl[k].value).padStart(2, '0');
+        if (arcEl)  arcEl.setAttribute('stroke-dashoffset', offset);
+      });
+    }
+
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

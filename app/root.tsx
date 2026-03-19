@@ -37,11 +37,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="#2026Live" />
+        <meta name="apple-mobile-web-app-title" content="#2027Live" />
 
-        {/* Theme colors - 2026 Sky Blue */}
-        <meta name="theme-color" content="#0ea5e9" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#0c4a6e" media="(prefers-color-scheme: dark)" />
+        {/* Theme colors - 2027 Emerald */}
+        <meta name="theme-color" content="#10b981" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#064e3b" media="(prefers-color-scheme: dark)" />
 
         {/* Structured Data - WebSite Schema */}
         <script
@@ -50,9 +50,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "#2026Live",
+              name: "#2027Live",
               url: "https://nye.today",
-              description: "Watch the New Year 2026 celebration wave travel around the world in real-time",
+              description: "Watch the New Year 2027 celebration wave travel around the world in real-time",
               potentialAction: {
                 "@type": "SearchAction",
                 target: "https://nye.today/?q={search_term_string}",
@@ -69,10 +69,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Event",
-              name: "New Year 2026 Global Countdown",
-              description: "Watch the New Year 2026 celebration wave travel around the world in real-time across all time zones.",
-              startDate: "2025-12-31T00:00:00Z",
-              endDate: "2026-01-01T23:59:59Z",
+              name: "New Year 2027 Global Countdown",
+              description: "Watch the New Year 2027 celebration wave travel around the world in real-time across all time zones.",
+              startDate: "2026-12-31T00:00:00Z",
+              endDate: "2027-01-01T23:59:59Z",
               eventStatus: "https://schema.org/EventScheduled",
               eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
               location: {
@@ -82,7 +82,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               image: "https://nye.today/og-image.png",
               organizer: {
                 "@type": "Organization",
-                name: "#2026Live",
+                name: "#2027Live",
                 url: "https://nye.today",
               },
             }),

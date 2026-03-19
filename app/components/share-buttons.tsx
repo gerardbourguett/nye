@@ -30,14 +30,14 @@ export function ShareButtons({
   url,
   title,
   description = "",
-  hashtags = ["2026Live", "NewYear"],
+  hashtags = ["2027Live", "NewYear"],
   className = "",
   iconSize = 40,
   showLabel = true,
 }: ShareButtonsProps) {
   // Use current URL if not provided
   const shareUrl = url || (typeof window !== "undefined" ? window.location.href : "");
-  const shareTitle = `${title} | #2026Live`;
+  const shareTitle = `${title} | #2027Live`;
   const shareDescription = description || title;
 
   return (

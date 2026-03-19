@@ -31,14 +31,14 @@ function DigitalDigit({ digit }: DigitalDigitProps) {
         transition={{ duration: 0.2 }}
         className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-mono tabular-nums"
         style={{
-          color: "#ff6b35",
+          color: "var(--primary)",
           textShadow: `
-            0 0 10px rgba(255, 107, 53, 0.8),
-            0 0 20px rgba(255, 107, 53, 0.6),
-            0 0 30px rgba(255, 107, 53, 0.4),
-            0 0 40px rgba(255, 107, 53, 0.2)
+            0 0 10px oklch(0.72 0.16 160 / 0.8),
+            0 0 20px oklch(0.72 0.16 160 / 0.6),
+            0 0 30px oklch(0.72 0.16 160 / 0.4),
+            0 0 40px oklch(0.72 0.16 160 / 0.2)
           `,
-          filter: "brightness(1.2)",
+          filter: "brightness(1.1)",
         }}
       >
         {digit}
@@ -48,7 +48,7 @@ function DigitalDigit({ digit }: DigitalDigitProps) {
         className="absolute inset-0 rounded-lg pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(255, 107, 53, 0.15) 0%, transparent 70%)",
+            "radial-gradient(ellipse at center, oklch(0.72 0.16 160 / 0.15) 0%, transparent 70%)",
         }}
       />
     </div>
