@@ -1,0 +1,8 @@
+{
+  "date": "2026-07-27",
+  "font_stack": "Inter + Playfair Display + JetBrains Mono",
+  "palette": "OKLCH emerald light/dark custom properties",
+  "motion": "motion/react, GSAP, React Spring available",
+  "spacing": "Tailwind utilities; Hallmark named token scale introduced",
+  "framework": "React Router 7, React 19, Tailwind CSS 4"
+}
