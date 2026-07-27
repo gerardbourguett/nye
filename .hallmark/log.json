@@ -1,6 +1,22 @@
 [
   {
     "date": "2026-07-27",
+    "scope": "page",
+    "macrostructure": "Refined departures board",
+    "theme": "Midnight",
+    "enrichment": "none",
+    "brief": "Redesign Road to 2027 as an elegant airport board with fewer bands and dividers"
+  },
+  {
+    "date": "2026-07-27",
+    "scope": "app",
+    "macrostructure": "Centered astronomical clock",
+    "theme": "Midnight",
+    "enrichment": "progress dials",
+    "brief": "Refactor the original circular countdown in Midnight tone and remove surplus messaging"
+  },
+  {
+    "date": "2026-07-27",
     "scope": "app",
     "macrostructure": "Marquee Hero + Workbench",
     "theme": "custom editorial emerald",

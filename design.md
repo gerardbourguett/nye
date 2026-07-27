@@ -1,22 +1,22 @@
 # Design — Nye.Today
 
-A locked design system for the New Year broadcast app. Every page should feel
-like part of one live international desk, not a generic dashboard.
+A locked design system for the New Year countdown. Every page belongs to the
+same quiet, nocturnal timekeeping instrument.
 
 ## Genre
 
-Editorial atmospheric: newspaper hierarchy, broadcast utility, restrained motion.
+Midnight atmospheric: astronomical instruments, precise timekeeping and restrained motion.
 
 ## Macrostructure family
 
-- Marketing/home: Marquee Hero with a single diagrammatic signal.
-- App/timeline: Workbench; function and live data carry the page.
+- Marketing/home: centered clock face with concentric progress dials.
+- App/timeline: refined airport departures board; sparse dividers and live data carry the page.
 - Content: Long Document with editorial rules and marginal labels.
 
 ## Theme
 
-Warm paper and deep green-black ink. Emerald is a live signal and must occupy no
-more than 5% of any viewport. Light and dark values live in `tokens.css`.
+Deep midnight blue with cold cyan reserved for active progress. The experience
+remains nocturnal in both modes; theme switching only changes its depth.
 
 ## Typography
 
@@ -37,7 +37,7 @@ Named 4-point-derived scale in `tokens.css`. New CSS uses `var(--space-*)`.
 
 ## Microinteractions stance
 
-- Status is quiet and persistent; no celebratory toast loops.
+- Status is quiet and persistent; the moving second arc is the only continuous signal.
 - Underlines communicate navigation state.
 - Controls use borders rather than glass or floating shadows.
 
@@ -49,11 +49,12 @@ Named 4-point-derived scale in `tokens.css`. New CSS uses `var(--space-*)`.
 ## What pages MUST share
 
 - `Nye.Today` wordmark and live signal.
-- Emerald accent placement, display/body/mono pairing, editorial rules.
+- Cyan progress placement, display/body/mono pairing, fine astronomical rules.
 - Top broadcast navigation and compact status language.
 
 ## What pages MAY differ on
 
-- The home may use diagrammatic enrichment.
+- The home uses the progress clock itself as its only enrichment.
 - Data views may increase mono usage and density.
+- Timeline rows avoid full-width bands; status is carried by type, opacity and one short accent marker.
 - Content pages may omit motion entirely.
